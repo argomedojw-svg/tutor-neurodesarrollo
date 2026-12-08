@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tutor de neurodesarrollo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un tutor clínico, sereno y exigente; corrige sin adornos.
+   IDEA: el cuaderno de casos de un residente: fichas, índice al margen y citas a la página exacta del manual.
+   PICTURE: el mapa del capítulo, una rejilla de unidades con anillos de dominio que se llenan al estudiar.
+   COLOUR and TYPE: papel blanco, tinta casi negra, campo cobalto dominante, coral para errores, verde solo para aciertos; Literata para leer, Figtree para la interfaz.
+   LAYOUT: barra cobalto con navegación, panel de inicio con mapa, lector con índice lateral, estudio en una columna. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#10131f);--ink:light-dark(#14172a,#e9ebf5);--mut:light-dark(#5a5f78,#a5abc4);--card:light-dark(#fff,#181c2c);--line:light-dark(#e1e3ee,#2a3047);--co:#2340c9;--co2:light-dark(#e8ecff,#1c2550);--ac:#ff5a3c;--ok:#138a55;--okb:light-dark(#e3f6ec,#123526);--bad:light-dark(#ffe9e4,#3d1c16);--hl:light-dark(#fff1a8,#5a4d00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 16px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{background:var(--co);color:#fff;border-color:var(--co);font-weight:600}
+header{background:var(--co);color:#fff;padding:14px max(4vw,16px) 0}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.top h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
+.top .sv{font-size:13px;opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;opacity:.8}
+@media(max-width:700px){header{padding-bottom:12px}.top h1{font-size:17px}nav{flex-wrap:wrap;overflow:visible;gap:6px}nav a{border-radius:999px;padding:7px 12px;font-size:14px;background:rgb(255 255 255/.14);opacity:1}nav a.on{background:#fff;color:#14172a}}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 80px}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 10px;text-wrap:balance;letter-spacing:-.02em}
+h3{font-size:20px;margin:24px 0 8px}
+.lead{color:var(--mut);max-width:68ch;margin:0 0 24px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-height:96px;width:100%}
+.tile:hover{border-color:var(--co)}
+.tile b{display:block;font-size:16px;line-height:1.2}.tile small{color:var(--mut);font-size:13px}
+.ring{flex:none;width:58px;height:58px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--co2);border-radius:14px;padding:14px}.stat b{font-size:30px;display:block;line-height:1}.stat span{font-size:13px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.reader{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px}
+.toc{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;font-size:14px;padding-right:6px}
+.toc details{margin-bottom:6px}.toc summary{font-weight:600;cursor:pointer;padding:6px 0}
+.toc a{display:flex;gap:6px;align-items:baseline;color:var(--ink);text-decoration:none;padding:4px 6px;border-radius:6px}
+.toc a:hover{background:var(--co2)}.toc a.rd::before{content:"✓";color:var(--ok)}
+.text{font-family:Literata,Georgia,serif;font-size:17px;line-height:1.65;max-width:72ch}
+.text h4{font-family:Figtree,sans-serif;font-size:22px;margin:40px 0 4px;color:var(--co)}
+.text h5{font-family:Figtree,sans-serif;font-size:13px;color:var(--mut);margin:0 0 8px;font-weight:600}
+.text .grp{font-family:Figtree,sans-serif;font-size:32px;margin:56px 0 0;padding-top:24px;border-top:4px solid var(--co);line-height:1.1}
+.text p.crit{padding-left:1.4em;text-indent:-1.4em}.text p.nota{font-size:15px;background:var(--co2);padding:10px 14px;border-radius:8px}
+.text p.code{font-family:Figtree,sans-serif;font-weight:800;color:var(--co)}.text p.ocr{font-size:13px;color:var(--mut);font-style:italic}
+.text table{border-collapse:collapse;font-size:14px;line-height:1.45;font-family:Figtree,sans-serif;min-width:640px}
+.text td{border:1px solid var(--line);padding:8px;vertical-align:top}.text tr:first-child td{font-weight:600;background:var(--co2)}
+.scroll{overflow-x:auto}
+.text h4.sub{font-size:18px;color:var(--ink);margin:24px 0 6px}
+.text figure.tbl{margin:18px 0}.text figcaption{font-family:Figtree,sans-serif;font-weight:800;font-size:14px;margin-bottom:6px}
+.text th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:bottom;background:var(--co2)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 34px}
+.door{display:flex;flex-direction:column;gap:6px;text-align:left;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-height:170px;width:100%;text-decoration:none;color:var(--ink)}
+.door:hover{border-color:var(--co);box-shadow:0 6px 24px rgb(35 64 201/.12)}
+.door .n{font-size:13px;font-weight:800;color:var(--co);letter-spacing:.04em}
+.door b{font-size:22px;line-height:1.1}.door span{color:var(--mut);font-size:14px;line-height:1.45}
+.door.main{background:var(--co);border-color:var(--co);color:#fff}.door.main .n,.door.main span{color:#fff;opacity:.9}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:18px}
+.about ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px}.about li{margin-bottom:6px}
+.cfr{width:100%;border:0;display:block;height:2400px;border-radius:14px;background:var(--bg)}
+.wide{margin-inline:calc(-1 * max(4vw,16px))}
+section.sec.flash{animation:fl 2.2s}@keyframes fl{0%{background:var(--hl)}100%{background:transparent}}
+mark{background:var(--hl);color:inherit}
+.rbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 0}
+.rbar label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;min-height:44px}
+.search{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);margin-bottom:10px;font-size:16px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.modes button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meta{border-left:4px solid var(--ac);padding:10px 16px;background:var(--card);border-radius:0 12px 12px 0;max-width:72ch}
+.meta small{display:block;color:var(--mut);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);max-width:820px}
+.q{font-size:20px;font-weight:600;line-height:1.35;margin:0 0 16px}
+.ans{font-family:Literata,Georgia,serif;font-size:17px;line-height:1.6;margin:14px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--bad);border-color:var(--ac)}
+.cites{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cite{font-size:13px;min-height:36px;padding:6px 10px;border-radius:999px;background:var(--co2);border:0;color:var(--ink)}
+.cite::before{content:"§ ";color:var(--co);font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.verdict{padding:12px 16px;border-radius:12px;margin-top:12px;font-weight:600}
+.verdict.ok{background:var(--okb)}.verdict.no{background:var(--bad)}
+textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;line-height:1.5}
+.tut{white-space:pre-wrap;font-size:16px;background:var(--co2);border-radius:12px;padding:14px 16px;margin-top:12px}
+.case{font-family:Literata,Georgia,serif;background:var(--co2);padding:16px 18px;border-radius:12px;line-height:1.6}
+.dd{margin:8px 0 0;padding-left:20px}
+.cnt{font-size:13px;color:var(--mut);margin-bottom:10px}
+.drawer{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;z-index:9}
+.drawer.on{display:block}
+.dpanel{position:absolute;right:0;top:0;bottom:0;width:min(640px,100%);background:var(--bg);overflow:auto;padding:20px 22px 40px;box-shadow:-10px 0 40px rgb(0 0 0/.25)}
+.err li{margin-bottom:12px;max-width:75ch}
+.sync{font-size:12px;padding:4px 10px;border-radius:999px;background:rgb(255 255 255/.18)}
+.exam-top{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.clock.low{color:var(--ac)}
+.cfg{display:grid;gap:14px;max-width:640px}.cfg fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cfg legend{font-weight:600;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:flex;gap:6px;align-items:center;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card)}
+.bars .r{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 64px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.bars .t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--co)}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.nums button{min-width:44px;padding:4px}.nums button.a{background:var(--co2)}.nums button.cur{outline:2px solid var(--co)}
+.opt.sel{background:var(--co2);border-color:var(--co)}
+@media(max-width:860px){.about{grid-template-columns:1fr}.reader{grid-template-columns:1fr}.toc{position:static;max-height:300px;border:1px solid var(--line);border-radius:12px;padding:8px}.hero{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){section.sec.flash{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><h1>Tutor de neurodesarrollo · DSM-5-TR</h1><span class="sync" id="sync">Cargando…</span></div>
+ <nav id="nav"><a href="#inicio">Inicio</a><a href="#leer">Leer el capítulo</a><a href="#estudiar">Estudiar</a><a href="#repaso">Repaso del día</a><a href="#examen">Examen</a><a href="#cuadros">Cuadros</a><a href="#erratas">Notas críticas</a></nav>
+</header>
+<main id="app"><p>Cargando el capítulo…</p></main>
+<div class="drawer" id="drawer"><div class="dpanel" id="dpanel"></div></div>
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let CH=null, SEC={}, db=null, uid=null, sample=null;
+let ST={cards:{},mcq:{},open:{},read:{},ans:{},exams:[]};
+const DAY=864e5, IV=[0,1,2,4,8,16];
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+// ---------- persistencia ----------
+let saveT=null;
+function save(){try{localStorage.setItem('tutorND',JSON.stringify(ST))}catch(e){}
+ clearTimeout(saveT);saveT=setTimeout(async()=>{if(!db||!uid)return;try{await db.doc('data/users/'+uid+'/progreso').set({st:JSON.stringify(ST),t:Date.now()});setSync('Progreso guardado en tu cuenta')}catch(e){setSync('Guardado solo en este navegador')}},800)}
+function setSync(t){$('#sync').textContent=t}
+try{const l=localStorage.getItem('tutorND');if(l)ST=Object.assign(ST,JSON.parse(l))}catch(e){}
+// ---------- utilidades ----------
+function shuf(it){const ord=it.o.map((_,j)=>j).sort(()=>Math.random()-.5);return {...it,o:ord.map(j=>it.o[j]),c:ord.indexOf(it.c)}}
+const items=(u,t)=>u[t].map((it,i)=>{const x={...(t==='mcq'?shuf(it):it),id:u.k+'-'+t+'-'+i,u};return x});
+const unit=k=>UNITS.find(u=>u.k===k);
+function cites(r){return '<div class="cites">'+r.map(([id,d])=>{const s=SEC[id];return `<button class="cite" data-sec="${id}">${esc(s?label(s):id)}${d?' · '+esc(d):''}</button>`}).join('')+'</div>'}
+function label(s){const g=CH.groups.find(g=>g[1]===s.g);return (g?g[2]:'')+' › '+s.t}
+function mastery(u){let tot=0,ok=0;
+ for(const c of items(u,'cards')){tot++;if((ST.cards[c.id]?.box||0)>=3)ok++}
+ for(const c of items(u,'mcq')){tot++;if(ST.mcq[c.id]?.last)ok++}
+ for(const t of ['open','vig'])for(const c of items(u,t)){tot++;if(ST.open[c.id]==='bien')ok++}
+ return tot?ok/tot:0}
+function ring(p){const r=24,C=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="var(--co)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${Math.round(p*100)}</text></svg>`}
+function dueCards(list){const t=today();return list.filter(c=>{const s=ST.cards[c.id];return !s||s.due<=t})}
+// ---------- vistas ----------
+function vInicio(){
+ const allC=UNITS.flatMap(u=>items(u,'cards')), allM=UNITS.flatMap(u=>items(u,'mcq'));
+ const readN=CH.secs.filter(s=>ST.read[s.id]).length;
+ const mOk=allM.filter(m=>ST.mcq[m.id]?.last).length, due=dueCards(allC).length;
+ const nQ=UNITS.reduce((n,u)=>n+u.cards.length+u.mcq.length+u.open.length+u.vig.length,0);
+ return `<div class="about"><div><h2>Trastornos del neurodesarrollo, de la lectura al examen</h2>
+ <p class="lead">Este proyecto convierte el capítulo de trastornos del neurodesarrollo del DSM-5-TR (versión en español, archivo <em>01-Transtornos del neurodesarrollo- corregido.md</em>) en un solo lugar para leerlo entero, estudiarlo y ponerse a prueba. Todo lo que afirma remite a una sección del texto: toca cualquier cita <span class="cite" style="pointer-events:none">así</span> para leer el pasaje original.</p></div>
+ <div><h3 style="margin-top:6px">Un recorrido sugerido</h3><ol><li>Lee una unidad completa en el lector y márcala como leída.</li><li>Estúdiala: tarjetas de criterios, test, preguntas abiertas y viñetas.</li><li>Ordena lo aprendido con los cuadros comparativos.</li><li>Comprueba con un examen cronometrado y vuelve al texto en cada error.</li></ol></div></div>
+ <div class="doors">
+ <a class="door" href="#leer"><span class="n">1 · LECTOR</span><b>Leer el capítulo</b><span>El texto íntegro (unas 40.000 palabras), con las erratas de OCR corregidas, índice, buscador y preguntas al tutor sobre cada sección.</span></a>
+ <a class="door main" href="#estudiar"><span class="n">2 · ESTUDIO</span><b>Estudiar por trastorno</b><span>${nQ} ítems en 13 unidades: tarjetas con repetición espaciada, opción múltiple, respuestas abiertas corregidas con el texto y casos clínicos.</span></a>
+ <a class="door" href="#examen"><span class="n">3 · EXAMEN</span><b>Hacer un examen</b><span>Elige unidades, número de preguntas y tiempo. Al final ves tu nota por unidad y cada fallo con su cita.</span></a>
+ <a class="door" href="#cuadros"><span class="n">4 · CUADROS</span><b>Cuadros comparativos</b><span>Edad de inicio, códigos, prevalencia y curso, y el mapa diferencial de once trastornos, con datos de PubMed marcados aparte.</span></a>
+ </div>
+ <div class="hero"><div><h3 style="margin-top:0">Tu progreso</h3><p class="note">Se guarda en tu cuenta cuando el visor lo permite y, si no, en este navegador.</p>
+ <div class="row"><a href="#repaso"><button class="pri">Repaso del día (${due} tarjetas)</button></a></div></div>
+ <div class="stats"><div class="stat"><b>${readN}/${CH.secs.length}</b><span>secciones leídas</span></div><div class="stat"><b>${allC.filter(c=>(ST.cards[c.id]?.box||0)>=3).length}/${allC.length}</b><span>tarjetas dominadas</span></div>
+ <div class="stat"><b>${mOk}/${allM.length}</b><span>preguntas acertadas</span></div><div class="stat"><b>${Object.values(ST.open).filter(v=>v==='bien').length}</b><span>respuestas abiertas y casos resueltos bien</span></div></div></div>
+ <h3>Mapa del capítulo</h3><div class="map">${UNITS.map(u=>`<button class="tile" data-go="u-${u.k}">${ring(mastery(u))}<span><b>${esc(u.short)}</b><small>${esc(u.code||'Transversal')}</small></span></button>`).join('')}</div>
+ <p class="note" style="margin-top:18px">El anillo marca tu dominio: tarjetas en nivel 3 o más, la última opción múltiple acertada y las abiertas o casos que calificaste como bien.</p>`}
+function vCuadros(){return `<h2>Cuadros comparativos</h2><p class="lead">Once trastornos en un mismo eje de edad. El patrón que más se repite en el capítulo: <strong>si se cumplen los criterios de ambos, se diagnostican ambos</strong>; las excepciones (el TEA sustituye a la comunicación social, la jerarquía de los tics) son justo lo que suele preguntarse.</p><p class="note">Cada dato lleva su sección y línea del capítulo: tócala para abrir el pasaje. Lo que viene de PubMed está marcado aparte y no es del DSM.</p>
+ <div class="wide"><iframe class="cfr" id="cfr" src="cuadros.html" title="Cuadros comparativos" loading="eager"></iframe></div>`}
+function secByLine(l){let r=null;for(const s of CH.secs)if(s.line<=l&&(!r||s.line>r.line))r=s;return r}
+window.addEventListener('message',e=>{const f=$('#cfr');if(!f||e.source!==f.contentWindow||!e.data||!e.data.cuadros)return;const m=e.data;
+ if(m.h)f.style.height=m.h+'px';
+ if(m.y!==undefined)window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY+m.y-8});
+ if(m.ready)f.contentWindow.postMessage({theme:document.documentElement.dataset.theme||''},'*');
+ if(m.line){const s=secByLine(m.line);if(s)openSec(s.id,m.line)}});
+function vLeer(q){
+ const grp=CH.groups.map(g=>{const ss=CH.secs.filter(s=>s.g===g[1]);return `<details ${q?'open':''}><summary>${esc(g[2])}</summary>${ss.map(s=>`<a href="#leer" data-sec-go="${s.id}" class="${ST.read[s.id]?'rd':''}">${esc(s.t)}</a>`).join('')}</details>`}).join('');
+ let body='',last='';const rx=q?new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'):null;let hits=0;
+ for(const s of CH.secs){if(rx&&!rx.test(s.h.replace(/<[^>]+>/g,''))){continue}
+  if(s.g!==last){const g=CH.groups.find(x=>x[1]===s.g);body+=`<div class="grp">${esc(g[2])}</div>`;last=s.g}
+  let h=s.h;if(rx){hits++;h=h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(rx,x=>'<mark>'+x+'</mark>')+'<')}
+  body+=`<section class="sec" id="s-${s.id}"><h4>${esc(s.t)}</h4><h5>Línea ${s.line} del archivo</h5>${h}<div class="rbar"><label><input type="checkbox" data-read="${s.id}" ${ST.read[s.id]?'checked':''}> Marcar como leída</label><button class="cite" data-ask="${s.id}">Preguntar al tutor sobre esta sección</button></div></section>`}
+ return `<div class="reader"><aside class="toc"><input class="search" id="q" placeholder="Buscar en el capítulo" value="${esc(q||'')}">${q?`<p class="note">${hits} secciones con "${esc(q)}"</p>`:''}${grp}</aside><article class="text">${body||'<p>Sin resultados.</p>'}</article></div>`}
+function vEstudiar(){return `<h2>Elige una unidad</h2><p class="lead">Cada unidad tiene cuatro modos. Empieza por las tarjetas de criterios y termina con las viñetas.</p><div class="map">${UNITS.map(u=>`<button class="tile" data-go="u-${u.k}">${ring(mastery(u))}<span><b>${esc(u.name)}</b><small>${u.cards.length} tarjetas · ${u.mcq.length} test · ${u.open.length} abiertas · ${u.vig.length} casos</small></span></button>`).join('')}</div>`}
+let SES=null;
+function vUnidad(k){const u=unit(k);if(!u)return vEstudiar();
+ if(!SES||SES.k!==k)SES={k,mode:'cards',i:0,list:null};
+ const M={cards:'Tarjetas',mcq:'Opción múltiple',open:'Preguntas abiertas',vig:'Viñetas clínicas'};
+ return `<p class="note"><a href="#estudiar">← Unidades</a></p><h2>${esc(u.name)}</h2><p class="note">${esc(u.code)}</p>
+ <div class="meta"><small>Metáfora didáctica (mía, no del DSM)</small>${esc(u.meta)}</div>
+ <div class="modes">${Object.entries(M).filter(([m])=>u[m].length).map(([m,l])=>`<button data-mode="${m}" class="${SES.mode===m?'on':''}">${l} (${u[m].length})</button>`).join('')}</div><div id="stage"></div>`}
+function stage(){const u=unit(SES.k);const el=$('#stage');if(!el)return;
+ const list=SES.list||(SES.list=SES.mode==='cards'?orderCards(items(u,'cards')):items(u,SES.mode));
+ if(SES.i>=list.length){el.innerHTML=`<div class="box"><p class="q">Ronda terminada.</p><p>${SES.mode==='cards'?'Las tarjetas que marcaste como "no la sabía" volverán hoy; las demás, en días crecientes.':'Puedes repetir la ronda o pasar a otro modo.'}</p><div class="row"><button class="pri" data-restart>Repetir</button><a href="#inicio"><button>Ver el mapa</button></a></div></div>`;return}
+ const it=list[SES.i];const cnt=`<div class="cnt">${SES.i+1} de ${list.length}${it.u.k!==SES.k?' · '+esc(it.u.short):''}</div>`;
+ if(SES.mode==='cards'){const s=ST.cards[it.id]||{box:0};
+  el.innerHTML=`<div class="box">${cnt}<p class="q">${esc(it.q)}</p><p class="note">Nivel ${s.box} de 5. Responde mentalmente o en voz alta antes de voltear.</p><div id="back" hidden><div class="ans">${esc(it.a)}</div>${cites(it.r)}<div class="row"><button data-card="0">No la sabía</button><button data-card="1">A medias</button><button class="pri" data-card="2">La sabía</button></div></div><div class="row" id="flip"><button class="pri" data-flip>Ver respuesta</button></div></div>`}
+ else if(SES.mode==='mcq'){el.innerHTML=`<div class="box">${cnt}<p class="q">${esc(it.q)}</p>${it.o.map((o,j)=>`<button class="opt" data-opt="${j}">${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`}
+ else{const v=SES.mode==='vig';const prev=ST.ans[it.id]||'';
+  el.innerHTML=`<div class="box">${cnt}${v?`<p class="note">Caso: ${esc(it.t)}</p><div class="case">${esc(it.c)}</div>`:''}<p class="q" style="margin-top:14px">${esc(it.q)}</p><textarea id="ta" placeholder="Escribe tu respuesta con tus palabras. Justifica con criterios.">${esc(prev)}</textarea>
+  <div class="row"><button class="pri" data-grade>Corregir con el tutor</button><button data-model>Ver respuesta modelo</button></div><div id="fb"></div></div>`}
+}
+function orderCards(l){const d=dueCards(l);const rest=l.filter(c=>!d.includes(c));return d.concat(rest)}
+function rateCard(it,g){const s=ST.cards[it.id]||{box:0};let b=g===2?Math.min(5,s.box+1):g===1?Math.max(1,s.box):0;ST.cards[it.id]={box:b,due:today()+IV[b]*DAY};save()}
+function modelBlock(it){return `<h3>Respuesta modelo</h3><div class="ans">${esc(it.a)}</div>${it.dd?`<p><b>Diagnósticos diferenciales a considerar</b></p><ul class="dd">${it.dd.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${cites(it.r)}
+ <p class="note" style="margin-top:14px">¿Cómo te fue? Califícate con honestidad: esto alimenta tu mapa.</p><div class="row"><button data-self="mal">Mal</button><button data-self="parcial">Parcial</button><button class="pri" data-self="bien">Bien</button></div>`}
+async function grade(it){const ta=$('#ta').value.trim();ST.ans[it.id]=ta;save();const fb=$('#fb');
+ if(!ta){fb.innerHTML='<p class="verdict no">Escribe primero tu respuesta.</p>';return}
+ if(!sample){fb.innerHTML='<p class="note">La corrección automática no está disponible en esta vista. Compara con la respuesta modelo.</p>'+modelBlock(it);return}
+ const src=it.r.map(([id])=>SEC[id]).filter(Boolean).filter((s,i,a)=>a.indexOf(s)===i).map(s=>'### '+label(s)+'\n'+s.h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,7000)).join('\n\n');
+ const prompt=`Eres un tutor de psicopatología para un estudiante de psicología de 8.º ciclo que quiere que lo corrijan de forma directa y honesta. Corrige su respuesta usando SOLO el texto fuente (capítulo de trastornos del neurodesarrollo del DSM-5-TR en español) y la respuesta modelo.
+
+PREGUNTA: ${it.q}
+${it.c?'CASO: '+it.c+'\n':''}RESPUESTA MODELO: ${it.a}
+TEXTO FUENTE:
+${src}
+
+RESPUESTA DEL ESTUDIANTE:
+${ta}
+
+Responde en español, sin Markdown, con este formato exacto:
+VEREDICTO: Correcta | Parcial | Incorrecta
+LO QUE ESTÁ BIEN: (breve)
+ERRORES U OMISIONES: (sé directo; señala cada error y por qué es error)
+CITA: (la sección del texto fuente que lo respalda, con su título, y una frase literal corta)
+PARA RECORDAR: (una idea o metáfora breve que le ayude a fijarlo)`;
+ fb.innerHTML='<div class="tut" id="tut">El tutor está leyendo tu respuesta…</div>';
+ try{const r=await sample(prompt,{modelTier:'default',onText:({text})=>{const t=$('#tut');if(t)t.textContent=text}});
+  const t=$('#tut');if(t)t.textContent=r.text;fb.insertAdjacentHTML('beforeend',modelBlock(it))}
+ catch(e){fb.innerHTML=`<p class="note">${e&&e.code==='not_granted'?'No diste permiso para la corrección con Claude.':'No se pudo corregir ahora'+(e&&e.code==='rate_limited'?' (límite de uso, espera un poco)':'')+'.'} Compara con la respuesta modelo.</p>`+modelBlock(it);if(e&&e.code==='not_granted')sample=null}}
+function vRepaso(){const all=UNITS.flatMap(u=>items(u,'cards'));const d=dueCards(all);const wrong=UNITS.flatMap(u=>items(u,'mcq')).filter(m=>ST.mcq[m.id]&&!ST.mcq[m.id].last);
+ SES={k:'__rep',mode:'cards',i:0,list:d.sort(()=>Math.random()-.5).slice(0,30)};
+ return `<h2>Repaso del día</h2><p class="lead">${d.length} tarjetas pendientes de todas las unidades (máximo 30 por sesión, en orden aleatorio).${wrong.length?` Tienes ${wrong.length} preguntas de opción múltiple falladas; vuelve a ellas desde cada unidad.`:''}</p><div id="stage"></div>`}
+function vErratas(){return `<h2>Notas críticas sobre el texto fuente</h2><p class="lead">Errores de OCR, frases truncadas e inconsistencias que encontré al leer el archivo completo. Señalo la sección para que lo compruebes tú mismo; los marcados como inferencia deben contrastarse con el DSM-5-TR impreso.</p><ul class="err">${ERRATA.map(e=>`<li>${esc(e.t)} ${cites([[e.s,'']])}</li>`).join('')}</ul>
+ <h3>Supuestos de esta versión</h3><ul class="err"><li>El lector es el archivo íntegro, dividido en secciones. Corregí erratas de OCR evidentes (p. ej., "pocas comprensión" → "poca comprensión", "asociía" → "asocia", palabras pegadas o partidas), uní párrafos cortados y uní las tres partes de la Tabla 1. Las tres imágenes del archivo se cotejaron con el libro: no contenían texto del capítulo, así que no se muestran. Las erratas de contenido de arriba se dejan tal cual, para que las veas en contexto.</li><li>Los cuadros comparativos citan sección y línea del archivo; los datos de PubMed van marcados como externos.</li><li>Las opciones de respuesta se reescribieron para que la correcta no sea, por sistema, la más larga.</li><li>Las metáforas y los casos clínicos son míos y tienen fines didácticos; no son del DSM.</li><li>La corrección de las respuestas abiertas la hace Claude usando solo el texto fuente; pide tu permiso la primera vez.</li><li>Tu progreso se guarda en tu cuenta cuando el visor lo permite y, si no, en este navegador.</li></ul>`}
+// ---------- cajón de cita ----------
+function openSec(id,ln){const s=SEC[id];if(!s)return;ST.read[id]=ST.read[id]||false;
+ $('#dpanel').innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><b>${esc(label(s))}</b><button data-close>Cerrar</button></div><p class="note">Línea ${s.line} del archivo</p><div class="text">${s.h}</div><div class="row"><button class="pri" data-sec-go="${id}">Abrir en el lector</button><button data-ask="${id}">Preguntar al tutor</button></div><div id="askbox"></div>`;$('#drawer').classList.add('on');$('#dpanel').scrollTop=0;
+ if(ln){let best=null;$('#dpanel').querySelectorAll('[data-l]').forEach(el=>{if(+el.dataset.l<=ln)best=el});if(best){best.style.background='var(--hl)';best.scrollIntoView({block:'center'})}}}
+function askUI(id){const box=$('#askbox')||(openSec(id),$('#askbox'));
+ if(!sample){box.innerHTML='<p class="note">El tutor conversacional no está disponible en esta vista.</p>';return}
+ box.innerHTML=`<h3>Pregunta sobre esta sección</h3><textarea id="askq" placeholder="P. ej.: ¿por qué la gravedad no se define por el CI?"></textarea><div class="row"><button class="pri" data-asksend="${id}">Preguntar</button></div><div class="tut" id="askr" hidden></div>`}
+async function askSend(id){const q=$('#askq').value.trim();if(!q)return;const s=SEC[id];const out=$('#askr');out.hidden=false;out.textContent='Pensando…';
+ try{const r=await sample(`Eres un tutor de psicopatología. El estudiante (psicología, 8.º ciclo) valora fuentes, análisis crítico, corrección directa y metáforas. Responde en español, sin Markdown, en menos de 250 palabras. Basa tu respuesta en la sección del DSM-5-TR que sigue, cítala textualmente cuando afirmes algo y separa con claridad lo que dice el texto de lo que añades tú (márcalo "Fuera del texto:"). Si la pregunta parte de un error, corrígelo.\n\nSECCIÓN: ${label(s)}\n${s.h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,9000)}\n\nPREGUNTA: ${q}`,{modelTier:'default',onText:({text})=>{out.textContent=text}});out.textContent=r.text}
+ catch(e){out.textContent=e&&e.code==='rate_limited'?'Límite de uso alcanzado; inténtalo en un rato.':'No se pudo responder ahora.'}}
+
+// ---------- examen cronometrado ----------
+let EX=null,exT=null;
+function vExamen(){if(EX&&!EX.done)return examHTML();
+ const hist=(ST.exams||[]).slice(-5).reverse();
+ return `<h2>Examen cronometrado</h2><p class="lead">Preguntas de opción múltiple mezcladas de las unidades que elijas. No verás si aciertas hasta entregar; al final tienes tu nota, el desglose por trastorno y la explicación de cada fallo con su cita.</p>
+ <form class="cfg" id="excfg"><fieldset><legend>Unidades</legend><div class="chips">${UNITS.map(u=>`<label><input type="checkbox" name="u" value="${u.k}" checked> ${esc(u.short)}</label>`).join('')}</div></fieldset>
+ <fieldset><legend>Número de preguntas</legend><div class="chips">${[10,20,40,60].map((n,i)=>`<label><input type="radio" name="n" value="${n}" ${i===1?'checked':''}> ${n}</label>`).join('')}</div></fieldset>
+ <fieldset><legend>Tiempo por pregunta</legend><div class="chips">${[[45,'45 s (exigente)'],[60,'1 min'],[90,'1 min 30 s']].map(([v,l],i)=>`<label><input type="radio" name="t" value="${v}" ${i===1?'checked':''}> ${l}</label>`).join('')}</div></fieldset>
+ <div class="row"><button class="pri" type="submit">Empezar examen</button></div></form>
+ ${hist.length?`<h3>Tus últimos exámenes</h3><ul>${hist.map(h=>`<li>${new Date(h.d).toLocaleString('es')} · <b>${h.ok}/${h.n}</b> (${Math.round(h.ok/h.n*100)} %) en ${Math.round(h.s/60)} min</li>`).join('')}</ul>`:''}`}
+function startExam(f){const us=[...f.querySelectorAll('[name=u]:checked')].map(x=>x.value);if(!us.length)return;
+ const n=+f.querySelector('[name=n]:checked').value,t=+f.querySelector('[name=t]:checked').value;
+ let pool=UNITS.filter(u=>us.includes(u.k)).flatMap(u=>items(u,'mcq'));
+ // priorizar falladas y no vistas, luego aleatorio
+ pool.sort(()=>Math.random()-.5);pool.sort((a,b)=>score(a)-score(b));
+ const qs=pool.slice(0,Math.min(n,pool.length)).sort(()=>Math.random()-.5);
+ EX={qs,ans:{},i:0,limit:qs.length*t,start:Date.now(),done:false};
+ clearInterval(exT);exT=setInterval(tick,1000);route()}
+function score(m){const s=ST.mcq[m.id];return !s?0:s.last?2:-1}
+function left(){return Math.max(0,EX.limit-Math.floor((Date.now()-EX.start)/1000))}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tick(){if(!EX||EX.done){clearInterval(exT);return}const l=left();const c=$('#clock');if(c){c.textContent=fmt(l);c.classList.toggle('low',l<60)}if(l<=0)finishExam()}
+function examHTML(){const it=EX.qs[EX.i];const l=left();
+ return `<div class="exam-top"><span>Pregunta ${EX.i+1} de ${EX.qs.length} · ${Object.keys(EX.ans).length} respondidas</span><span class="clock ${l<60?'low':''}" id="clock">${fmt(l)}</span></div>
+ <div class="box"><p class="note">${esc(it.u.short)}</p><p class="q">${esc(it.q)}</p>${it.o.map((o,j)=>`<button class="opt ${EX.ans[it.id]===j?'sel':''}" data-exopt="${j}">${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}
+ <div class="row"><button data-exnav="-1" ${EX.i?'':'disabled'}>Anterior</button><button class="pri" data-exnav="1">${EX.i<EX.qs.length-1?'Siguiente':'Revisar'}</button><button data-exend>Entregar examen</button></div>
+ <div class="nums">${EX.qs.map((q,k)=>`<button data-exgo="${k}" class="${q.id in EX.ans?'a':''} ${k===EX.i?'cur':''}" aria-label="Ir a la pregunta ${k+1}">${k+1}</button>`).join('')}</div></div>`}
+function finishExam(){if(!EX||EX.done)return;EX.done=true;clearInterval(exT);
+ const secs=Math.min(EX.limit,Math.floor((Date.now()-EX.start)/1000));let ok=0;const by={};
+ for(const it of EX.qs){const a=EX.ans[it.id],good=a===it.c;if(good)ok++;const b=by[it.u.k]||(by[it.u.k]={n:0,ok:0,u:it.u});b.n++;if(good)b.ok++;
+  const m=ST.mcq[it.id]||{n:0,ok:0};m.n++;if(good)m.ok++;m.last=good;ST.mcq[it.id]=m}
+ (ST.exams=ST.exams||[]).push({d:Date.now(),n:EX.qs.length,ok,s:secs});if(ST.exams.length>50)ST.exams.shift();save();
+ const wrong=EX.qs.filter(it=>EX.ans[it.id]!==it.c);const pct=Math.round(ok/EX.qs.length*100);
+ $('#app').innerHTML=`<h2>${ok} de ${EX.qs.length} correctas (${pct} %)</h2><p class="lead">${secs>=EX.limit?'Se acabó el tiempo. ':''}Tiempo usado: ${fmt(secs)}. ${pct>=80?'Buen dominio; repasa igual los fallos.':pct>=60?'Base aceptable, con lagunas concretas: abajo están.':'Hay que volver al texto: empieza por la unidad con la barra más corta.'}</p>
+ <h3>Por trastorno</h3><div class="bars">${Object.values(by).sort((a,b)=>a.ok/a.n-b.ok/b.n).map(b=>`<div class="r"><span>${esc(b.u.short)}</span><span class="t"><i style="width:${b.ok/b.n*100}%"></i></span><span>${b.ok}/${b.n}</span></div>`).join('')}</div>
+ <h3>Tus errores (${wrong.length})</h3>${wrong.map(it=>{const a=EX.ans[it.id];return `<div class="box" style="margin-bottom:14px"><p class="note">${esc(it.u.short)}</p><p class="q">${esc(it.q)}</p><p class="verdict no">${a===undefined?'Sin responder.':'Marcaste '+String.fromCharCode(97+a)+') '+esc(it.o[a])+'.'}</p><p class="verdict ok">Correcta: ${String.fromCharCode(97+it.c)}) ${esc(it.o[it.c])}</p><div class="ans">${esc(it.e)}</div>${cites(it.r)}</div>`}).join('')||'<p>Ninguno.</p>'}
+ <div class="row"><button class="pri" data-exnew>Otro examen</button><a href="#inicio"><button>Ver el mapa</button></a></div>`;window.scrollTo(0,0)}
+document.addEventListener('submit',e=>{if(e.target.id==='excfg'){e.preventDefault();startExam(e.target)}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!EX)return;const d=t.dataset;
+ if(d.exopt!==undefined&&!EX.done){EX.ans[EX.qs[EX.i].id]=+d.exopt;$('#app').innerHTML=examHTML();return}
+ if(d.exnav){const k=EX.i+ +d.exnav;if(k>=EX.qs.length){$('#app').innerHTML=examHTML();const un=EX.qs.length-Object.keys(EX.ans).length;if(un){$('.box').insertAdjacentHTML('beforeend',`<p class="verdict no">Te faltan ${un} sin responder. Usa los números para ir a ellas o entrega.</p>`)}else finishExam();return}EX.i=Math.max(0,k);$('#app').innerHTML=examHTML();return}
+ if(d.exgo){EX.i=+d.exgo;$('#app').innerHTML=examHTML();return}
+ if(d.exend!==undefined){finishExam();return}
+ if(d.exnew!==undefined){EX=null;route();return}});
+// ---------- router ----------
+let qry='';
+function route(){const h=(location.hash||'#inicio').slice(1);const app=$('#app');
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h.split('-')[0]||(h.startsWith('u-')&&a.getAttribute('href')==='#estudiar')));
+ if(h==='leer')app.innerHTML=vLeer(qry);
+ else if(h==='estudiar')app.innerHTML=vEstudiar();
+ else if(h==='repaso'){app.innerHTML=vRepaso();stage()}
+ else if(h==='erratas')app.innerHTML=vErratas();
+ else if(h==='cuadros')app.innerHTML=vCuadros();
+ else if(h==='examen'){if(EX&&EX.done){EX=null}app.innerHTML=vExamen()}
+ else if(h.startsWith('u-')){app.innerHTML=vUnidad(h.slice(2));stage()}
+ else app.innerHTML=vInicio();
+ if(pendingSec){const id=pendingSec;pendingSec=null;requestAnimationFrame(()=>{const el=document.getElementById('s-'+id);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash')}})}
+ else window.scrollTo(0,0)}
+let pendingSec=null;
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-close]');if(!t)return;const d=t.dataset;
+ if(e.target===$('#drawer')){$('#drawer').classList.remove('on');return}
+ if(d.close!==undefined){$('#drawer').classList.remove('on');return}
+ if(d.go){location.hash=d.go;return}
+ if(d.secGo){e.preventDefault();$('#drawer').classList.remove('on');pendingSec=d.secGo;qry='';if(location.hash==='#leer')route();else location.hash='leer';return}
+ if(d.sec){openSec(d.sec);return}
+ if(d.ask){askUI(d.ask);return}
+ if(d.asksend){askSend(d.asksend);return}
+ if(d.mode){SES.mode=d.mode;SES.i=0;SES.list=null;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b===t));stage();return}
+ if(d.restart!==undefined){SES.i=0;SES.list=null;if(SES.k==='__rep'){route()}else stage();return}
+ const it=SES&&SES.list&&SES.list[SES.i];
+ if(d.flip!==undefined){$('#back').hidden=false;$('#flip').remove();return}
+ if(d.card&&it){rateCard(it,+d.card);SES.i++;stage();return}
+ if(d.opt&&it&&!it._done){const j=+d.opt,ok=j===it.c;it._done=true;const m=ST.mcq[it.id]||{n:0,ok:0};m.n++;if(ok)m.ok++;m.last=ok;ST.mcq[it.id]=m;save();
+  document.querySelectorAll('.opt').forEach((b,k)=>{if(k===it.c)b.classList.add('ok');else if(k===j)b.classList.add('no');b.disabled=true});
+  $('#fb').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Correcto.':'Incorrecto. La respuesta es '+String.fromCharCode(97+it.c)+').'}</p><div class="ans">${esc(it.e)}</div>${cites(it.r)}<div class="row"><button class="pri" data-next>Siguiente</button></div>`;return}
+ if(d.next!==undefined){if(it)delete it._done;SES.i++;stage();return}
+ if(d.grade!==undefined&&it){grade(it);return}
+ if(d.model!==undefined&&it){ST.ans[it.id]=$('#ta').value;save();$('#fb').innerHTML=modelBlock(it);return}
+ if(d.self&&it){ST.open[it.id]=d.self;save();SES.i++;stage();return}
+});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.read){ST.read[d.read]=e.target.checked;save();const a=document.querySelector(`.toc a[data-sec-go="${d.read}"]`);if(a)a.classList.toggle('rd',e.target.checked)}});
+let qT=null;document.addEventListener('input',e=>{if(e.target.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{qry=e.target.value.trim();const pos=e.target.selectionStart;route();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},350)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').classList.remove('on')});
+window.addEventListener('hashchange',route);
+// ---------- arranque ----------
+fetch('chapter.json').then(r=>r.json()).then(j=>{CH=j;for(const s of j.secs)SEC[s.id]=s;route();setSync('Progreso en este navegador')}).catch(()=>{$('#app').innerHTML='<p>No se pudo cargar el capítulo. Recarga la página.</p>'});
+(async()=>{try{if(!window.claude||!claude.use)return;sample=await claude.use('sample');const u=await claude.use('user');db=await claude.use('db');
+ if(db&&u){uid=await u.id();if(!uid){db=null;return}const snap=await db.doc('data/users/'+uid+'/progreso').get();const v=snap&&snap.exists?snap.data():null;
+  if(v&&v.st){const remote=JSON.parse(v.st);for(const k of Object.keys(ST)){if(Array.isArray(ST[k]))ST[k]=(remote[k]&&remote[k].length>=ST[k].length)?remote[k]:ST[k];else ST[k]=Object.assign({},ST[k],remote[k])}}
+  setSync('Progreso guardado en tu cuenta');save();if(CH)route()}}catch(e){setSync('Progreso en este navegador')}})();
+}
+</script>
+</body>
+</html>

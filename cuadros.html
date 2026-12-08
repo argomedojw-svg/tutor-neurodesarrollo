@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuadros del neurodesarrollo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, clinical precision: a reference a student keeps open
+   IDEA a ruled planning sheet: one big comparison table per question, citations in the margin
+   PICTURE onset chart: every disorder on one 0–18 year axis, with prevalence and sex ratio beside it
+   COLOUR stone ground, black ink, brick red for the main mark, white panels; night #171513
+   TYPE Schibsted Grotesk 800 titles + Schibsted Grotesk text
+   LAYOUT title across the top, chart full width beneath; below, ruled tables and the matrix; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#10131f);--ink:light-dark(#14172a,#e9ebf5);--mute:light-dark(#5a5f78,#a5abc4);--panel:light-dark(#fff,#181c2c);--rule:light-dark(#e1e3ee,#2a3047);--brick:light-dark(#2340c9,#8ea2ff);--brickp:light-dark(#d5ddff,#26346f);--ok:light-dark(#14172a,#e9ebf5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:70ch}
+.lead{font-size:18px;max-width:62ch}
+.mute{color:var(--mute)}
+.src{font-size:13px;color:var(--mute);white-space:nowrap}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--ink);position:relative;z-index:5}
+nav.scroll a{flex:none;color:var(--bg);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:4px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--brick);color:#fff;outline:none}
+
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:clamp(14px,2vw,24px)}
+/* onset chart */
+.axis,.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,10em) minmax(0,8em);gap:0 16px;align-items:start}
+.axis{font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:4px}
+.ticks{position:relative;height:18px}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row{padding:10px 0;border-bottom:1px solid var(--rule)}
+.row .nm{font-weight:700;line-height:1.25}
+.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.trk{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/18 - 1px),var(--rule) calc(100%/18 - 1px) calc(100%/18));border-radius:2px}
+.seg{position:absolute;top:3px;height:16px;border-radius:2px}
+.seg.m{background:var(--brick)}
+.seg.l{background:var(--brickp)}
+.seg.p{background:transparent;border:2px solid var(--ink);top:2px;height:18px}
+.mk{position:absolute;top:-3px;width:2px;height:28px;background:var(--ink)}
+.nt{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4}
+.num{font-weight:700;font-size:15px;line-height:1.3}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:12px 0 0;color:var(--mute)}
+.legend i{display:inline-block;width:22px;height:12px;vertical-align:-1px;margin-right:6px;border-radius:2px}
+@media(max-width:760px){.axis{grid-template-columns:minmax(0,1fr)}.axis>:not(.ticks){display:none}.row{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px}.row .nm{grid-column:1}.row .tw{grid-column:1/-1;grid-row:2}.row .pv{grid-column:2;grid-row:1;text-align:right}.row .sx{grid-column:3;grid-row:1;text-align:right}}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td.code{font-weight:800;white-space:nowrap;color:var(--brick)}
+tr.grp td{background:var(--ink);color:var(--bg);font-weight:700;padding:6px 10px;font-size:14px}
+td ul{margin:0;padding-left:18px}
+.quiz td.d{filter:blur(6px);cursor:pointer;transition:filter .2s}
+.quiz td.d.show{filter:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--brick)}
+button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-size:13px;color:var(--mute)}.stack td:empty{display:none}.stack tr.grp{display:block}.stack tr.grp td{padding-inline-start:10px}.stack tr.grp td::before{content:none}}
+/* matrix */
+.mapgrid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mx{border-collapse:separate;border-spacing:3px;width:auto;font-size:13px}
+.mx th{border:0;padding:2px 4px;text-align:center;font-size:12px;white-space:nowrap}
+.mx th.rh{text-align:right}
+.mx td{border:0;padding:0}
+.mx button{width:34px;height:34px;min-height:34px;padding:0;border-radius:3px;font-weight:800;font-size:12px;border:1px solid var(--rule);background:transparent}
+.mx button.D{border:2px solid var(--brick);color:var(--brick)}
+.mx button.C{background:var(--mute);color:var(--bg);border-color:var(--mute)}
+.mx button.DC{background:var(--brick);color:#fff;border-color:var(--brick)}
+.mx button.X{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mx button.sel{outline:3px solid var(--ink);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{min-height:40px;font-size:14px;padding:6px 10px}
+.rel{border-top:1px solid var(--rule);padding:10px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.D{border:1.5px solid var(--brick);color:var(--brick)}
+.tag.C{background:var(--mute);color:var(--bg)}
+.tag.X{background:var(--ink);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:16px}
+.err li{margin-bottom:8px}
+.ext{display:block;margin-top:6px;padding:6px 8px;border-left:3px solid #2f6db5;background:light-dark(#eaf1fa,#1b2633);font-size:14px}
+.ext b{color:#2f6db5}
+sup.x{color:#2f6db5;font-weight:800}
+.refs li{margin-bottom:6px;font-size:15px}
+.refs a{color:inherit}
+footer{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band wrap" style="padding-bottom:12px">
+<h1>Trastornos del neurodesarrollo, comparados</h1>
+<p class="lead">Once trastornos en un mismo eje de edad. El patrón que más se repite en el capítulo: <strong>si se cumplen los criterios de ambos, se diagnostican ambos</strong>; las excepciones (TEA sustituye a comunicación social, la jerarquía de los tics) son justo lo que suele preguntarse.</p>
+<p class="mute" style="font-size:14px">Cada dato cita su sección y la línea del archivo <em>01-Transtornos del neurodesarrollo- corregido.md</em>. Solo uso lo que dice ese texto (DSM-5-TR en español).</p>
+</header>
+<nav class="scroll" aria-label="Secciones">
+<a href="#inicio">Edad de inicio</a><a href="#codigos">Códigos y especificadores</a><a href="#epi">Prevalencia y curso</a><a href="#mapa">Mapa diferencial</a><a href="#fuera">Fuera del capítulo</a><a href="#refs">Fuentes externas</a><a href="#supuestos">Supuestos y erratas</a>
+</nav>
+
+<section class="band" id="inicio"><div class="wrap">
+<h2>Cuándo aparece cada uno</h2>
+<p class="mute">Ventana típica de inicio o reconocimiento según «Desarrollo y curso». La barra sólida es lo que el texto da como habitual; la clara, lo temprano o tardío posible; el contorno, el pico de gravedad. Las líneas negras son límites de criterio.</p>
+<div class="panel">
+<div class="axis"><div>Trastorno</div><div class="ticks" id="ticks"></div><div>Prevalencia</div><div>Varón : mujer</div></div>
+<div id="onset"></div>
+<div class="legend"><span><i style="background:var(--brick)"></i>Inicio habitual</span><span><i style="background:var(--brickp)"></i>Posible antes o después</span><span><i style="border:2px solid var(--ink)"></i>Pico de gravedad</span><span><i style="background:var(--ink);width:3px"></i>Límite de criterio</span><span><sup class="x">†</sup> Cifra de fuente externa, no del DSM</span></div>
+</div>
+</div></section>
+
+<section class="band" id="codigos" style="background:var(--panel)"><div class="wrap">
+<h2>Códigos CIE-10-MC, especificadores y umbrales</h2>
+<p class="mute">Todas las categorías codificables del capítulo, incluidas las «otro especificado» y «no especificado».</p>
+<div class="scroll"><table class="stack" id="tcod"><thead><tr><th>Diagnóstico</th><th>Código</th><th>Especificadores</th><th>Umbral clave</th><th>Fuente</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="epi"><div class="wrap">
+<h2>Prevalencia, proporción por sexo y curso</h2>
+<p class="mute">Donde el capítulo no da cifra lo indico como «No consta en el DSM» y añado, en un recuadro azul, el dato de un estudio externo con su referencia. Lo azul no es DSM: son estudios concretos, con su muestra y su país.</p>
+<div class="tools"><button id="qz" aria-pressed="false">Modo repaso: ocultar datos</button><span class="mute" style="font-size:14px">Con el modo activo, toca una celda para revelarla.</span></div>
+<div class="scroll"><table class="stack" id="tepi"><thead><tr><th>Trastorno</th><th>Prevalencia</th><th>Varón : mujer</th><th>Curso y pronóstico</th><th>Riesgo suicida</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="mapa" style="background:var(--panel)"><div class="wrap">
+<h2>Mapa de diagnósticos diferenciales y comorbilidades</h2>
+<p class="mute">Elige un trastorno o una casilla de la matriz. Rojo con contorno: el texto los trata como diagnóstico diferencial. Gris: el texto los da como comórbidos. Rojo sólido: ambas cosas (hay que diferenciarlos y además pueden coexistir). Negro: excluyentes.</p>
+<div class="mapgrid">
+<div class="scroll"><table class="mx" id="mx"></table></div>
+<div><div class="chips" id="chips"></div><div id="det" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="fuera"><div class="wrap">
+<h2>Diferenciales y comorbilidades fuera del capítulo</h2>
+<p class="mute">Lo que el texto compara con trastornos de otros capítulos o con afecciones médicas, con la clave que da para separarlos.</p>
+<div class="cols" id="out"></div>
+</div></section>
+
+<section class="band" id="refs"><div class="wrap">
+<h2>Fuentes externas</h2>
+<p class="mute">Encontradas en PubMed el 6 de diciembre de 2026. Solo completan lo que el capítulo no cuantifica; ninguna reemplaza al DSM.</p>
+<ol class="refs"><li id="ref-Tomblin-1997"><strong>[Tomblin 1997]</strong> Tomblin JB, et al. Prevalence of specific language impairment in kindergarten children. J Speech Lang Hear Res. 1997;40(6):1245-60. <a target="_blank" rel="noopener" href="https://doi.org/10.1044/jslhr.4006.1245">doi:10.1044/jslhr.4006.1245</a></li><li id="ref-Norbury-2016"><strong>[Norbury 2016]</strong> Norbury CF, et al. The impact of nonverbal ability on prevalence and clinical presentation of language disorder: evidence from a population study. J Child Psychol Psychiatry. 2016;57(11):1247-57. <a target="_blank" rel="noopener" href="https://doi.org/10.1111/jcpp.12573">doi:10.1111/jcpp.12573</a></li><li id="ref-Eadie-2015"><strong>[Eadie 2015]</strong> Eadie P, et al. Speech sound disorder at 4 years: prevalence, comorbidities, and predictors in a community cohort of children. Dev Med Child Neurol. 2015;57(6):578-84. <a target="_blank" rel="noopener" href="https://doi.org/10.1111/dmcn.12635">doi:10.1111/dmcn.12635</a></li><li id="ref-Wren-2016"><strong>[Wren 2016]</strong> Wren Y, et al. Prevalence and predictors of persistent speech sound disorder at eight years old. J Speech Lang Hear Res. 2016;59(4):647-73. <a target="_blank" rel="noopener" href="https://doi.org/10.1044/2015_JSLHR-S-14-0282">doi:10.1044/2015_JSLHR-S-14-0282</a></li><li id="ref-Reilly-2013"><strong>[Reilly 2013]</strong> Reilly S, et al. Natural history of stuttering to 4 years of age: a prospective community-based study. Pediatrics. 2013;132(3):460-7. <a target="_blank" rel="noopener" href="https://doi.org/10.1542/peds.2012-3067">doi:10.1542/peds.2012-3067</a></li><li id="ref-Yairi-y-Ambrose-2013"><strong>[Yairi y Ambrose 2013]</strong> Yairi E, Ambrose N. Epidemiology of stuttering: 21st century advances. J Fluency Disord. 2013;38(2):66-87. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jfludis.2012.11.002">doi:10.1016/j.jfludis.2012.11.002</a></li><li id="ref-Saul-2023"><strong>[Saul 2023]</strong> Saul J, et al. Prevalence and functional impact of social (pragmatic) communication disorders. J Child Psychol Psychiatry. 2023;64(3):376-87. <a target="_blank" rel="noopener" href="https://doi.org/10.1111/jcpp.13705">doi:10.1111/jcpp.13705</a></li><li id="ref-Oakley-2015"><strong>[Oakley 2015]</strong> Oakley C, et al. Primary complex motor stereotypies in older children and adolescents: clinical features and longitudinal follow-up. Pediatr Neurol. 2015;52(4):398-403. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.pediatrneurol.2014.11.002">doi:10.1016/j.pediatrneurol.2014.11.002</a></li></ol>
+</div></section>
+
+<section class="band" id="supuestos" style="background:var(--panel)"><div class="wrap">
+<h2>Supuestos y posibles erratas del archivo</h2>
+<div class="cols">
+<div><h3>Supuestos míos</h3><ul class="err">
+<li>Las barras de edad son mi lectura de «Desarrollo y curso». Donde el texto es vago traduje así: «primera infancia» del trastorno de la coordinación = 1 a 6 años; «edad escolar» de la discapacidad intelectual leve = hasta unos 7 años; «primaria» = 6 a 12 años.</li>
+<li>Las relaciones de la matriz salen de «Diagnóstico diferencial», «Comorbilidad», «Características asociadas» y la introducción del capítulo. Si un par no aparece en ninguna, la casilla queda vacía aunque clínicamente se relacionen.</li>
+<li>Agrupo los tres trastornos de tics en una fila de la matriz; sus diferencias están en la tabla de códigos.</li>
+<li>Retraso global del desarrollo (F88) y la discapacidad intelectual no especificada (F79) van en la tabla de códigos, no en la matriz.</li>
+</ul></div>
+<div><h3>Lo que conviene verificar en el libro</h3><ul class="err">
+<li><strong>Línea 67:</strong> dice «una puntuación de 65-70 (70±5)». La cuenta 70±5 da <strong>65-75</strong>; parece un error de OCR o de traducción.</li>
+<li><strong>Línea 841:</strong> la frase «El trastorno de conducta concurre en aproximadamente una cuarta parte de los niños y los adolescentes con trastorno de desregulación disruptiva…» mezcla dos oraciones; falta texto entre «una cuarta parte» y el TDDEA. No uses ese dato hasta cotejarlo.</li>
+<li><strong>F88 aparece dos veces</strong> (retraso global del desarrollo y otro trastorno del neurodesarrollo especificado). No es errata: el DSM-5-TR usa el mismo código para ambos.</li>
+<li><strong>TEA:</strong> el texto da 3:1 en «Prevalencia» (muestras epidemiológicas) y «3 a 4 veces» en «Sexo y género» (diagnósticos). No se contradicen: una cifra es de población y la otra de casos diagnosticados.</li>
+<li><strong>Línea 1089:</strong> dice «trastorno del desarrollo» y omite «de la coordinación».</li>
+</ul></div>
+</div>
+</div></section>
+<footer class="band wrap">Fuente única: capítulo «Trastornos del neurodesarrollo» del DSM-5-TR (versión en español), archivo del proyecto. Material de estudio, no de diagnóstico.</footer>
+
+<script>
+{
+const S=(l,s)=>`<span class="src" role="button" tabindex="0" data-l="${l}" title="Abrir esta sección del capítulo">§ ${s} · l. ${l}</span>`;
+const X=(t,r)=>`<span class="ext"><b>Fuente externa (PubMed):</b> ${t} ${r.map(k=>`<a href="#ref-${k.replace(/ /g,'-')}">[${k}]</a>`).join(' ')}</span>`;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- onset ---------- */
+const MAX=18;
+const on=[
+{n:'Discapacidad intelectual',s:'TDI · F70–F73',seg:[['m',0,2],['l',2,7]],mk:[5],pv:'≈1 %',sx:'1,6:1 leve · 1,2:1 grave',nt:'Graves: hitos retrasados en los 2 primeros años. Leves: pueden no notarse hasta la edad escolar. Antes de 5 años, si no se puede evaluar: retraso global del desarrollo.',src:S('119','TDI › Desarrollo y curso')},
+{n:'Trastorno del lenguaje',s:'F80.2',seg:[['l',1,4],['m',4,6]],mk:[],pv:'≈7–8 %<sup class="x">†</sup>',sx:'≈1,3:1<sup class="x">†</sup>',nt:'Mucha variación temprana; hablar tarde a los 24 meses fue el mejor predictor a los 7 años. Desde los 4 años el diagnóstico es estable y suele persistir.',src:S('223','Lenguaje › Desarrollo y curso')},
+{n:'Sonido del habla',s:'F80.0',seg:[['m',3,5],['l',5,8]],mk:[],pv:'3,4–3,6 %<sup class="x">†</sup>',sx:'Más en varones',nt:'Habla mayoritariamente inteligible a los 3 años; mayoría de sonidos a los 5; algunos sonidos difíciles son normales hasta los 8.',src:S('285','Sonido del habla › Desarrollo y curso')},
+{n:'Fluidez (tartamudeo)',s:'F80.81',seg:[['m',2,7]],mk:[6],pv:'Incidencia 11 % a los 4 años<sup class="x">†</sup>',sx:'Más en varones',nt:'Inicio entre 2 y 7 años; 80–90 % antes de los 6. Se recupera el 65–85 %. Si empieza en la adolescencia o después: F98.5, inicio en el adulto.',src:S('351','Fluidez › Desarrollo y curso')},
+{n:'Comunicación social (pragmático)',s:'F80.82',seg:[['m',4,5],['l',5,13]],mk:[],pv:'0–1,3 % aislado<sup class="x">†</sup>',sx:'Más en varones',nt:'Raro antes de los 4 años. Identificable a los 4–5; las formas leves pueden no verse hasta la adolescencia temprana.',src:S('405','Com. social › Desarrollo y curso')},
+{n:'Espectro autista',s:'TEA · F84.0',seg:[['l',0,1],['m',1,2],['l',2,3]],mk:[],pv:'1–2 % (EE.UU.); mediana mundial 0,62 %',sx:'3:1',nt:'Se reconoce entre los 12 y 24 meses; antes si el retraso es grave, después si es sutil. La pérdida de habilidades suele ocurrir entre los 12 y 24 meses.',src:S('559','TEA › Desarrollo y curso')},
+{n:'TDAH',s:'F90.x',seg:[['l',3,6],['m',6,12]],mk:[12],pv:'7,2 % niños · 2,5 % adultos',sx:'2:1 niños · 1,6:1 adultos',nt:'Antes de los 4 años cuesta distinguirlo de lo normal. Se identifica sobre todo en primaria. Criterio B: algunos síntomas antes de los 12.',src:S('749','TDAH › Desarrollo y curso')},
+{n:'Específico del aprendizaje',s:'F81.x',seg:[['l',3,6],['m',6,12]],mk:[],pv:'5–15 % escolares',sx:'2:1 a 3:1',nt:'Inicio y diagnóstico en la primaria; precursores en preescolar (rimas, nombres de letras, contar). Dura toda la vida.',src:S('979','Aprendizaje › Desarrollo y curso')},
+{n:'Desarrollo de la coordinación',s:'TDC · F82',seg:[['m',1,6]],mk:[],pv:'5–6 % (5–11 años)',sx:'2:1 a 7:1',nt:'Comienza en la primera infancia: hitos motores retrasados, cubiertos, botones, pelota. Persiste en la adolescencia en el 50–70 %.',src:S('1093','TDC › Desarrollo y curso')},
+{n:'Movimientos estereotipados',s:'TME · F98.4',seg:[['m',0,3]],mk:[2],pv:'Complejos ≈3–4 %',sx:'≈1,7:1 clínico<sup class="x">†</sup>',nt:'Comienzan en los 3 primeros años. De los complejos, 80 % antes de los 24 meses, 12 % entre 24 y 35, 8 % a los 36 o después.',src:S('1170','TME › Desarrollo y curso')},
+{n:'Trastornos de tics',s:'F95.0 · F95.1 · F95.2',seg:[['m',4,6],['p',10,12]],mk:[18],pv:'3/1.000 (EE.UU.) · Tourette 3–9/1.000',sx:'2:1 a 4:1',nt:'Primer tic a los 4–6 años (a menudo parpadeo); máxima gravedad a los 10–12; baja en la adolescencia. Criterio C: inicio antes de los 18.',src:S('1294','Tics › Desarrollo y curso')}
+];
+const pct=a=>a/MAX*100;
+document.getElementById('ticks').innerHTML=[0,2,4,6,8,10,12,14,16,18].map(a=>`<span style="left:${pct(a)}%">${a}${a===18?' años':''}</span>`).join('');
+document.getElementById('onset').innerHTML=on.map(r=>`<div class="row"><div class="nm">${r.n}<small>${r.s}</small></div><div class="tw"><div class="trk">${r.seg.map(g=>`<div class="seg ${g[0]}" style="left:${pct(g[1])}%;width:${pct(g[2]-g[1])}%"></div>`).join('')}${r.mk.map(a=>`<div class="mk" style="left:calc(${pct(a)}% - 1px)" title="${a} años"></div>`).join('')}</div><div class="nt">${r.nt} ${r.src}</div></div><div class="pv num">${r.pv}</div><div class="sx num">${r.sx}</div></div>`).join('');
+
+/* ---------- codes ---------- */
+const cod=[
+['g','Discapacidad intelectual'],
+['Trastorno del desarrollo intelectual (discapacidad intelectual)','F70 leve<br>F71 moderado<br>F72 grave<br>F73 profundo','Gravedad según funcionamiento adaptativo (conceptual, social, práctico), no según CI, porque es lo que determina los apoyos.','Criterios A, B y C. CI ≈ 2 DE bajo la media, con margen de ±5 (véase errata).',S('37','TDI › Criterios')+'<br>'+S('59','Especificadores')],
+['Retraso global del desarrollo','F88','—','Menores de 5 años que no pueden evaluarse; se reevalúa.',S('171','Retraso global')],
+['Trastorno del desarrollo intelectual no especificado','F79','—','Mayores de 5 años con evaluación imposible (ceguera, sordera prelingual, conducta grave). Excepcional.',S('177','TDI no especificado')],
+['g','Trastornos de la comunicación'],
+['Trastorno del lenguaje','F80.2','—','Vocabulario reducido, gramática limitada, discurso deteriorado; no se explica por audición, motor ni TDI.',S('191','Lenguaje › Criterios')],
+['Trastorno del sonido del habla','F80.0','—','Producción fonológica que impide la inteligibilidad; excluye parálisis cerebral, paladar hendido, hipoacusia.',S('263','Sonido › Criterios')],
+['Trastorno de la fluidez de inicio en la infancia (tartamudeo)','F80.81','—','Uno o más de 7 signos (repeticiones, prolongaciones, bloqueos…). Inicio tardío: F98.5.',S('313','Fluidez › Criterios')],
+['Trastorno de la comunicación social (pragmático)','F80.82','—','Los 4 déficits del Criterio A; no se explica mejor por TEA.',S('393','Com. social › Criterios')],
+['Trastorno de la comunicación no especificado','F80.9','—','No cumple todos los criterios; no se especifica el motivo.',S('423','Comunicación no esp.')],
+['g','Trastorno del espectro autista'],
+['Trastorno del espectro autista','F84.0','<ul><li>Gravedad (niveles 1, 2, 3), por separado para comunicación social y para conductas restringidas y repetitivas</li><li>Con o sin déficit intelectual</li><li>Con o sin deterioro del lenguaje</li><li>Asociado a afección médica, genética o factor ambiental</li><li>Asociado a problema del neurodesarrollo, mental o del comportamiento</li><li>Con catatonía (código adicional F06.1)</li></ul>','Los 3 déficits del Criterio A + 2 de 4 del Criterio B, actuales o por antecedentes.',S('437','TEA › Criterios')+'<br>'+S('507','Especificadores')],
+['g','TDAH'],
+['TDAH','F90.2 combinada<br>F90.0 inatenta<br>F90.1 hiperactiva/impulsiva','<ul><li>Presentación (últimos 6 meses)</li><li>En remisión parcial</li><li>Gravedad: leve, moderado, grave</li></ul>','6 o más síntomas (5 desde los 17 años) durante 6 meses; algunos antes de los 12; en 2 o más contextos.',S('649','TDAH › Criterios')+'<br>'+S('705','Especificar')],
+['Otro TDAH especificado','F90.8','Se registra el motivo (p. ej., «con síntomas de inatención insuficientes»).','—',S('853','Otro TDAH especificado')],
+['TDAH no especificado','F90.9','—','—',S('861','TDAH no especificado')],
+['g','Trastorno específico del aprendizaje'],
+['Con dificultades en la lectura (dislexia)','F81.0','Precisión, velocidad o fluidez, comprensión. Gravedad: leve, moderado, grave.','1 de 6 síntomas durante 6 meses pese a intervención. Ideal: 1,5 DE bajo la media (≤78, percentil 7).',S('899','Aprendizaje › Especificar')+'<br>'+S('949','Características')],
+['Con dificultad en la expresión escrita','F81.81','Ortografía, gramática y puntuación, claridad u organización.','Igual que arriba; cada área se codifica por separado.',S('909','Aprendizaje › Especificar')],
+['Con dificultad matemática (discalculia)','F81.2','Sentido numérico, memorización de operaciones, cálculo, razonamiento matemático.','Igual que arriba. Desde los 17 años, la historia documentada puede sustituir a las pruebas.',S('917','Aprendizaje › Especificar')],
+['g','Trastornos motores'],
+['Trastorno del desarrollo de la coordinación','F82','—','Habilidades motoras muy por debajo de lo esperado; excluye parálisis cerebral, distrofia y déficit visual.',S('1055','TDC › Criterios')],
+['Trastorno de movimientos estereotipados','F98.4','<ul><li>Con o sin comportamiento autolesivo</li><li>Asociado a afección genética, médica, del neurodesarrollo o factor ambiental</li><li>Gravedad: leve, moderado, grave</li></ul>','Movimiento repetitivo, aparentemente guiado y sin objetivo; no se explica mejor por otro trastorno.',S('1137','TME › Criterios')],
+['Trastorno de la Tourette','F95.2','—','Tics motores múltiples + al menos 1 vocal; más de 1 año; antes de los 18.',S('1218','Tourette')],
+['Trastorno de tics motores o vocales persistente (crónico)','F95.1','Solo con tics motores, o solo con tics vocales (el único trastorno de tics con especificador).','Motores o vocales, no ambos; más de 1 año; antes de los 18; nunca cumplió Tourette.',S('1230','Tics persistente')+'<br>'+S('1264','Especificadores')],
+['Trastorno de tics provisional','F95.0','—','Menos de 1 año; antes de los 18; nunca cumplió los dos anteriores (jerarquía, Criterio E).',S('1250','Tics provisional')],
+['Otro trastorno de tics especificado / no especificado','F95.8 / F95.9','Otro especificado: se registra el motivo (p. ej., «inicio después de los 18 años»).','—',S('1348','Otros tics')],
+['g','Otros trastornos del neurodesarrollo'],
+['Otro trastorno del neurodesarrollo especificado','F88','Se registra el motivo (p. ej., asociado a exposición intrauterina al alcohol).','—',S('1368','Otro especificado')],
+['Trastorno del neurodesarrollo no especificado','F89','—','—',S('1380','No especificado')]
+];
+document.querySelector('#tcod tbody').innerHTML=cod.map(r=>r[0]==='g'?`<tr class="grp"><td colspan="5">${r[1]}</td></tr>`:`<tr><td><strong>${r[0]}</strong></td><td class="code">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+/* ---------- epidemiology ---------- */
+const epi=[
+['Discapacidad intelectual','≈10/1.000; 16/1.000 en países de renta media y 9/1.000 en renta alta; más en jóvenes que en adultos. '+S('115','Prevalencia'),'1,6:1 en formas leves; 1,2:1 en graves; varía mucho entre estudios. '+S('139','Sexo y género'),'Para toda la vida, pero la gravedad puede cambiar. Si las mejoras son estables y generalizadas, el diagnóstico puede dejar de aplicarse. '+S('119','Desarrollo y curso'),'Asociado a trastorno mental comórbido, mayor nivel funcional y estrés reciente. '+S('143','Suicidio')],
+['Trastorno del lenguaje','No consta en el DSM.'+X('7,4 % en preescolares de EE.UU. (n = 7.218 cribados); 7,58 % de origen desconocido y 9,92 % en total al entrar a la escuela en Reino Unido (4–5 años).',['Tomblin 1997','Norbury 2016']),'Más en varones (todos los trastornos de la comunicación). '+S('183','Trastornos de la comunicación')+X('8 % en niños frente a 6 % en niñas (≈1,3:1), una diferencia menor de lo que se creía.',['Tomblin 1997']),'Diagnosticado desde los 4 años, estable y persistente. Peor pronóstico si predomina lo receptivo. '+S('223','Desarrollo y curso')+' '+S('229','Riesgo y pronóstico'),'No lo trata. En niñas, hasta 3 veces más riesgo de agresión sexual en la adultez. '+S('223','Desarrollo y curso')],
+['Sonido del habla','No consta en el DSM.'+X('3,4 % a los 4 años (cohorte australiana, n = 1.494); 3,6 % de trastorno persistente a los 8 años (cohorte ALSPAC, Reino Unido). A los 4 años, el 40,8 % tenía además trastorno del lenguaje.',['Eadie 2015','Wren 2016']),'Más en varones (grupo). '+S('183','Comunicación')+X('Ser varón predice el trastorno en ambas cohortes; no dan una proporción única.',['Eadie 2015','Wren 2016']),'La mayoría responde bien al tratamiento; peor pronóstico con trastorno del lenguaje. '+S('285','Desarrollo y curso'),'No lo trata.'],
+['Fluidez (tartamudeo)','No consta en el DSM.'+X('Incidencia acumulada del 11,2 % a los 4 años (Australia, n = 1.619). La prevalencia promedio a lo largo de la vida sería menor que el 1 % que suele citarse, porque la mayoría se recupera.',['Reilly 2013','Yairi y Ambrose 2013']),'Más en varones; varía con la edad y la causa. '+S('349','Características asociadas')+X('Cerca del inicio la proporción varón:mujer es menor de lo que se creía; aumenta con la edad porque las niñas se recuperan más.',['Yairi y Ambrose 2013']),'Se recupera el 65–85 %; la gravedad a los 8 años predice persistencia. Riesgo en familiares de primer grado: más de 3 veces. '+S('351','Desarrollo y curso')+' '+S('357','Riesgo'),'No lo trata.'],
+['Comunicación social','No consta en el DSM.'+X('Aislado es muy raro: 0–1,3 % a los 5–6 años. Pero el 6,1–10,5 % tiene déficits pragmáticos junto con problemas de lenguaje estructural o síntomas autistas (n = 386).',['Saul 2023']),'Más en varones (grupo). '+S('183','Comunicación'),'Variable: unos mejoran, otros persisten en la adultez. '+S('405','Desarrollo y curso'),'No lo trata.'],
+['Espectro autista','1–2 % en EE.UU. (niños y adultos); mediana mundial 0,62 %. '+S('553','Prevalencia'),'3:1 en muestras epidemiológicas; se diagnostica 3–4 veces más en varones; posible infradiagnóstico en mujeres. '+S('553','Prevalencia')+' '+S('589','Sexo y género'),'No degenerativo; la mayoría mejora en la adolescencia, una minoría empeora. '+S('559','Desarrollo y curso'),'Mayor riesgo de suicidio e intentos, incluso ajustando comorbilidad. '+S('593','Suicidio')],
+['TDAH','7,2 % de los niños (0,1–10,2 % según país); 2,5 % de los adultos. '+S('745','Prevalencia'),'≈2:1 en niños; 1,6:1 en adultos. Las mujeres presentan más inatención. '+S('773','Sexo y género'),'La hiperactividad disminuye; inatención e impulsividad pueden persistir. Una proporción sustancial sigue con deterioro en la adultez. '+S('749','Desarrollo y curso'),'Factor de riesgo de ideación y conducta suicida en niños; en adultos, de intentos si hay comorbilidad. '+S('783','Suicidio')],
+['Específico del aprendizaje','5–15 % en escolares (Brasil, Irlanda del Norte, EE.UU.); en adultos, desconocida. '+S('975','Prevalencia'),'2:1 a 3:1; no se explica por sesgos de evaluación. '+S('1017','Sexo y género'),'Para toda la vida, con expresión variable; ansiedad frecuente. '+S('979','Desarrollo y curso'),'La baja lectura a los 15 años se asocia a ideación y conducta suicida; más intentos en adultos. '+S('1021','Suicidio')],
+['Desarrollo de la coordinación','5–6 % (5–11 años); 7–8 % en Canadá, Suecia y Taiwán; Reino Unido: 1,8 % grave y 3 % probable a los 7 años. '+S('1089','Prevalencia'),'2:1 a 7:1. '+S('1089','Prevalencia'),'Persiste en la adolescencia en el 50–70 %. '+S('1093','Desarrollo y curso'),'No lo trata.'],
+['Movimientos estereotipados','Simples: 5–19 % de niños pequeños típicos. Complejos: ≈3–4 %. En TDI: 4–16 %; en residencias, 10–15 % con autolesión. '+S('1166','Prevalencia'),'No consta en el DSM.'+X('En una muestra clínica de estereotipias primarias complejas, 31 de 49 eran varones (≈1,7:1). Es una muestra pequeña y clínica, no poblacional.',['Oakley 2015']),'Disminuyen en el desarrollo típico; persisten años en el TDI. '+S('1170','Desarrollo y curso'),'No lo trata.'],
+['Trastornos de tics','3/1.000 casos clínicos (EE.UU.); Tourette 3–9/1.000 escolares (Canadá). '+S('1290','Prevalencia'),'2:1 a 4:1; sin diferencias en tipo, inicio ni curso. '+S('1290','Prevalencia')+' '+S('1316','Sexo y género'),'Pico a los 10–12 años, baja en la adolescencia; algunos persisten o empeoran. Heredabilidad 70–85 %. '+S('1294','Desarrollo y curso')+' '+S('1302','Riesgo'),'Tourette o tics crónicos: intentos OR 3,86; muerte por suicidio OR 4,39 (Suecia). '+S('1320','Suicidio')]
+];
+document.querySelector('#tepi tbody').innerHTML=epi.map(r=>`<tr><td><strong>${r[0]}</strong></td>${r.slice(1).map(c=>`<td class="d">${c}</td>`).join('')}</tr>`).join('');
+const tepi=document.getElementById('tepi'),qz=document.getElementById('qz');
+qz.addEventListener('click',()=>{const on=tepi.classList.toggle('quiz');qz.setAttribute('aria-pressed',on);qz.textContent=on?'Mostrar todo':'Modo repaso: ocultar datos';tepi.querySelectorAll('td.d').forEach(td=>td.classList.remove('show'))});
+tepi.addEventListener('click',e=>{const td=e.target.closest('td.d');if(td&&tepi.classList.contains('quiz'))td.classList.add('show')});
+
+/* ---------- matrix ---------- */
+const N=[['DI','Discapacidad intelectual'],['TL','Lenguaje'],['TSH','Sonido del habla'],['TF','Fluidez'],['TCS','Comunicación social'],['TEA','Espectro autista'],['TDAH','TDAH'],['TAp','Aprendizaje'],['TDC','Coordinación'],['TME','Estereotipados'],['Tics','Tics']];
+const E=[
+['TEA','TCS','X','El TEA tiene patrones restringidos y repetitivos (Criterio B), actuales o pasados; el trastorno de comunicación social no. Si se cumplen los criterios de TEA, este sustituye al de comunicación social. Investigar bien la historia: su ausencia actual no excluye TEA.',S('415','Com. social › Dx diferencial')+' '+S('615','TEA › Dx diferencial')],
+['TEA','TDAH','DC','Curso del desarrollo y ausencia de conductas restringidas en el TDAH. El rechazo de pares del TDAH frente a la desvinculación e indiferencia a señales faciales del TEA. Rabieta por cambio de rutina (TEA) frente a rabieta por impulsividad (TDAH). Se añade TDAH si la inatención supera la esperada para la edad mental; es de las comorbilidades más frecuentes del TEA.',S('609','TEA › Dx diferencial')+' '+S('815','TDAH › Dx diferencial')],
+['TEA','DI','DC','TEA si la comunicación social está claramente por debajo del nivel no verbal (motricidad fina, resolución no verbal); DI si no hay discrepancia (Criterio E). El CI en TEA es inestable en la primera infancia: reevaluar.',S('611','TEA › Dx diferencial')+' '+S('155','TDI › Dx diferencial')],
+['TEA','TL','DC','El trastorno del lenguaje no tiene comunicación no verbal anormal ni conductas restringidas; el TEA sí (p. ej., tirar de la mano sin mirar, saberse el alfabeto pero no responder al nombre). Se asocian con frecuencia.',S('613','TEA › Dx diferencial')+' '+S('247','Lenguaje › Dx diferencial')+' '+S('633','TEA › Comorbilidad')],
+['TEA','TME','DC','Las estereotipias ya forman parte del TEA: no se añade TME salvo que haya autolesiones o sean objetivo del tratamiento.',S('619','TEA › Dx diferencial')+' '+S('1190','TME › Dx diferencial')],
+['TEA','TDC','DC','En el TEA puede faltar interés por tareas motoras sin falta de competencia motora. La concurrencia es frecuente; ambos si se cumplen criterios.',S('1123','TDC › Dx diferencial')+' '+S('633','TEA › Comorbilidad')],
+['TEA','TAp','C','Las dificultades específicas del aprendizaje son frecuentes en el TEA.',S('633','TEA › Comorbilidad')],
+['TEA','TF','C','El tartamudeo puede concurrir con TEA.',S('381','Fluidez › Comorbilidad')],
+['TEA','Tics','C','Comorbilidad descrita; los tics crónicos comparten varianza genética con el TEA.',S('1302','Tics › Riesgo')+' '+S('1342','Tics › Comorbilidad')],
+['TEA','TSH','',''],
+['TDAH','TAp','DC','En el aprendizaje, la inatención baja mucho en tareas que no usan el proceso afectado. En el TDAH el problema es usar las aptitudes, no aprenderlas. Concurren más de lo esperado por azar: ambos si se cumplen criterios.',S('809','TDAH › Dx diferencial')+' '+S('1043','Aprendizaje › Dx diferencial')],
+['TDAH','DI','DC','Con DI, los síntomas aparecen en tareas académicas inadecuadas a su nivel y no en las no académicas. TDAH solo si la inatención o hiperactividad es excesiva para la edad mental.',S('813','TDAH › Dx diferencial')+' '+S('159','TDI › Comorbilidad')],
+['TDAH','TME','DC','En el TME el movimiento es fijo y repetitivo (balanceo, morderse); en el TDAH la inquietud es generalizada. El TDAH es comorbilidad frecuente de las estereotipias crónicas.',S('807','TDAH › Dx diferencial')+' '+S('1204','TME › Comorbilidad')],
+['TDAH','Tics','DC','Los tics múltiples pueden confundirse con el jugueteo del TDAH; a veces hace falta observación prolongada. El TDAH es de las comorbilidades más frecuentes de los tics y a menudo deteriora más que los propios tics.',S('807','TDAH › Dx diferencial')+' '+S('1342','Tics › Comorbilidad')],
+['TDAH','TDC','DC','Caerse o chocar por distracción e impulsividad frente a falta real de competencia motora. Es la comorbilidad más frecuente del TDC (≈50 %).',S('1121','TDC › Dx diferencial')+' '+S('1127','TDC › Comorbilidad')],
+['TDAH','TCS','DC','Los déficits primarios del TDAH pueden deteriorar la comunicación social. El TDAH es más frecuente en personas con trastorno de comunicación social.',S('417','Com. social › Dx diferencial')+' '+S('401','Características asociadas')],
+['TDAH','TL','C','Comorbilidad descrita en ambos sentidos.',S('253','Lenguaje › Comorbilidad')+' '+S('845','TDAH › Comorbilidad')],
+['TDAH','TF','C','El tartamudeo puede concurrir con TDAH.',S('381','Fluidez › Comorbilidad')],
+['DI','TL','DC','El retraso del lenguaje es a menudo la forma de presentación de la DI, pero el diagnóstico definitivo de DI requiere pruebas estandarizadas. No hace falta discrepancia verbal/no verbal para diagnosticar trastorno del lenguaje.',S('245','Lenguaje › Dx diferencial')+' '+S('153','TDI › Dx diferencial')],
+['DI','TAp','DC','El aprendizaje exige funcionamiento intelectual normal (CI de al menos 70±5). Con DI, solo si las dificultades superan las esperables por la DI.',S('1033','Aprendizaje › Dx diferencial')+' '+S('153','TDI › Dx diferencial')],
+['DI','TCS','D','Con DI o retraso global, solo se da diagnóstico aparte si la comunicación social está claramente por debajo de las limitaciones intelectuales.',S('421','Com. social › Dx diferencial')],
+['DI','TDC','DC','Con DI, solo si las dificultades motoras superan las atribuibles a la DI.',S('1119','TDC › Dx diferencial')],
+['DI','TME','C','4–16 % de las personas con DI tienen estereotipias y autolesiones; la autolesión puede justificar un diagnóstico aparte de TME.',S('159','TDI › Comorbilidad')+' '+S('1166','TME › Prevalencia')],
+['DI','TF','C','El tartamudeo puede concurrir con DI.',S('381','Fluidez › Comorbilidad')],
+['TME','Tics','DC','Estereotipias: antes de los 3 años, fijas, rítmicas, prolongadas, egosintónicas, sin impulso premonitorio. Tics: inicio a los 4–6, breves, variables, egodistónicos, con sensación premonitoria. Ambos bajan con la distracción. Pueden coexistir.',S('1192','TME › Dx diferencial')+' '+S('1330','Tics › Dx diferencial')+' '+S('1204','TME › Comorbilidad')],
+['TME','TDC','C','Los problemas de coordinación motora son comorbilidad frecuente de las estereotipias crónicas.',S('1204','TME › Comorbilidad')],
+['TF','TAp','DC','Un niño que tartamudea al leer en voz alta puede recibir por error un diagnóstico de dificultad lectora: la velocidad cronometrada no refleja su capacidad real. Pueden coexistir.',S('371','Fluidez › Dx diferencial')+' '+S('381','Comorbilidad')],
+['TF','Tics','D','Los tics vocales de Tourette se distinguen de las repeticiones del tartamudeo por su naturaleza y su ritmo.',S('379','Fluidez › Dx diferencial')],
+['TF','TL','C','Comorbilidad descrita.',S('381','Fluidez › Comorbilidad')],
+['TF','TSH','C','Comorbilidad descrita.',S('381','Fluidez › Comorbilidad')],
+['TL','TSH','C','En muestras clínicas concurren, pero en una gran muestra poblacional de 6 años fue rara (1,3 %). Juntos empeoran el pronóstico del habla.',S('253','Lenguaje › Comorbilidad')+' '+S('293','Sonido › Desarrollo')],
+['TL','TCS','C','El deterioro del lenguaje es la característica asociada más frecuente del trastorno de comunicación social.',S('399','Com. social › Asociadas')+' '+S('253','Lenguaje › Comorbilidad')],
+['TL','TAp','C','Se asocia a dificultades de lectoescritura y aritmética; lo receptivo predice problemas de comprensión lectora.',S('253','Lenguaje › Comorbilidad')+' '+S('229','Riesgo')],
+['TL','TDC','C','Comorbilidad descrita en ambos sentidos.',S('253','Lenguaje › Comorbilidad')+' '+S('1127','TDC › Comorbilidad')],
+['TSH','TAp','C','Con trastorno del lenguaje asociado, el del habla puede vincularse al de aprendizaje.',S('293','Sonido › Desarrollo')],
+['TCS','TAp','C','El trastorno de aprendizaje es más frecuente en estos individuos; los antecedentes familiares de aprendizaje aumentan el riesgo.',S('401','Com. social › Asociadas')+' '+S('409','Riesgo')],
+['TAp','TDC','C','Sobre todo lectura y expresión escrita.',S('1127','TDC › Comorbilidad')],
+['TAp','Tics','C','Comorbilidad descrita.',S('1342','Tics › Comorbilidad')]
+].filter(e=>e[2]);
+const key=(a,b)=>[a,b].sort().join('|');
+const EM=new Map(E.map(e=>[key(e[0],e[1]),e]));
+const lab={D:'Diferencial',C:'Comorbilidad',DC:'Diferencial + comorbilidad',X:'Excluyentes'};
+const mx=document.getElementById('mx');
+mx.innerHTML='<tr><th></th>'+N.map(n=>`<th scope="col" title="${n[1]}">${n[0]}</th>`).join('')+'</tr>'+N.map((r,i)=>`<tr><th class="rh" scope="row" title="${r[1]}">${r[0]}</th>${N.map((c,j)=>{if(j>=i)return '<td></td>';const e=EM.get(key(r[0],c[0]));return `<td><button data-p="${key(r[0],c[0])}" class="${e?e[2]:''}" aria-label="${r[1]} y ${c[1]}: ${e?lab[e[2]]:'sin relación en el texto'}">${e?(e[2]==='DC'?'D+C':e[2]):''}</button></td>`}).join('')}</tr>`).join('');
+const full=a=>N.find(n=>n[0]===a)[1];
+const tag=t=>t==='DC'?'<span class="tag D">D</span><span class="tag C">C</span>':t==='X'?'<span class="tag X">Excluyentes</span>':`<span class="tag ${t}">${t==='D'?'Diferencial':'Comorbilidad'}</span>`;
+const relHTML=(e,me)=>{const o=me?(e[0]===me?e[1]:e[0]):null;return `<div class="rel"><h3>${me?'vs '+full(o):full(e[0])+' vs '+full(e[1])}</h3>${tag(e[2])}<p style="margin-top:6px">${e[3]}</p>${e[4]}</div>`};
+const det=document.getElementById('det'),chips=document.getElementById('chips');
+chips.innerHTML=N.map(n=>`<button data-n="${n[0]}" aria-pressed="false">${n[1]}</button>`).join('');
+const sel=(n)=>{chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));mx.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.p.split('|').includes(n)));const es=E.filter(e=>e[0]===n||e[1]===n);det.innerHTML=`<h3 style="font-size:20px">${full(n)}: ${es.length} relaciones en el capítulo</h3>`+es.sort((a,b)=>'XDCD'.indexOf(a[2][0])-'XDCD'.indexOf(b[2][0])).map(e=>relHTML(e,n)).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(b.dataset.n)});
+mx.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;mx.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));const e=EM.get(b.dataset.p);const[a,c]=b.dataset.p.split('|');det.innerHTML=e?relHTML(e):`<div class="rel"><h3>${full(a)} y ${full(c)}</h3><p class="mute">El capítulo no los compara ni los da como comórbidos.</p></div>`});
+sel('TEA');
+
+/* ---------- outside ---------- */
+const out=[
+['Discapacidad intelectual','Trastorno neurocognitivo mayor o leve: implica pérdida de función; ambos si la pérdida ocurre sobre una DI (p. ej., Down con Alzheimer). '+S('147','Dx diferencial'),'TDAH, depresivo y bipolar, ansiedad, control de impulsos, TNC mayor; parálisis cerebral y epilepsia 3–4 veces más; obesidad. '+S('157','Comorbilidad')],
+['Trastorno del lenguaje','Variaciones normales (difícil antes de los 4 años), hipoacusia, afasia epiléptica o Landau-Kleffner, regresión del lenguaje. '+S('239','Dx diferencial'),'Antecedentes familiares de trastornos del habla o el lenguaje. '+S('253','Comorbilidad')],
+['Sonido del habla','Variaciones normales y bilingüismo, hipoacusia, defectos estructurales (paladar hendido), disartria, mutismo selectivo. '+S('295','Dx diferencial'),'Síndromes genéticos: Down, deleción 22q, FOXP2. '+S('307','Comorbilidad')],
+['Fluidez (tartamudeo)','Déficit sensitivo, disfluencias normales, bilingüismo, efecto de medicación, inicio en el adulto (F98.5). '+S('365','Dx diferencial'),'Ansiedad social, trastornos comiciales. '+S('381','Comorbilidad')],
+['Comunicación social','Ansiedad social: la habilidad se desarrolló pero no se usa por miedo; en el pragmático nunca fue eficaz. '+S('419','Dx diferencial'),'Problemas emocionales y conductuales. '+S('399','Asociadas')],
+['Espectro autista','Mutismo selectivo, síndrome de Rett (fase regresiva de 1 a 4 años), ansiedad, TOC (en el TEA la repetición puede ser placentera), esquizofrenia (hay período normal previo y alucinaciones), trastornos de la personalidad, sobre todo esquizotípico. '+S('607','Dx diferencial'),'≈70 % tiene un trastorno mental comórbido y 40 % dos o más: ansiedad (fobia específica hasta 30 %), depresión, TDAH, TERIA; epilepsia, estreñimiento; catatonía. '+S('633','Comorbilidad')+' '+S('625','Ansiedad')],
+['TDAH','Negativista desafiante, explosivo intermitente, apego reactivo, ansiedad, TEPT (en menores de 6 imita al TDAH), depresión, bipolar (episódico, 4 días o más), desregulación disruptiva, sustancias, personalidad, psicosis, medicación, neurocognitivo. '+S('801','Dx diferencial'),'TND en ≈1/2 de la combinada y ≈1/4 de la inatenta; ansiedad, depresión, TOC; sustancias; personalidad antisocial; problemas de sueño en 1/4 a 1/2; alergias, autoinmunes, epilepsia. '+S('841','Comorbilidad')],
+['Específico del aprendizaje','Variaciones normales por falta de oportunidad educativa, causa neurológica o sensorial, trastornos neurocognitivos, psicosis. '+S('1029','Dx diferencial'),'Ansiedad, depresión, problemas conductuales. '+S('1047','Comorbilidad')],
+['Desarrollo de la coordinación','Afección médica (parálisis cerebral, cerebelo, neuromuscular), síndrome de hiperlaxitud articular. '+S('1115','Dx diferencial'),'Problemas disruptivos y emocionales, hiperlaxitud articular. '+S('1127','Comorbilidad')],
+['Movimientos estereotipados','Desarrollo normal, TOC, tricotilomanía y excoriación (inicio en la pubertad), discinesias, conductas inducidas por anfetaminas, estereotipias funcionales. '+S('1186','Dx diferencial'),'Ansiedad. Síndromes: Lesch-Nyhan, Rett, X frágil, Cornelia de Lange, Smith-Magenis. '+S('1204','Comorbilidad')+' '+S('1198','Dx diferencial')],
+['Trastornos de tics','Estereotipias, corea, distonía, discinesias paroxísticas, mioclonías (no se suprimen ni tienen impulso previo), compulsiones del TOC, tics funcionales. '+S('1330','Dx diferencial'),'TOC, conducta disruptiva; ansiedad por separación en prepúberes; ánimo, ansiedad y sustancias en adolescentes y adultos; enfermedades autoinmunes. '+S('1342','Comorbilidad')+' '+S('1294','Desarrollo')]
+];
+document.getElementById('out').innerHTML=out.map(o=>`<div class="panel"><h3>${o[0]}</h3><p><strong>Diferenciar de:</strong> ${o[1]}</p><p style="margin:0"><strong>Concurre con:</strong> ${o[2]}</p></div>`).join('');
+}
+</script>
+<style>.src[data-l]{cursor:pointer;color:var(--brick);text-decoration:underline dotted;text-underline-offset:3px}.src[data-l]:hover{text-decoration-style:solid}html,body{overflow:hidden}body>header{display:none}</style>
+<script>
+(()=>{const P=window.parent;if(P===window)return;
+const post=m=>P.postMessage(Object.assign({cuadros:1},m),'*');
+let last=0;const size=()=>{const h=document.documentElement.scrollHeight;if(Math.abs(h-last)>2){last=h;post({h})}};
+new ResizeObserver(size).observe(document.body);window.addEventListener('load',size);setTimeout(size,300);
+const open=el=>post({line:+el.dataset.l});
+document.addEventListener('click',e=>{const c=e.target.closest('.src[data-l]');if(c){open(c);return}
+ const a=e.target.closest('a[href^="#"]');if(a){const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();post({y:t.getBoundingClientRect().top+window.scrollY})}}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.src[data-l]')){e.preventDefault();open(e.target)}});
+window.addEventListener('message',e=>{if(e.source===P&&e.data&&e.data.theme!==undefined){if(e.data.theme)document.documentElement.dataset.theme=e.data.theme;else delete document.documentElement.dataset.theme}});
+post({ready:1});})();
+</script>
+</body>
+</html>

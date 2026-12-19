@@ -98,7 +98,8 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px 
 .drawer.on{display:block}
 .dpanel{position:absolute;right:0;top:0;bottom:0;width:min(640px,100%);background:var(--bg);overflow:auto;padding:20px 22px 40px;box-shadow:-10px 0 40px rgb(0 0 0/.25)}
 .err li{margin-bottom:12px;max-width:75ch}
-.sync{font-size:12px;padding:4px 10px;border-radius:999px;background:rgb(255 255 255/.18)}
+.sync{font-size:12px;padding:4px 12px;border-radius:999px;background:rgb(255 255 255/.18);color:#fff;border:0;min-height:32px;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sync:hover{background:rgb(255 255 255/.3)}
+.authf label{display:block;font-size:14px;font-weight:600;margin:10px 0}.authf input{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:400}.authf button[type=submit]{margin-top:6px}
 .exam-top{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
 .clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.clock.low{color:var(--ac)}
 .cfg{display:grid;gap:14px;max-width:640px}.cfg fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cfg legend{font-weight:600;padding:0 6px}
@@ -176,12 +177,14 @@ mark.hl.flash{outline:3px solid var(--ac);outline-offset:2px}
 </head>
 <body>
 <header>
- <div class="top"><h1>Tutor de neurodesarrollo · DSM-5-TR</h1><span class="sync" id="sync">Cargando…</span></div>
+ <div class="top"><h1>Tutor de neurodesarrollo · DSM-5-TR</h1><button class="sync" id="sync" type="button" title="Tu cuenta">Cargando…</button></div>
  <nav id="nav"><a href="#inicio">Inicio</a><a href="#leer">Leer el capítulo</a><a href="#estudiar">Estudiar</a><a href="#repaso">Repaso del día</a><a href="#examen">Examen</a><a href="#cuadros">Cuadros</a><a href="#erratas">Notas críticas</a></nav>
 </header>
 <main id="app"><p>Cargando el capítulo…</p></main>
 <div class="drawer" id="drawer"><div class="dpanel" id="dpanel"></div></div>
 <div class="hlbar" id="hlbar" hidden role="toolbar" aria-label="Resaltador"></div>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
 <script src="data.js"></script>
 <script src="lector-intro.js"></script>
 <script>
@@ -189,13 +192,14 @@ mark.hl.flash{outline:3px solid var(--ac);outline-offset:2px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CH=null, SEC={}, db=null, uid=null, sample=null;
-let ST={cards:{},mcq:{},open:{},read:{},ans:{},exams:[],hl:{},pref:{},pos:{},rep:{},exCur:{}};
+const blankST=()=>({cards:{},mcq:{},open:{},read:{},ans:{},exams:[],hl:{},pref:{},pos:{},rep:{},exCur:{}});
+let ST=blankST();
 const DAY=864e5, IV=[0,1,2,4,8,16];
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 // ---------- persistencia ----------
 let saveT=null;
 function save(){try{localStorage.setItem('tutorND',JSON.stringify(ST))}catch(e){}
- clearTimeout(saveT);saveT=setTimeout(async()=>{if(!db||!uid)return;try{await db.doc('data/users/'+uid+'/progreso').set({st:JSON.stringify(ST),t:Date.now()});setSync('Progreso guardado en tu cuenta')}catch(e){setSync('Guardado solo en este navegador')}},800)}
+ clearTimeout(saveT);saveT=setTimeout(async()=>{if(SB){if(SBU&&!sbBusy)sbPush().catch(()=>{});return}if(!db||!uid)return;try{await db.doc('data/users/'+uid+'/progreso').set({st:JSON.stringify(ST),t:Date.now()});setSync('Progreso guardado en tu cuenta')}catch(e){setSync('Guardado solo en este navegador')}},800)}
 function setSync(t){$('#sync').textContent=t}
 try{const l=localStorage.getItem('tutorND');if(l)ST=Object.assign(ST,JSON.parse(l))}catch(e){}
 // ---------- utilidades ----------
@@ -226,7 +230,7 @@ function vInicio(){
  <a class="door" href="#examen"><span class="n">3 · EXAMEN</span><b>Hacer un examen</b><span>Elige unidades, número de preguntas y tiempo. Al final ves tu nota por unidad y cada fallo con su cita.</span></a>
  <a class="door" href="#cuadros"><span class="n">4 · CUADROS</span><b>Cuadros comparativos</b><span>Edad de inicio, códigos, prevalencia y curso, y el mapa diferencial de once trastornos, con datos de PubMed marcados aparte.</span></a>
  </div>
- <div class="hero"><div><h3 style="margin-top:0">Tu progreso</h3><p class="note">Se guarda en tu cuenta cuando el visor lo permite y, si no, en este navegador.</p>
+ <div class="hero"><div><h3 style="margin-top:0">Tu progreso</h3><p class="note">Se guarda en tu cuenta si iniciaste sesión (botón de arriba a la derecha) y, si no, solo en este navegador.</p>
  <div class="row"><a href="#repaso"><button class="pri">Repaso del día (${due} tarjetas)</button></a></div></div>
  <div class="stats"><div class="stat"><b>${readN}/${CH.secs.length}</b><span>secciones leídas</span></div><div class="stat"><b>${allC.filter(c=>(ST.cards[c.id]?.box||0)>=3).length}/${allC.length}</b><span>tarjetas dominadas</span></div>
  <div class="stat"><b>${mOk}/${allM.length}</b><span>preguntas acertadas</span></div><div class="stat"><b>${Object.values(ST.open).filter(v=>v==='bien').length}</b><span>respuestas abiertas y casos resueltos bien</span></div></div></div>
@@ -531,9 +535,76 @@ document.addEventListener('change',e=>{const d=e.target.dataset;if(d.read){ST.re
 let qT=null;document.addEventListener('input',e=>{if(e.target.id==='ta'&&SES&&SES.list&&SES.list[SES.i]){ST.ans[SES.list[SES.i].id]=e.target.value;save();return}if(e.target.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{qry=e.target.value.trim();const pos=e.target.selectionStart;route();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},350)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawer').classList.remove('on');hlHide()}});
 window.addEventListener('hashchange',route);
+
+// ---------- cuentas (Supabase) ----------
+// Si config.js tiene URL y clave, cada usuario guarda su avance en la tabla "progreso" (ver supabase/schema.sql).
+const CFG=window.TUTOR_CFG||{};let SB=null,SBU=null,sbBusy=false,sbLast=0,sbErr='';
+const OWN='tutorND-owner';
+if(window.supabase&&CFG.supabaseUrl&&CFG.supabaseAnonKey){try{SB=supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){SB=null}}
+function mergeST(local,remote){const out={...blankST(),...local};
+ for(const k of Object.keys(remote||{})){const r=remote[k],l=out[k];
+  if(k==='exCur'||k==='rep'){out[k]=r&&Object.keys(r).length?r:(l||{});continue}
+  if(Array.isArray(r)){const seen=new Set();out[k]=[...(Array.isArray(l)?l:[]),...r].filter(x=>{const key=JSON.stringify(x);if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>((a&&a.d)||0)-((b&&b.d)||0)).slice(-50)}
+  else if(r&&typeof r==='object')out[k]={...(l||{}),...r};else out[k]=r}
+ return out}
+async function sbPush(){if(!SB||!SBU)return;const {error}=await SB.from('progreso').upsert({user_id:SBU.id,st:ST,updated_at:new Date().toISOString()});
+ if(error){sbErr=error.message;acctLabel();throw error}sbErr='';sbLast=Date.now();acctLabel()}
+async function sbPull(){const {data,error}=await SB.from('progreso').select('st,updated_at').eq('user_id',SBU.id).maybeSingle();if(error)throw error;return data}
+async function onLogin(user){if(sbBusy||(SBU&&SBU.id===user.id))return;sbBusy=true;SBU=user;acctLabel('Sincronizando…');
+ try{const owner=localStorage.getItem(OWN);const local=owner&&owner!==user.id?blankST():ST;const row=await sbPull();
+  ST=row&&row.st?mergeST(local,row.st):{...blankST(),...local};localStorage.setItem(OWN,user.id);try{localStorage.setItem('tutorND',JSON.stringify(ST))}catch(e){}
+  SES=null;if(!EX)restoreEx();await sbPush();if(CH)route()}
+ catch(e){sbErr=e.message||'error';acctLabel()}finally{sbBusy=false}}
+async function onLogout(){localStorage.removeItem('tutorND');localStorage.removeItem(OWN);localStorage.removeItem('tutorND-cuadros');
+ SBU=null;ST=blankST();SES=null;EX=null;clearInterval(exT);acctLabel();if(CH)route()}
+function acctLabel(t){const b=$('#sync');if(!b)return;
+ if(!SB){b.textContent=t||'Progreso en este navegador';return}
+ b.textContent=t||(SBU?(sbErr?'⚠ No se pudo guardar · '+SBU.email:'✓ '+SBU.email):'Iniciar sesión · guardar avance')}
+const ERRES={'Invalid login credentials':'Correo o contraseña incorrectos.','Email not confirmed':'Todavía no confirmas tu correo: revisa tu bandeja (y la carpeta de spam).','User already registered':'Ese correo ya tiene una cuenta. Inicia sesión.','email rate limit exceeded':'Se alcanzó el límite de correos del servidor. Inténtalo en una hora.','Password should be at least 6 characters.':'La contraseña debe tener al menos 8 caracteres.','Unable to validate email address: invalid format':'El correo no tiene un formato válido.','Signups not allowed for this instance':'El registro está cerrado: pide una invitación.'};
+const errEs=e=>ERRES[e&&e.message]||(e&&e.message)||'Algo falló. Inténtalo de nuevo.';
+let acctTab='login';
+function acctPanel(msg,kind){const P=$('#dpanel');
+ if(!SB){return}
+ if(acctTab==='newpass'){P.innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><b>Nueva contraseña</b><button data-close>Cerrar</button></div><form class="authf" id="authf" data-act="newpass"><label>Escribe tu nueva contraseña<input type="password" name="pw" minlength="8" required autocomplete="new-password"></label><button class="pri" type="submit">Guardar contraseña</button></form><div id="authmsg">${msg?`<p class="verdict ${kind||'no'}">${esc(msg)}</p>`:''}</div>`;return}
+ if(SBU){P.innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><b>Tu cuenta</b><button data-close>Cerrar</button></div>
+  <p>Sesión iniciada como <b>${esc(SBU.email)}</b>.</p><p class="note">${sbErr?'⚠ El último guardado falló: '+esc(sbErr):sbLast?'Último guardado en la nube: '+new Date(sbLast).toLocaleTimeString('es'):'Tu avance se guarda en la nube cada vez que estudias.'} Puedes entrar desde cualquier dispositivo con este correo y verás lo mismo.</p>
+  <div class="row"><button class="pri" data-acctsync>Sincronizar ahora</button><button data-acctout>Cerrar sesión</button></div>
+  <h3>Tus datos</h3><p class="note">Se guarda tu correo y tu avance de estudio (tarjetas, respuestas, exámenes y resaltados), solo para este tutor.</p>
+  <div class="row"><button data-acctdel>Borrar mi cuenta y mis datos</button></div><div id="authmsg">${msg?`<p class="verdict ${kind||'ok'}">${esc(msg)}</p>`:''}</div>`;return}
+ const T={login:'Iniciar sesión',signup:'Crear cuenta',reset:'Olvidé mi contraseña'};
+ P.innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><b>Tu cuenta</b><button data-close>Cerrar</button></div>
+ <p class="note">Con una cuenta, tu avance y tus resultados se guardan en la nube y los ves en cualquier dispositivo. Sin cuenta, se guardan solo en este navegador.</p>
+ <div class="modes">${Object.entries(T).map(([k,l])=>`<button data-authtab="${k}" class="${acctTab===k?'on':''}">${l}</button>`).join('')}</div>
+ <form class="authf" id="authf" data-act="${acctTab}"><label>Correo<input type="email" name="em" required autocomplete="email"></label>
+ ${acctTab!=='reset'?`<label>Contraseña${acctTab==='signup'?' (mínimo 8 caracteres)':''}<input type="password" name="pw" ${acctTab==='signup'?'minlength="8"':''} required autocomplete="${acctTab==='signup'?'new-password':'current-password'}"></label>`:''}
+ ${acctTab==='signup'?'<p class="note">Guardamos solo tu correo y tu avance de estudio, para este tutor. Puedes borrar tu cuenta y tus datos cuando quieras desde aquí.</p>':''}
+ ${acctTab==='login'&&localStorage.getItem('tutorND')&&!localStorage.getItem(OWN)?'<p class="note">El avance que ya tienes en este navegador se sumará a tu cuenta.</p>':''}
+ <button class="pri" type="submit">${T[acctTab]==='Olvidé mi contraseña'?'Enviarme un enlace':T[acctTab]}</button></form><div id="authmsg">${msg?`<p class="verdict ${kind||'no'}">${esc(msg)}</p>`:''}</div>`}
+function openAcct(){if(!SB)return;acctPanel();$('#drawer').classList.add('on');$('#dpanel').scrollTop=0}
+document.addEventListener('click',async e=>{const t=e.target.closest('#sync,button');if(!t)return;const d=t.dataset;
+ if(t.id==='sync'){openAcct();return}
+ if(d.authtab){acctTab=d.authtab;acctPanel();return}
+ if(d.acctsync!==undefined){try{const row=await sbPull();if(row&&row.st)ST=mergeST(ST,row.st);await sbPush();acctPanel('Sincronizado.','ok');if(CH&&!$('#drawer').classList.contains('on'))route()}catch(er){acctPanel(errEs(er))}return}
+ if(d.acctout!==undefined){try{await sbPush()}catch(er){}await SB.auth.signOut();acctTab='login';acctPanel('Sesión cerrada. Tu avance quedó guardado en tu cuenta.','ok');return}
+ if(d.acctdel!==undefined){if(!confirm('Esto borra tu cuenta y todo tu avance guardado en la nube. No se puede deshacer. ¿Continuar?'))return;
+  const {error}=await SB.rpc('borrar_mi_cuenta');if(error){acctPanel(errEs(error));return}await SB.auth.signOut();acctTab='login';acctPanel('Tu cuenta y tus datos fueron borrados.','ok');return}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='authf')return;e.preventDefault();const f=e.target,act=f.dataset.act,em=f.em&&f.em.value.trim(),pw=f.pw&&f.pw.value;
+ const btn=f.querySelector('[type=submit]');btn.disabled=true;const back=location.origin+location.pathname;
+ try{if(act==='login'){const {error}=await SB.auth.signInWithPassword({email:em,password:pw});if(error)throw error;$('#drawer').classList.remove('on')}
+  else if(act==='signup'){if(pw.length<8)throw {message:'Password should be at least 6 characters.'};const {data,error}=await SB.auth.signUp({email:em,password:pw,options:{emailRedirectTo:back}});if(error)throw error;
+   if(data.session)$('#drawer').classList.remove('on');else acctPanel('Cuenta creada. Te enviamos un correo para confirmarla: abre el enlace y vuelve a iniciar sesión.','ok')}
+  else if(act==='reset'){const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:back});if(error)throw error;acctPanel('Si ese correo tiene cuenta, te llegará un enlace para crear una contraseña nueva.','ok')}
+  else if(act==='newpass'){const {error}=await SB.auth.updateUser({password:pw});if(error)throw error;acctTab='login';acctPanel('Contraseña actualizada.','ok')}}
+ catch(er){const m=$('#authmsg');if(m&&f.isConnected)m.innerHTML=`<p class="verdict no">${esc(errEs(er))}</p>`;else acctPanel(errEs(er))}finally{if(btn.isConnected)btn.disabled=false}});
+if(SB){SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{
+  if(ev==='PASSWORD_RECOVERY'){acctTab='newpass';openAcct()}
+  if(session&&session.user&&(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'))onLogin(session.user);
+  else if(ev==='SIGNED_OUT'&&SBU)onLogout();
+  else if(ev==='INITIAL_SESSION'&&!session)acctLabel()},0)});
+ document.addEventListener('visibilitychange',async()=>{if(document.hidden||!SBU||sbBusy)return;try{const row=await sbPull();if(row&&row.st&&Date.parse(row.updated_at)>sbLast+1000){ST=mergeST(ST,row.st);try{localStorage.setItem('tutorND',JSON.stringify(ST))}catch(e){}}}catch(e){}})}
 // ---------- arranque ----------
-fetch('chapter.json').then(r=>r.json()).then(j=>{CH=j;for(const s of j.secs)SEC[s.id]=s;restoreEx();route();setSync('Progreso en este navegador')}).catch(()=>{$('#app').innerHTML='<p>No se pudo cargar el capítulo. Recarga la página.</p>'});
-(async()=>{try{if(!window.claude||!claude.use)return;sample=await claude.use('sample');const u=await claude.use('user');db=await claude.use('db');
+fetch('chapter.json').then(r=>r.json()).then(j=>{CH=j;for(const s of j.secs)SEC[s.id]=s;restoreEx();route();if(!SB||!SBU)acctLabel()}).catch(()=>{$('#app').innerHTML='<p>No se pudo cargar el capítulo. Recarga la página.</p>'});
+(async()=>{try{if(SB||!window.claude||!claude.use)return;sample=await claude.use('sample');const u=await claude.use('user');db=await claude.use('db');
  if(db&&u){uid=await u.id();if(!uid){db=null;return}const snap=await db.doc('data/users/'+uid+'/progreso').get();const v=snap&&snap.exists?snap.data():null;
   if(v&&v.st){const remote=JSON.parse(v.st);for(const k of Object.keys(ST)){if(Array.isArray(ST[k]))ST[k]=(remote[k]&&remote[k].length>=ST[k].length)?remote[k]:ST[k];else ST[k]=Object.assign({},ST[k],remote[k])}}
   setSync('Progreso guardado en tu cuenta');save();if(CH)route()}}catch(e){setSync('Progreso en este navegador')}})();

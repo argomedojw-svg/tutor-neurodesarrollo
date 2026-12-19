@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<script>try{var t=localStorage.getItem('tutorND-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Tutor de neurodesarrollo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -103,7 +104,7 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px 
 .drawer.on{display:block}
 .dpanel{position:absolute;right:0;top:0;bottom:0;width:min(640px,100%);background:var(--bg);overflow:auto;padding:20px 22px 40px;box-shadow:-10px 0 40px rgb(0 0 0/.25)}
 .err li{margin-bottom:12px;max-width:75ch}
-.sync{font-size:12px;padding:4px 12px;border-radius:999px;background:rgb(255 255 255/.18);color:#fff;border:0;min-height:32px;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sync:hover{background:rgb(255 255 255/.3)}
+.sync{font-size:12px;padding:4px 12px;border-radius:999px;background:rgb(255 255 255/.18);color:#fff;border:0;min-height:32px;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sync:hover{background:rgb(255 255 255/.3)}.topr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .authf label{display:block;font-size:14px;font-weight:600;margin:10px 0}.authf input{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:400}.authf button[type=submit]{margin-top:6px}
 .exam-top{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
 .clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.clock.low{color:var(--ac)}
@@ -182,7 +183,7 @@ mark.hl.flash{outline:3px solid var(--ac);outline-offset:2px}
 </head>
 <body>
 <header>
- <div class="top"><h1>Tutor de neurodesarrollo · DSM-5-TR</h1><button class="sync" id="sync" type="button" title="Tu cuenta">Cargando…</button></div>
+ <div class="top"><h1>Tutor de neurodesarrollo · DSM-5-TR</h1><div class="topr"><button class="sync" id="themeb" type="button"></button><button class="sync" id="sync" type="button" title="Tu cuenta">Cargando…</button></div></div>
  <nav id="nav"><a href="#inicio">Inicio</a><a href="#leer">Leer el capítulo</a><a href="#estudiar">Estudiar</a><a href="#repaso">Repaso del día</a><a href="#examen">Examen</a><a href="#cuadros">Cuadros</a><a href="#erratas">Notas críticas</a></nav>
 </header>
 <main id="app"><p>Cargando el capítulo…</p></main>
@@ -618,6 +619,13 @@ if(SB){SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>{
   else if(ev==='SIGNED_OUT'&&SBU)onLogout();
   else if(ev==='INITIAL_SESSION'&&!session)acctLabel()},0)});
  document.addEventListener('visibilitychange',async()=>{if(document.hidden||!SBU||sbBusy)return;try{const row=await sbPull();if(row&&row.st&&Date.parse(row.updated_at)>sbLast+1000){ST=mergeST(ST,row.st);try{localStorage.setItem('tutorND',JSON.stringify(ST))}catch(e){}}}catch(e){}})}
+// ---------- tema claro / oscuro ----------
+const THEMES=[['','◐ Automático','Sigue el modo de tu sistema'],['light','☀ Claro','Modo claro'],['dark','☾ Oscuro','Modo oscuro']];
+function applyTheme(t){const r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme;try{t?localStorage.setItem('tutorND-theme',t):localStorage.removeItem('tutorND-theme')}catch(e){}
+ const m=THEMES.find(x=>x[0]===(t||''))||THEMES[0],b=$('#themeb');if(b){b.textContent=m[1];b.title=m[2]+'. Toca para cambiar.';b.setAttribute('aria-label','Tema: '+m[1].slice(2)+'. Cambiar tema')}
+ const f=$('#cfr');if(f&&f.contentWindow)f.contentWindow.postMessage({theme:t||''},'*')}
+applyTheme(document.documentElement.dataset.theme||'');
+$('#themeb').addEventListener('click',()=>{const cur=document.documentElement.dataset.theme||'',i=THEMES.findIndex(x=>x[0]===cur);applyTheme(THEMES[(i+1)%THEMES.length][0])});
 // ---------- arranque ----------
 fetch('chapter.json').then(r=>r.json()).then(j=>{CH=j;for(const s of j.secs)SEC[s.id]=s;restoreEx();route();if(!SB||!SBU)acctLabel()}).catch(()=>{$('#app').innerHTML='<p>No se pudo cargar el capítulo. Recarga la página.</p>'});
 (async()=>{try{if(SB||!window.claude||!claude.use)return;sample=await claude.use('sample');const u=await claude.use('user');db=await claude.use('db');

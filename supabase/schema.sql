@@ -9,7 +9,12 @@ create table if not exists public.progreso (
   constraint progreso_tamano check (octet_length(st::text) < 2000000)
 );
 
--- 2. Seguridad por fila: cada persona solo puede ver y cambiar SU propio avance.
+-- 2. Permisos de la API: solo usuarios con sesión iniciada; los visitantes anónimos no tocan la tabla.
+--    (Explícito porque los proyectos nuevos pueden no dar acceso automático a las tablas nuevas.)
+revoke all on table public.progreso from anon;
+grant select, insert, update, delete on table public.progreso to authenticated;
+
+-- 3. Seguridad por fila: cada persona solo puede ver y cambiar SU propio avance.
 alter table public.progreso enable row level security;
 
 drop policy if exists "leer mi progreso"       on public.progreso;
@@ -26,7 +31,7 @@ create policy "actualizar mi progreso" on public.progreso
 create policy "borrar mi progreso" on public.progreso
   for delete to authenticated using ((select auth.uid()) = user_id);
 
--- 3. Derecho a borrar: cada usuario puede eliminar su cuenta (y, en cascada, su progreso) desde el tutor.
+-- 4. Derecho a borrar: cada usuario puede eliminar su cuenta (y, en cascada, su progreso) desde el tutor.
 create or replace function public.borrar_mi_cuenta()
 returns void
 language sql

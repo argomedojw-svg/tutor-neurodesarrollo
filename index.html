@@ -189,7 +189,7 @@ mark.hl.flash{outline:3px solid var(--ac);outline-offset:2px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CH=null, SEC={}, db=null, uid=null, sample=null;
-let ST={cards:{},mcq:{},open:{},read:{},ans:{},exams:[],hl:{},pref:{}};
+let ST={cards:{},mcq:{},open:{},read:{},ans:{},exams:[],hl:{},pref:{},pos:{}};
 const DAY=864e5, IV=[0,1,2,4,8,16];
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 // ---------- persistencia ----------
@@ -251,23 +251,36 @@ function vLeer(q){
  return `<div class="reader"><aside class="toc"><input class="search" id="q" placeholder="Buscar en el capítulo" value="${esc(q||'')}">${q?`<p class="note">${hits} secciones con "${esc(q)}"</p>`:''}<details class="hlbox" id="hlbox"${hlOpen?' open':''}>${hlBoxHTML()}</details>${grp}</aside><article class="text">${body||'<p>Sin resultados.</p>'}</article></div>`}
 function vEstudiar(){return `<h2>Elige una unidad</h2><p class="lead">Cada unidad tiene cuatro modos. Empieza por las tarjetas de criterios y termina con las viñetas.</p><div class="map">${UNITS.map(u=>`<button class="tile" data-go="u-${u.k}">${ring(mastery(u))}<span><b>${esc(u.name)}</b><small>${u.cards.length} tarjetas · ${u.mcq.length} test · ${u.open.length} abiertas · ${u.vig.length} casos</small></span></button>`).join('')}</div>`}
 let SES=null;
+// Avance por unidad y modo: orden de la ronda, posición y respuestas de opción múltiple dadas en la ronda.
+function P(k){const all=ST.pos||(ST.pos={});return all[k]||(all[k]={mode:'cards'})}
+function savePos(){if(!SES||SES.k==='__rep'||!SES.list)return;const pk=P(SES.k),old=pk[SES.mode]||{};
+ pk[SES.mode]={ids:SES.list.map(x=>x.id),i:SES.i,ans:old.ans||{}};pk.mode=SES.mode;save()}
+function roundAns(){return SES.k!=='__rep'&&P(SES.k)[SES.mode]?(P(SES.k)[SES.mode].ans||(P(SES.k)[SES.mode].ans={})):(SES.ans||(SES.ans={}))}
 function vUnidad(k){const u=unit(k);if(!u)return vEstudiar();
- if(!SES||SES.k!==k)SES={k,mode:'cards',i:0,list:null};
+ if(!SES||SES.k!==k)SES={k,mode:(u[P(k).mode]||[]).length?P(k).mode:'cards',i:0,list:null};
  const M={cards:'Tarjetas',mcq:'Opción múltiple',open:'Preguntas abiertas',vig:'Viñetas clínicas'};
  return `<p class="note"><a href="#estudiar">← Unidades</a></p><h2>${esc(u.name)}</h2><p class="note">${esc(u.code)}</p>
  <div class="meta"><small>Metáfora didáctica (mía, no del DSM)</small>${esc(u.meta)}</div>
- <div class="modes">${Object.entries(M).filter(([m])=>u[m].length).map(([m,l])=>`<button data-mode="${m}" class="${SES.mode===m?'on':''}">${l} (${u[m].length})</button>`).join('')}</div><div id="stage"></div>`}
+ <div class="modes">${Object.entries(M).filter(([m])=>u[m].length).map(([m,l])=>`<button data-mode="${m}" class="${SES.mode===m?'on':''}">${l} (${Math.min(P(k)[m]?.i||0,u[m].length)}/${u[m].length})</button>`).join('')}</div><p class="note">Tu avance se guarda: puedes cambiar de modo, salir o cerrar la página y volverás donde quedaste.</p><div id="stage"></div>`}
 function stage(){const u=unit(SES.k);const el=$('#stage');if(!el)return;
- const list=SES.list||(SES.list=SES.mode==='cards'?orderCards(items(u,'cards')):items(u,SES.mode));
+ if(!SES.list){const all=SES.mode==='cards'?items(u,'cards'):items(u,SES.mode),by=Object.fromEntries(all.map(x=>[x.id,x])),st=P(SES.k)[SES.mode];
+  if(st&&st.ids&&st.ids.length===all.length&&st.ids.every(id=>by[id])){SES.list=st.ids.map(id=>by[id]);SES.i=Math.min(st.i||0,all.length)}
+  else{SES.list=SES.mode==='cards'?orderCards(all):all;SES.i=0;savePos()}}
+ const list=SES.list;
+ document.querySelectorAll('[data-mode]').forEach(b=>{const m=b.dataset.mode,n=u&&u[m]?u[m].length:0;if(u&&SES.k!=='__rep')b.textContent=b.textContent.replace(/\(\d+\/\d+\)$/,`(${Math.min(P(SES.k)[m]?.i||0,n)}/${n})`)});
  if(SES.i>=list.length){el.innerHTML=`<div class="box"><p class="q">Ronda terminada.</p><p>${SES.mode==='cards'?'Las tarjetas que marcaste como "no la sabía" volverán hoy; las demás, en días crecientes.':'Puedes repetir la ronda o pasar a otro modo.'}</p><div class="row"><button class="pri" data-restart>Repetir</button><a href="#inicio"><button>Ver el mapa</button></a></div></div>`;return}
- const it=list[SES.i];const cnt=`<div class="cnt">${SES.i+1} de ${list.length}${it.u.k!==SES.k?' · '+esc(it.u.short):''}</div>`;
+ const it=list[SES.i];const cnt=`<div class="cnt row" style="justify-content:space-between;margin:0 0 10px"><span>${SES.i+1} de ${list.length}${it.u.k!==SES.k?' · '+esc(it.u.short):''}</span><span class="row" style="margin:0;gap:6px"><button data-snav="-1" ${SES.i?'':'disabled'} style="min-height:34px;padding:4px 12px;font-size:13px">← Anterior</button><button data-snav="1" style="min-height:34px;padding:4px 12px;font-size:13px">Saltar →</button></span></div>`;
  if(SES.mode==='cards'){const s=ST.cards[it.id]||{box:0};
   el.innerHTML=`<div class="box">${cnt}<p class="q">${esc(it.q)}</p><p class="note">Nivel ${s.box} de 5. Responde mentalmente o en voz alta antes de voltear.</p><div id="back" hidden><div class="ans">${esc(it.a)}</div>${cites(it.r)}<div class="row"><button data-card="0">No la sabía</button><button data-card="1">A medias</button><button class="pri" data-card="2">La sabía</button></div></div><div class="row" id="flip"><button class="pri" data-flip>Ver respuesta</button></div></div>`}
- else if(SES.mode==='mcq'){el.innerHTML=`<div class="box">${cnt}<p class="q">${esc(it.q)}</p>${it.o.map((o,j)=>`<button class="opt" data-opt="${j}">${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`}
+ else if(SES.mode==='mcq'){el.innerHTML=`<div class="box">${cnt}<p class="q">${esc(it.q)}</p>${it.o.map((o,j)=>`<button class="opt" data-opt="${j}">${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`;
+  const prevA=roundAns()[it.id];if(prevA!==undefined){const j=it.o.indexOf(prevA);if(j>=0)mcqFeedback(it,j)}}
  else{const v=SES.mode==='vig';const prev=ST.ans[it.id]||'';
   el.innerHTML=`<div class="box">${cnt}${v?`<p class="note">Caso: ${esc(it.t)}</p><div class="case">${esc(it.c)}</div>`:''}<p class="q" style="margin-top:14px">${esc(it.q)}</p><textarea id="ta" placeholder="Escribe tu respuesta con tus palabras. Justifica con criterios.">${esc(prev)}</textarea>
-  <div class="row"><button class="pri" data-grade>Corregir con el tutor</button><button data-model>Ver respuesta modelo</button></div><div id="fb"></div></div>`}
+  <div class="row"><button class="pri" data-grade>Corregir con el tutor</button><button data-model>Ver respuesta modelo</button></div>${ST.open[it.id]?`<p class="note">Tu última autocalificación: <b>${esc(ST.open[it.id])}</b>. Tu respuesta se guarda mientras escribes.</p>`:'<p class="note">Tu respuesta se guarda mientras escribes.</p>'}<div id="fb"></div></div>`}
 }
+function mcqFeedback(it,j){const ok=j===it.c;
+ document.querySelectorAll('.opt').forEach((b,k)=>{if(k===it.c)b.classList.add('ok');else if(k===j)b.classList.add('no');b.disabled=true});
+ $('#fb').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Correcto.':'Incorrecto. La respuesta es '+String.fromCharCode(97+it.c)+').'}</p><div class="ans">${esc(it.e)}</div>${cites(it.r)}<div class="row"><button class="pri" data-next>Siguiente</button></div>`}
 function orderCards(l){const d=dueCards(l);const rest=l.filter(c=>!d.includes(c));return d.concat(rest)}
 function rateCard(it,g){const s=ST.cards[it.id]||{box:0};let b=g===2?Math.min(5,s.box+1):g===1?Math.max(1,s.box):0;ST.cards[it.id]={box:b,due:today()+IV[b]*DAY};save()}
 function modelBlock(it){return `<h3>Respuesta modelo</h3><div class="ans">${esc(it.a)}</div>${it.dd?`<p><b>Diagnósticos diferenciales a considerar</b></p><ul class="dd">${it.dd.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${cites(it.r)}
@@ -492,21 +505,20 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-c
  if(d.sec){openSec(d.sec);return}
  if(d.ask){askUI(d.ask);return}
  if(d.asksend){askSend(d.asksend);return}
- if(d.mode){SES.mode=d.mode;SES.i=0;SES.list=null;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b===t));stage();return}
- if(d.restart!==undefined){SES.i=0;SES.list=null;if(SES.k==='__rep'){route()}else stage();return}
+ if(d.mode){SES.mode=d.mode;SES.i=0;SES.list=null;if(SES.k!=='__rep'){P(SES.k).mode=d.mode;save()}document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b===t));stage();return}
+ if(d.restart!==undefined){SES.i=0;SES.list=null;if(SES.k==='__rep'){route()}else{delete P(SES.k)[SES.mode];save();stage()}return}
+ if(d.snav&&SES&&SES.list){SES.i=Math.max(0,Math.min(SES.list.length,SES.i+ +d.snav));savePos();stage();return}
  const it=SES&&SES.list&&SES.list[SES.i];
  if(d.flip!==undefined){$('#back').hidden=false;$('#flip').remove();return}
- if(d.card&&it){rateCard(it,+d.card);SES.i++;stage();return}
- if(d.opt&&it&&!it._done){const j=+d.opt,ok=j===it.c;it._done=true;const m=ST.mcq[it.id]||{n:0,ok:0};m.n++;if(ok)m.ok++;m.last=ok;ST.mcq[it.id]=m;save();
-  document.querySelectorAll('.opt').forEach((b,k)=>{if(k===it.c)b.classList.add('ok');else if(k===j)b.classList.add('no');b.disabled=true});
-  $('#fb').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Correcto.':'Incorrecto. La respuesta es '+String.fromCharCode(97+it.c)+').'}</p><div class="ans">${esc(it.e)}</div>${cites(it.r)}<div class="row"><button class="pri" data-next>Siguiente</button></div>`;return}
- if(d.next!==undefined){if(it)delete it._done;SES.i++;stage();return}
+ if(d.card&&it){rateCard(it,+d.card);SES.i++;savePos();stage();return}
+ if(d.opt&&it&&roundAns()[it.id]===undefined){const j=+d.opt,ok=j===it.c;roundAns()[it.id]=it.o[j];const m=ST.mcq[it.id]||{n:0,ok:0};m.n++;if(ok)m.ok++;m.last=ok;ST.mcq[it.id]=m;save();mcqFeedback(it,j);return}
+ if(d.next!==undefined){SES.i++;savePos();stage();return}
  if(d.grade!==undefined&&it){grade(it);return}
  if(d.model!==undefined&&it){ST.ans[it.id]=$('#ta').value;save();$('#fb').innerHTML=modelBlock(it);return}
- if(d.self&&it){ST.open[it.id]=d.self;save();SES.i++;stage();return}
+ if(d.self&&it){ST.open[it.id]=d.self;save();SES.i++;savePos();stage();return}
 });
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.read){ST.read[d.read]=e.target.checked;save();const a=document.querySelector(`.toc a[data-sec-go="${d.read}"]`);if(a)a.classList.toggle('rd',e.target.checked)}});
-let qT=null;document.addEventListener('input',e=>{if(e.target.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{qry=e.target.value.trim();const pos=e.target.selectionStart;route();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},350)}});
+let qT=null;document.addEventListener('input',e=>{if(e.target.id==='ta'&&SES&&SES.list&&SES.list[SES.i]){ST.ans[SES.list[SES.i].id]=e.target.value;save();return}if(e.target.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{qry=e.target.value.trim();const pos=e.target.selectionStart;route();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},350)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawer').classList.remove('on');hlHide()}});
 window.addEventListener('hashchange',route);
 // ---------- arranque ----------

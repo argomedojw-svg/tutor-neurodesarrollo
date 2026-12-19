@@ -4,6 +4,6 @@
 // NUNCA pongas aquí la clave "service_role".
 // Si se dejan vacías, el tutor funciona como antes: el progreso se guarda solo en el navegador.
 window.TUTOR_CFG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://cmcikrzlsjjairwckdif.supabase.co',
+  supabaseAnonKey: 'sb_publishable_oiHNCOPaC8qKOkfNvqH3BA_YoR-EyMy'
 };

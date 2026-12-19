@@ -106,8 +106,72 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px 
 .bars .r{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 64px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.bars .t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--co)}
 .nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.nums button{min-width:44px;padding:4px}.nums button.a{background:var(--co2)}.nums button.cur{outline:2px solid var(--co)}
 .opt.sel{background:var(--co2);border-color:var(--co)}
+/* ---- introducción enriquecida ---- */
+.ix{--hdr:64px}
+.ix-bar{position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 0 8px;margin:0 0 6px;font-family:Figtree,sans-serif;border-bottom:1px solid var(--line)}
+.ix-bar-t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.ix-bar button{flex:none}
+.ix-bar-t b{color:var(--ink)}
+.ix-bar button{min-height:34px;padding:4px 12px;font-size:13px;border-radius:999px}
+.ix-track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.ix-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--co),#8b5cf6,#d97706,#db2777);transition:width .2s}
+.ix-lede{font-family:Figtree,sans-serif;font-size:15px;color:var(--mut);margin:14px 0}
+.ix-dg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 16px;font-family:Figtree,sans-serif}
+.ix-dg summary{font-weight:800;cursor:pointer;font-size:15px}
+.ix-dg .scroll svg{display:block;width:100%;min-width:560px;height:auto;margin-top:8px}
+.dg text{fill:var(--ink);font-family:Figtree,sans-serif}
+.dg .sub{fill:var(--mut);font-size:11px}
+.dg .n rect{fill:color-mix(in srgb,var(--fc) 14%,var(--card));stroke:var(--fc);stroke-width:2;transition:stroke-width .15s}
+.dg .n{cursor:pointer;outline:none}.dg .n:hover rect,.dg .n:focus-visible rect{stroke-width:4}
+.dg .hub rect{fill:var(--co);stroke:none}.dg .hub text{fill:#fff;font-weight:800}
+.dg .o rect{fill:var(--bg);stroke:var(--mut);stroke-dasharray:2 3}.dg .o text{fill:var(--mut);font-size:12px}
+.dg line,.dg path{stroke-width:2;fill:none;transition:opacity .15s,stroke-width .15s}
+.dg line.h{stroke:var(--fc);opacity:.45}.dg .c{stroke:var(--ink);stroke-dasharray:7 5;stroke-width:2.5}.dg line.x{stroke:var(--mut);stroke-dasharray:2 4}
+.dg.focus :is(line,path){opacity:.12}.dg.focus :is(line,path).hot{opacity:1;stroke-width:3.5}
+.dg .lbl{cursor:pointer}.dg .lbl text{font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.dg-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mut);margin-top:8px}
+.dg-leg i{display:inline-block;width:26px;vertical-align:middle;margin-right:6px;border-top:2px solid var(--mut)}
+.dg-leg i.c{border-top:2.5px dashed var(--ink)}.dg-leg i.x{border-top-style:dotted}
+.ix-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:0 0 8px;font-family:Figtree,sans-serif}
+.ix-map button{display:flex;gap:8px;align-items:center;text-align:left;font-size:13px;line-height:1.25;min-height:40px;padding:6px 10px;border-left:4px solid var(--fc)}
+.ix-map button:hover{background:color-mix(in srgb,var(--fc) 10%,var(--card))}
+.ix-n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fc);color:#fff;font-size:12px;font-weight:800;font-family:Figtree,sans-serif}
+.ix-blk{border-left:4px solid var(--fc);padding:2px 0 2px 18px;margin:30px 0;scroll-margin-top:var(--hdr)}
+.text .ix-blk h4.ix-h{display:flex;gap:10px;align-items:flex-start;margin:0 0 8px;font-size:19px;line-height:1.3;color:var(--ink)}.ix-h .ix-n{margin-top:1px}.ix-h .ix-fam{white-space:nowrap;vertical-align:2px;margin-left:4px}
+.ix-fam{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--fc);background:color-mix(in srgb,var(--fc) 12%,transparent);padding:3px 8px;border-radius:999px}
+.ix-blk.flash{animation:fl 2.2s}
+.text strong.key{font-weight:700;color:color-mix(in srgb,var(--fc) 35%,var(--ink))}
+.kw{color:inherit;border-bottom:2px dotted var(--kc,var(--co));cursor:pointer}
+.kw:hover,.kw:focus-visible{background:color-mix(in srgb,var(--kc,var(--co)) 12%,transparent);border-bottom-style:solid}
+.tut-note{font-family:Figtree,sans-serif;font-size:14.5px;line-height:1.5;background:color-mix(in srgb,var(--fc) 9%,var(--card));border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0 0}
+.tut-note small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--fc);margin-bottom:3px}
+.ix.nonotes .tut-note{display:none}
+.ck{font-family:Figtree,sans-serif;margin:16px 0 0;padding:14px 16px;border:2px dashed color-mix(in srgb,var(--fc) 55%,var(--line));border-radius:14px;background:var(--card)}
+.ck-lab{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.ck-q{font-weight:600;font-size:16px;margin:4px 0 8px}
+.ck .ans{font-size:16px;margin:8px 0}.ck button{min-height:38px;padding:6px 14px}
+/* ---- resaltador ---- */
+:root{--hy:light-dark(#fff07a,#6b5d00);--hg:light-dark(#b8f0c8,#1d5232);--hb:light-dark(#bfe0ff,#1d3f66);--hp:light-dark(#ffc6e2,#6a2347)}
+mark.hl{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.hl-y{background:var(--hy)}mark.hl-g{background:var(--hg)}mark.hl-b{background:var(--hb)}mark.hl-p{background:var(--hp)}
+mark.hl.flash{outline:3px solid var(--ac);outline-offset:2px}
+.hlbar{position:fixed;z-index:20;display:flex;gap:6px;align-items:center;background:var(--ink);color:var(--bg);padding:6px 8px;border-radius:999px;box-shadow:0 8px 24px rgb(0 0 0/.3);font-family:Figtree,sans-serif}
+.hlbar[hidden]{display:none}
+.hlbar button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid transparent}
+.hlbar button:hover,.hlbar button.cur{border-color:var(--bg)}
+.hlbar .sw-y{background:#ffe14d}.hlbar .sw-g{background:#5fd68a}.hlbar .sw-b{background:#6cb6ff}.hlbar .sw-p{background:#ff8cc4}
+.hlbar .del{width:auto;padding:0 12px;border-radius:999px;background:transparent;color:var(--bg);border-color:rgb(255 255 255/.4);font-size:13px}
+.hlbox{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-bottom:10px;background:var(--card)}
+.hlbox ul{list-style:none;margin:6px 0;padding:0;max-height:260px;overflow:auto}
+.hlbox li button{display:block;width:100%;text-align:left;min-height:0;border:0;background:none;padding:6px 4px;font-size:13px;line-height:1.35;border-radius:6px}
+.hlbox li button:hover{background:var(--co2)}
+.hlbox li small{display:block;color:var(--mut);font-size:11px}
+.hldot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.hlleg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.hlleg button{min-height:30px;padding:2px 8px;font-size:12px;border-radius:999px}
+.hlleg button.on{border-color:var(--ink);font-weight:600}
+.hltip{font-size:12px;color:var(--mut);margin:6px 0 2px}
 @media(max-width:860px){.about{grid-template-columns:1fr}.reader{grid-template-columns:1fr}.toc{position:static;max-height:300px;border:1px solid var(--line);border-radius:12px;padding:8px}.hero{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){section.sec.flash{animation:none}}
+@media (prefers-reduced-motion:reduce){section.sec.flash,.ix-blk.flash{animation:none}.ix-track i{transition:none}}
 </style>
 </head>
 <body>
@@ -117,13 +181,15 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px 
 </header>
 <main id="app"><p>Cargando el capítulo…</p></main>
 <div class="drawer" id="drawer"><div class="dpanel" id="dpanel"></div></div>
+<div class="hlbar" id="hlbar" hidden role="toolbar" aria-label="Resaltador"></div>
 <script src="data.js"></script>
+<script src="lector-intro.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CH=null, SEC={}, db=null, uid=null, sample=null;
-let ST={cards:{},mcq:{},open:{},read:{},ans:{},exams:[]};
+let ST={cards:{},mcq:{},open:{},read:{},ans:{},exams:[],hl:{},pref:{}};
 const DAY=864e5, IV=[0,1,2,4,8,16];
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 // ---------- persistencia ----------
@@ -180,8 +246,9 @@ function vLeer(q){
  for(const s of CH.secs){if(rx&&!rx.test(s.h.replace(/<[^>]+>/g,''))){continue}
   if(s.g!==last){const g=CH.groups.find(x=>x[1]===s.g);body+=`<div class="grp">${esc(g[2])}</div>`;last=s.g}
   let h=s.h;if(rx){hits++;h=h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(rx,x=>'<mark>'+x+'</mark>')+'<')}
+  if(!rx&&s.id==='intro'&&typeof INTRO_ENH!=='undefined')h=enhanceIntro(s);
   body+=`<section class="sec" id="s-${s.id}"><h4>${esc(s.t)}</h4><h5>Línea ${s.line} del archivo</h5>${h}<div class="rbar"><label><input type="checkbox" data-read="${s.id}" ${ST.read[s.id]?'checked':''}> Marcar como leída</label><button class="cite" data-ask="${s.id}">Preguntar al tutor sobre esta sección</button></div></section>`}
- return `<div class="reader"><aside class="toc"><input class="search" id="q" placeholder="Buscar en el capítulo" value="${esc(q||'')}">${q?`<p class="note">${hits} secciones con "${esc(q)}"</p>`:''}${grp}</aside><article class="text">${body||'<p>Sin resultados.</p>'}</article></div>`}
+ return `<div class="reader"><aside class="toc"><input class="search" id="q" placeholder="Buscar en el capítulo" value="${esc(q||'')}">${q?`<p class="note">${hits} secciones con "${esc(q)}"</p>`:''}<details class="hlbox" id="hlbox"${hlOpen?' open':''}>${hlBoxHTML()}</details>${grp}</aside><article class="text">${body||'<p>Sin resultados.</p>'}</article></div>`}
 function vEstudiar(){return `<h2>Elige una unidad</h2><p class="lead">Cada unidad tiene cuatro modos. Empieza por las tarjetas de criterios y termina con las viñetas.</p><div class="map">${UNITS.map(u=>`<button class="tile" data-go="u-${u.k}">${ring(mastery(u))}<span><b>${esc(u.name)}</b><small>${u.cards.length} tarjetas · ${u.mcq.length} test · ${u.open.length} abiertas · ${u.vig.length} casos</small></span></button>`).join('')}</div>`}
 let SES=null;
 function vUnidad(k){const u=unit(k);if(!u)return vEstudiar();
@@ -236,7 +303,7 @@ function vErratas(){return `<h2>Notas críticas sobre el texto fuente</h2><p cla
  <h3>Supuestos de esta versión</h3><ul class="err"><li>El lector es el archivo íntegro, dividido en secciones. Corregí erratas de OCR evidentes (p. ej., "pocas comprensión" → "poca comprensión", "asociía" → "asocia", palabras pegadas o partidas), uní párrafos cortados y uní las tres partes de la Tabla 1. Las tres imágenes del archivo se cotejaron con el libro: no contenían texto del capítulo, así que no se muestran. Las erratas de contenido de arriba se dejan tal cual, para que las veas en contexto.</li><li>Los cuadros comparativos citan sección y línea del archivo; los datos de PubMed van marcados como externos.</li><li>Las opciones de respuesta se reescribieron para que la correcta no sea, por sistema, la más larga.</li><li>Las metáforas y los casos clínicos son míos y tienen fines didácticos; no son del DSM.</li><li>La corrección de las respuestas abiertas la hace Claude usando solo el texto fuente; pide tu permiso la primera vez.</li><li>Tu progreso se guarda en tu cuenta cuando el visor lo permite y, si no, en este navegador.</li></ul>`}
 // ---------- cajón de cita ----------
 function openSec(id,ln){const s=SEC[id];if(!s)return;ST.read[id]=ST.read[id]||false;
- $('#dpanel').innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><b>${esc(label(s))}</b><button data-close>Cerrar</button></div><p class="note">Línea ${s.line} del archivo</p><div class="text">${s.h}</div><div class="row"><button class="pri" data-sec-go="${id}">Abrir en el lector</button><button data-ask="${id}">Preguntar al tutor</button></div><div id="askbox"></div>`;$('#drawer').classList.add('on');$('#dpanel').scrollTop=0;
+ $('#dpanel').innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><b>${esc(label(s))}</b><button data-close>Cerrar</button></div><p class="note">Línea ${s.line} del archivo</p><div class="text">${s.h}</div><div class="row"><button class="pri" data-sec-go="${id}">Abrir en el lector</button><button data-ask="${id}">Preguntar al tutor</button></div><div id="askbox"></div>`;applyHL($('#dpanel'),id);$('#drawer').classList.add('on');$('#dpanel').scrollTop=0;
  if(ln){let best=null;$('#dpanel').querySelectorAll('[data-l]').forEach(el=>{if(+el.dataset.l<=ln)best=el});if(best){best.style.background='var(--hl)';best.scrollIntoView({block:'center'})}}}
 function askUI(id){const box=$('#askbox')||(openSec(id),$('#askbox'));
  if(!sample){box.innerHTML='<p class="note">El tutor conversacional no está disponible en esta vista.</p>';return}
@@ -244,6 +311,119 @@ function askUI(id){const box=$('#askbox')||(openSec(id),$('#askbox'));
 async function askSend(id){const q=$('#askq').value.trim();if(!q)return;const s=SEC[id];const out=$('#askr');out.hidden=false;out.textContent='Pensando…';
  try{const r=await sample(`Eres un tutor de psicopatología. El estudiante (psicología, 8.º ciclo) valora fuentes, análisis crítico, corrección directa y metáforas. Responde en español, sin Markdown, en menos de 250 palabras. Basa tu respuesta en la sección del DSM-5-TR que sigue, cítala textualmente cuando afirmes algo y separa con claridad lo que dice el texto de lo que añades tú (márcalo "Fuera del texto:"). Si la pregunta parte de un error, corrígelo.\n\nSECCIÓN: ${label(s)}\n${s.h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,9000)}\n\nPREGUNTA: ${q}`,{modelTier:'default',onText:({text})=>{out.textContent=text}});out.textContent=r.text}
  catch(e){out.textContent=e&&e.code==='rate_limited'?'Límite de uso alcanzado; inténtalo en un rato.':'No se pudo responder ahora.'}}
+
+// ---------- introducción enriquecida (capa didáctica; el texto del DSM no cambia) ----------
+const WPM=180; // lectura silenciosa de texto técnico; un adulto lee prosa corriente en español a unas 220 ppm
+const words=t=>t.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+function linkify(seg,used){
+ for(const [term,k] of KW){if(used.has(k))continue;const u=unit(k);if(!u)continue;
+  const re=new RegExp('(^|[^\\wáéíóúñ])('+term.replace(/\//g,'\\/')+')(?![\\wáéíóúñ])');const m=seg.match(re);if(!m)continue;
+  used.add(k);const col=(FAM[k]||FAM[{tl:'com',tsh:'com',tcs:'com',tf:'com',tdc:'mot',tme:'mot',tic:'mot'}[k]]||FAM.gen).c;
+  const i=m.index+m[1].length;
+  seg=seg.slice(0,i)+`<span class="kw" role="link" tabindex="0" data-kw="${k}" style="--kc:${col}" title="Estudiar: ${esc(u.name)}">${m[2]}</span>`+seg.slice(i+m[2].length)}
+ return seg}
+function enhanceIntro(s){const gen=unit('gen');const byL={};INTRO_ENH.forEach((e,i)=>byL[e.l]={...e,i});
+ let total=0;
+ const blocks=s.h.replace(/<p data-l="(\d+)">([\s\S]*?)<\/p>/g,(m,l,txt)=>{const e=byL[l];if(!e)return m;const w=words(txt);total+=w;
+  let t=txt;for(const k of e.key||[]){const j=t.indexOf(k);if(j>=0)t=t.slice(0,j)+'<strong class="key">'+k+'</strong>'+t.slice(j+k.length)}
+  const used=new Set();t=t.replace(/(^|>)([^<]+)/g,(mm,a,seg)=>a+linkify(seg,used));
+  const ck=(e.chk||[]).map(c=>{const it=gen&&gen.cards[c];if(!it)return '';const id='gen-cards-'+c;
+   return `<div class="ck"><div class="ck-lab">Antes de seguir · ponte a prueba</div><p class="ck-q">${esc(it.q)}</p><div class="ck-b" hidden><div class="ans">${esc(it.a)}</div><div class="row" style="margin-top:6px"><button data-ckrate="${id}|0">No la sabía</button><button data-ckrate="${id}|1">A medias</button><button class="pri" data-ckrate="${id}|2">La sabía</button></div></div><button class="pri" data-ckflip>Responde mentalmente y luego mira</button></div>`}).join('');
+  const f=FAM[e.f];
+  return `<div class="ix-blk" id="ix-${e.i}" data-w="${w}" style="--fc:${f.c}"><h4 class="sub ix-h"><span class="ix-n">${e.i+1}</span><span>${esc(e.t)} <span class="ix-fam">${esc(f.n)}</span></span></h4><p data-l="${l}">${t}</p><aside class="tut-note"><small>Nota del tutor · no es del DSM</small>${e.tut}</aside>${ck}</div>`});
+ const n=INTRO_ENH.length,notes=ST.pref.notes!==false;
+ return `<div class="ix${notes?'':' nonotes'}" id="ix">
+ <div class="ix-bar"><div class="ix-bar-t"><span><b id="ixp">Bloque 1 de ${n}</b> · <span id="ixm">unos ${Math.ceil(total/WPM)} min de lectura</span></span><button data-ixnotes>${notes?'Ocultar':'Mostrar'} notas</button></div><div class="ix-track" title="Avance en la introducción"><i id="ixfill"></i></div></div>
+ <p class="ix-lede">La introducción presenta las siete familias del capítulo en ${n} bloques. Oriéntate con el diagrama o el índice. Los recuadros de color y las preguntas son añadidos del tutor; el texto del DSM está completo y sin cambios. Selecciona cualquier frase para resaltarla.</p>
+ <details class="ix-dg" open><summary>Mapa del capítulo: familias y comorbilidades</summary>${ixDiagram()}</details>
+ <nav class="ix-map" aria-label="Bloques de la introducción">${INTRO_ENH.map((e,i)=>`<button data-ixgo="${i}" style="--fc:${FAM[e.f].c}"><span class="ix-n">${i+1}</span>${esc(e.t)}</button>`).join('')}</nav>
+ ${blocks}</div>`}
+function ixDiagram(){const idx=f=>INTRO_ENH.findIndex(e=>e.f===f);
+ const N={di:[150,120,'Desarrollo intelectual','bloque 3'],tea:[390,62,'Espectro autista','bloques 5 y 6'],com:[600,130,'Comunicación (4)','bloque 4'],
+  tdah:[600,300,'TDAH','bloque 7'],tap:[390,360,'Aprendizaje','bloque 8'],mot:[150,300,'Motores (3)','bloque 9']};
+ const O={'Ansiedad':[680,30],'T. negativista desafiante':[680,226],'T. de conducta':[680,392],'TOC (tics)':[150,400]};
+ const H=[390,212];let L='',T='';
+ for(const [f,[x,y]] of Object.entries(N))L+=`<line class="h" data-a="${f}" style="--fc:${FAM[f].c}" x1="${H[0]}" y1="${H[1]}" x2="${x}" y2="${y}"/>`;
+ for(const [a,o] of INTRO_LINKS.outer){const [x,y]=O[o];L+=`<line class="x" data-a="${a}" x1="${N[a][0]}" y1="${N[a][1]}" x2="${x}" y2="${y}"/>`}
+ for(const [a,b] of INTRO_LINKS.inner){const [x1,y1]=N[a],[x2,y2]=N[b],mx=(x1+x2)/2,my=(y1+y2)/2,dx=mx-H[0],dy=my-H[1],dl=Math.hypot(dx,dy),cx=mx+dx/dl*150,cy=my+dy/dl*150;
+  L+=`<path class="c" data-a="${a}" data-b="${b}" d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}"/>`;const tx=.25*x1+.5*cx+.25*x2,ty=.25*y1+.5*cy+.25*y2;
+  T+=`<g class="lbl" data-ixgo="1" tabindex="0" role="button" aria-label="Comorbilidad: ir al bloque 2"><text x="${tx}" y="${ty+(dy<0?-8:16)}" text-anchor="middle">concurren</text></g>`}
+ for(const [o,[x,y]] of Object.entries(O))T+=`<g class="o"><rect x="${x-95}" y="${y-15}" width="190" height="30" rx="15"/><text x="${x}" y="${y+4}" text-anchor="middle">${esc(o)}</text></g>`;
+ for(const [f,[x,y,t,sub]] of Object.entries(N))T+=`<g class="n" data-ixgo="${idx(f)}" data-f="${f}" style="--fc:${FAM[f].c}" tabindex="0" role="button" aria-label="${esc(t)}: ir al ${sub}"><rect x="${x-85}" y="${y-24}" width="170" height="48" rx="12"/><text x="${x}" y="${y-2}" text-anchor="middle" font-size="14" font-weight="700">${esc(t)}</text><text class="sub" x="${x}" y="${y+14}" text-anchor="middle">${sub}</text></g>`;
+ T+=`<g class="n hub" data-ixgo="0" tabindex="0" role="button" aria-label="Qué son: ir al bloque 1"><rect x="${H[0]-110}" y="${H[1]-28}" width="220" height="56" rx="14"/><text x="${H[0]}" y="${H[1]-4}" text-anchor="middle" font-size="14">Trastornos del</text><text x="${H[0]}" y="${H[1]+14}" text-anchor="middle" font-size="14">neurodesarrollo</text></g>`;
+ return `<div class="scroll"><svg class="dg" id="dg" viewBox="-10 -40 790 500" role="group" aria-label="Diagrama de las familias del capítulo">${L}${T}</svg></div>
+ <div class="dg-leg"><span><i></i>familia del capítulo</span><span><i class="c"></i>concurren a menudo entre sí (bloque 2)</span><span><i class="x"></i>trastornos de otros capítulos con los que se asocian (bloques 2 y 7)</span></div><p class="note" style="margin:6px 0 0">Toca un recuadro para ir a su bloque. Pasa el cursor para ver sus relaciones.</p>`}
+function ixGo(i){const el=document.getElementById('ix-'+i);if(!el)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const bar=document.querySelector('.ix-bar');window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-12,behavior:rm?'auto':'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+let ixRaf=0;
+function ixProgress(){ixRaf=0;const ix=$('#ix');if(!ix)return;const bl=[...ix.querySelectorAll('.ix-blk')];if(!bl.length)return;
+ const y=innerHeight*.35;let cur=0,done=0,tot=0;const ws=bl.map(b=>+b.dataset.w);ws.forEach(w=>tot+=w);
+ bl.forEach((b,i)=>{const r=b.getBoundingClientRect();if(r.top<y){cur=i;const frac=Math.min(1,Math.max(0,(y-r.top)/r.height));done=ws.slice(0,i).reduce((a,c)=>a+c,0)+ws[i]*frac}});
+ const p=$('#ixp'),m=$('#ixm'),f=$('#ixfill');if(!p)return;
+ p.textContent=`Bloque ${cur+1} de ${bl.length}`;const left=Math.max(0,Math.ceil((tot-done)/WPM));
+ m.textContent=done>=tot-1?'introducción leída':left?`te quedan unos ${left} min`:'menos de 1 min';f.style.width=(done/tot*100)+'%'}
+window.addEventListener('scroll',()=>{if(!ixRaf)ixRaf=requestAnimationFrame(ixProgress)},{passive:true});
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-ixgo]');if(g){ixGo(+g.dataset.ixgo);return}
+ const k=e.target.closest('[data-kw]');if(k){const s=getSelection();if(!s||s.isCollapsed)location.hash='u-'+k.dataset.kw;return}
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.ixnotes!==undefined){const on=ST.pref.notes===false;ST.pref.notes=on;save();$('#ix').classList.toggle('nonotes',!on);t.textContent=(on?'Ocultar':'Mostrar')+' notas';return}
+ if(d.ckflip!==undefined){const c=t.closest('.ck');c.querySelector('.ck-b').hidden=false;t.remove();return}
+ if(d.ckrate){const [id,g2]=d.ckrate.split('|');rateCard({id},+g2);const b=ST.cards[id].box;
+  t.closest('.row').outerHTML=`<p class="note">Guardado en tu repaso: ${IV[b]?'volverá en '+IV[b]+(IV[b]>1?' días':' día'):'volverá hoy en el repaso del día'}.</p>`;return}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('[data-ixgo],[data-kw]');if(!g)return;e.preventDefault();
+ if(g.dataset.kw)location.hash='u-'+g.dataset.kw;else ixGo(+g.dataset.ixgo)});
+document.addEventListener('mouseover',e=>{const dg=e.target.closest&&e.target.closest('#dg');if(!dg)return;const n=e.target.closest('.n[data-f]');
+ dg.classList.toggle('focus',!!n);dg.querySelectorAll('line,path').forEach(l=>l.classList.toggle('hot',!!n&&(l.dataset.a===n.dataset.f||l.dataset.b===n.dataset.f)))});
+
+// ---------- resaltador ----------
+const HLC=[['y','Amarillo','idea clave'],['g','Verde','criterio o dato'],['b','Azul','ejemplo'],['p','Rosa','duda o repasar']];
+let hlOpen=false,hlFilter='',hlEdit=null,hlT=null;
+const topBlocks=root=>[...root.querySelectorAll('[data-l]')].filter(b=>!b.parentElement.closest('[data-l]'));
+function txtOff(b,node,o){const r=document.createRange();r.setStart(b,0);r.setEnd(node,o);return r.toString().length}
+function selParts(){const sel=getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed)return null;const r=sel.getRangeAt(0);
+ const art=$('.reader .text');if(!art||!art.contains(r.commonAncestorContainer))return null;const out=[];
+ for(const b of topBlocks(art)){if(!r.intersectsNode(b))continue;const sec=b.closest('section.sec');if(!sec)continue;const len=b.textContent.length;
+  const a=b.contains(r.startContainer)?txtOff(b,r.startContainer,r.startOffset):0,z=b.contains(r.endContainer)?txtOff(b,r.endContainer,r.endOffset):len;
+  const t=b.textContent.slice(a,z);if(t.trim())out.push({s:sec.id.slice(2),l:+b.dataset.l,a,b:z,t})}
+ return out.length?out:null}
+function wrapHL(block,a,z,c,id){const tw=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);let pos=0,n;const todo=[];
+ while((n=tw.nextNode())){const L=n.length,s=Math.max(a,pos),e=Math.min(z,pos+L);if(s<e)todo.push([n,s-pos,e-pos]);pos+=L;if(pos>=z)break}
+ for(const [node,s,e] of todo){let mid=node;if(s>0)mid=node.splitText(s);if(e-s<mid.length)mid.splitText(e-s);
+  const m=document.createElement('mark');m.className='hl hl-'+c;m.dataset.hl=id;m.title='Resaltado: toca para cambiar el color o quitarlo';mid.parentNode.insertBefore(m,mid);m.appendChild(mid)}}
+function blockOf(root,s,l){const sec=root.id==='dpanel'?root.querySelector('.text'):root.querySelector('#s-'+s);if(!sec)return null;return topBlocks(sec).find(b=>+b.dataset.l===l)||null}
+function applyHL(root,onlySec){for(const [id,h] of Object.entries(ST.hl||{})){if(onlySec&&h.s!==onlySec)continue;const b=blockOf(root,h.s,h.l);if(b&&b.textContent.slice(h.a,h.b)===h.t)wrapHL(b,h.a,h.b,h.c,id)}}
+function unwrapHL(id){document.querySelectorAll(`mark.hl[data-hl="${id}"]`).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()})}
+function hlBoxHTML(){const all=Object.entries(ST.hl||{}).filter(([,h])=>h&&typeof h.t==='string'&&SEC[h.s]).sort((a,b)=>(CH.secs.findIndex(s=>s.id===a[1].s)-CH.secs.findIndex(s=>s.id===b[1].s))||a[1].l-b[1].l||a[1].a-b[1].a);
+ const list=hlFilter?all.filter(([,h])=>h.c===hlFilter):all;
+ return `<summary>Mis resaltados (${all.length})</summary><div class="hlleg"><button data-hlf="" class="${hlFilter?'':'on'}">Todos</button>${HLC.map(([c,n,m])=>`<button data-hlf="${c}" class="${hlFilter===c?'on':''}" title="${n}: ${m}"><span class="hldot" style="background:var(--h${c})"></span>${m}</button>`).join('')}</div>
+ ${all.length?`<ul>${list.map(([id,h])=>{const s=SEC[h.s];return `<li><button data-hlgo="${id}"><span class="hldot" style="background:var(--h${h.c})"></span>${esc(h.t.length>110?h.t.slice(0,110)+'…':h.t)}<small>${esc(s?s.t:'')}</small></button></li>`}).join('')||'<li class="note">Ninguno de este color.</li>'}</ul>`:'<p class="hltip">Selecciona texto en el capítulo y elige un color.</p>'}
+ <p class="hltip">Resaltar solo ayuda si vuelves a lo resaltado: convierte cada rosado en una pregunta y respóndela sin mirar.</p>`}
+function hlRefresh(){const b=$('#hlbox');if(b){b.innerHTML=hlBoxHTML()}}
+function hlShow(rect,editId){const bar=$('#hlbar');hlEdit=editId||null;const cur=editId&&ST.hl[editId]?ST.hl[editId].c:'';
+ bar.innerHTML=HLC.map(([c,n,m])=>`<button class="sw-${c}${cur===c?' cur':''}" data-hlc="${c}" aria-label="${n}: ${m}" title="${n}: ${m}"></button>`).join('')+(editId?'<button class="del" data-hldel>Quitar</button>':'');
+ bar.hidden=false;const w=bar.offsetWidth,h=bar.offsetHeight,touch=matchMedia('(pointer:coarse)').matches;let top=touch?rect.bottom+14:rect.top-h-10;if(top<8||top+h>innerHeight-8)top=touch?rect.top-h-10:rect.bottom+10;
+ bar.style.top=Math.max(8,top)+'px';bar.style.left=Math.min(innerWidth-w-8,Math.max(8,rect.left+rect.width/2-w/2))+'px'}
+function hlHide(){$('#hlbar').hidden=true;hlEdit=null}
+document.addEventListener('selectionchange',()=>{clearTimeout(hlT);hlT=setTimeout(()=>{const p=selParts();
+ if(p){const r=getSelection().getRangeAt(0).getBoundingClientRect();hlShow(r,null)}else if(!hlEdit)hlHide()},250)});
+$('#hlbar').addEventListener('mousedown',e=>e.preventDefault());
+$('#hlbar').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.hldel!==undefined&&hlEdit){const g=ST.hl[hlEdit]&&ST.hl[hlEdit].g;for(const [id,h] of Object.entries(ST.hl))if(id===hlEdit||(g&&h.g===g)){delete ST.hl[id];unwrapHL(id)}save();hlHide();hlRefresh();return}
+ const c=t.dataset.hlc;if(!c)return;
+ if(hlEdit){const g=ST.hl[hlEdit]&&ST.hl[hlEdit].g;for(const [id,h] of Object.entries(ST.hl))if(id===hlEdit||(g&&h.g===g)){h.c=c;document.querySelectorAll(`mark.hl[data-hl="${id}"]`).forEach(m=>m.className='hl hl-'+c)}save();hlHide();hlRefresh();return}
+ const parts=selParts();if(!parts)return hlHide();const g=parts.length>1?'g'+Date.now().toString(36):'';const art=$('.reader .text');
+ parts.forEach((p,i)=>{const id='h'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,5);ST.hl[id]={...p,c,d:Date.now(),...(g?{g}:{})};const b=blockOf(art,p.s,p.l);if(b)wrapHL(b,p.a,p.b,c,id)});
+ getSelection().removeAllRanges();save();hlHide();hlRefresh()});
+document.addEventListener('click',e=>{const m=e.target.closest('mark.hl');
+ if(m&&m.closest('.reader')){const s=getSelection();if(s&&!s.isCollapsed)return;hlShow(m.getBoundingClientRect(),m.dataset.hl);return}
+ if(!e.target.closest('#hlbar')&&hlEdit)hlHide();
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.hlf!==undefined){hlFilter=d.hlf;hlRefresh();return}
+ if(d.hlgo){const go=()=>{const mk=document.querySelector(`mark.hl[data-hl="${d.hlgo}"]`);if(!mk)return;mk.scrollIntoView({block:'center'});mk.classList.add('flash');setTimeout(()=>mk.classList.remove('flash'),2000)};
+  if(!document.querySelector(`mark.hl[data-hl="${d.hlgo}"]`)&&qry){qry='';route()}go();return}});
+document.addEventListener('toggle',e=>{if(e.target.id==='hlbox')hlOpen=e.target.open},true);
+window.addEventListener('scroll',()=>{if(!$('#hlbar').hidden&&!hlEdit){const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed)hlShow(s.getRangeAt(0).getBoundingClientRect(),null)}else if(hlEdit)hlHide()},{passive:true});
 
 // ---------- examen cronometrado ----------
 let EX=null,exT=null;
@@ -293,7 +473,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
 let qry='';
 function route(){const h=(location.hash||'#inicio').slice(1);const app=$('#app');
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h.split('-')[0]||(h.startsWith('u-')&&a.getAttribute('href')==='#estudiar')));
- if(h==='leer')app.innerHTML=vLeer(qry);
+ if(h==='leer'){app.innerHTML=vLeer(qry);applyHL(app);requestAnimationFrame(ixProgress)}
  else if(h==='estudiar')app.innerHTML=vEstudiar();
  else if(h==='repaso'){app.innerHTML=vRepaso();stage()}
  else if(h==='erratas')app.innerHTML=vErratas();
@@ -327,7 +507,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-c
 });
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.read){ST.read[d.read]=e.target.checked;save();const a=document.querySelector(`.toc a[data-sec-go="${d.read}"]`);if(a)a.classList.toggle('rd',e.target.checked)}});
 let qT=null;document.addEventListener('input',e=>{if(e.target.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{qry=e.target.value.trim();const pos=e.target.selectionStart;route();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},350)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawer').classList.remove('on');hlHide()}});
 window.addEventListener('hashchange',route);
 // ---------- arranque ----------
 fetch('chapter.json').then(r=>r.json()).then(j=>{CH=j;for(const s of j.secs)SEC[s.id]=s;route();setSync('Progreso en este navegador')}).catch(()=>{$('#app').innerHTML='<p>No se pudo cargar el capítulo. Recarga la página.</p>'});

@@ -20,6 +20,20 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 window.addEventListener('message',e=>{if(e.source===P&&e.data&&e.data.theme!==undefined){if(e.data.theme)document.documentElement.dataset.theme=e.data.theme;else delete document.documentElement.dataset.theme}});
 post({ready:1});})();
 </script>
+<script>
+/* Recordar el estado de los cuadros: modo repaso, celdas destapadas y selección del mapa diferencial. */
+(()=>{const K='tutorND-cuadros';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $i=id=>document.getElementById(id),tepi=$i('tepi'),qz=$i('qz'),mx=$i('mx'),chips=$i('chips');if(!tepi||!qz||!mx||!chips)return;
+const cells=()=>[...tepi.querySelectorAll('td.d')];
+if(S.quiz){qz.click();(S.shown||[]).forEach(i=>{const c=cells()[i];if(c)c.classList.add('show')})}
+const b0=S.pair?mx.querySelector(`button[data-p="${S.pair}"]`):S.sel?chips.querySelector(`button[data-n="${S.sel}"]`):null;if(b0)b0.click();
+qz.addEventListener('click',()=>{S.quiz=tepi.classList.contains('quiz');S.shown=[];sv()});
+tepi.addEventListener('click',()=>{if(S.quiz){S.shown=cells().map((c,i)=>c.classList.contains('show')?i:-1).filter(i=>i>=0);sv()}});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.sel=b.dataset.n;S.pair=null;sv()}});
+mx.addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.pair=b.dataset.p;S.sel=null;sv()}});
+})();
+</script>
 '''
 s=s.replace('</body>',EXTRA+'</body>')
 open('cuadros.html','w',encoding='utf-8').write(s)

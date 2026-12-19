@@ -7,9 +7,17 @@ Sitio estático para leer y estudiar el capítulo de trastornos del neurodesarro
 - `data.js`: preguntas y tarjetas (generado: `cat scripts/datos/data1.js … data5.js > data.js`).
 - `chapter.json`: el capítulo dividido en 143 secciones (generado con `scripts/build_v3.py`).
 - `cuadros.html`: cuadros comparativos (generado con `scripts/build_cuadros.py`).
+- `lector-intro.js`: capa didáctica de la introducción del capítulo (subtítulos, términos clave, notas del tutor, autoevaluaciones y diagrama). No modifica el texto del DSM: se aplica sobre `chapter.json` al mostrarlo.
+
+## Resaltador
+En el lector, selecciona texto y elige un color (amarillo: idea clave, verde: criterio o dato, azul: ejemplo, rosa: duda o repasar). Los resaltados se guardan con el resto del progreso y se listan en "Mis resaltados", en el índice lateral.
+
+## Cuentas de usuario
+- Con `config.js` configurado (ver `SUPABASE.md`), cada usuario crea una cuenta y su avance se guarda en Supabase (`supabase/schema.sql`); lo ve en cualquier dispositivo.
+- Con `config.js` vacío, el progreso se guarda solo en el navegador (localStorage).
+- `vendor/supabase.js` es la librería oficial supabase-js (v2.120.1, licencia MIT en `vendor/supabase-LICENSE.txt`).
 
 ## Fuera de Claude
-- El progreso se guarda solo en el navegador (localStorage), no en la cuenta.
 - La corrección automática de respuestas abiertas y el "Preguntar al tutor" usan Claude y no funcionan aquí; se muestra la respuesta modelo.
 
 ## Derechos

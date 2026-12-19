@@ -156,6 +156,24 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px 
 .ck-lab{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 .ck-q{font-weight:600;font-size:16px;margin:4px 0 8px}
 .ck .ans{font-size:16px;margin:8px 0}.ck button{min-height:38px;padding:6px 14px}
+/* ---- capa didáctica: lector por parte, calibración, mezcla, errores, casos paso a paso ---- */
+.gx section.sec{scroll-margin-top:72px}
+.gx.nonotes .tut-note{display:none}
+.gguide{border-left:4px solid var(--fc);padding:4px 0 4px 18px;margin:16px 0 8px;font-family:Figtree,sans-serif}
+.gguide .meta{margin:10px 0 0;max-width:none}.gguide ul{margin:6px 0 0;padding-left:20px}.gguide li{margin:4px 0}
+.preq{font-family:Figtree,sans-serif;margin:22px 0;padding:16px 18px;border:2px solid color-mix(in srgb,var(--fc,var(--co)) 45%,var(--line));border-radius:16px;background:var(--card)}
+.pq{margin-top:14px}.pq .opt{margin:6px 0;font-size:15px;min-height:44px}.pq .verdict{margin-top:6px;font-size:15px}
+.expl{font-family:Figtree,sans-serif;margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--co2)}.expl textarea{min-height:110px}
+.cite.xp::before{content:none}.toc a.ex::after{content:" ✎";color:var(--mut)}
+.conf{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--co2)}.conf .q2{font-weight:700;margin:0 0 8px}
+.note.cal{background:var(--co2);padding:8px 12px;border-radius:10px}
+.prefs{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 10px}.prefs label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;min-height:40px}
+.case p{margin:0 0 8px}.case p:last-child{margin:0}.case p.nw{border-left:3px solid var(--co);padding-left:10px}
+.hyps{margin:12px 0 0;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.hyps summary{font-weight:700;cursor:pointer}.hyps p{margin:6px 0}
+.bars.cal .r{grid-template-columns:minmax(0,150px) minmax(0,1fr) 104px}.bars.cal small{color:var(--mut)}
+.special{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 24px}.special .door{min-height:0}
+.errc{margin:0 0 8px}.errc span{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--card)}
+.why{max-width:72ch;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.why summary{font-weight:700;cursor:pointer}
 /* ---- resaltador ---- */
 :root{--hy:light-dark(#fff07a,#6b5d00);--hg:light-dark(#b8f0c8,#1d5232);--hb:light-dark(#bfe0ff,#1d3f66);--hp:light-dark(#ffc6e2,#6a2347)}
 mark.hl{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -184,7 +202,7 @@ mark.hl.flash{outline:3px solid var(--ac);outline-offset:2px}
 <body>
 <header>
  <div class="top"><h1>Tutor de neurodesarrollo · DSM-5-TR</h1><div class="topr"><button class="sync" id="themeb" type="button"></button><button class="sync" id="sync" type="button" title="Tu cuenta">Cargando…</button></div></div>
- <nav id="nav"><a href="#inicio">Inicio</a><a href="#leer">Leer el capítulo</a><a href="#estudiar">Estudiar</a><a href="#repaso">Repaso del día</a><a href="#examen">Examen</a><a href="#cuadros">Cuadros</a><a href="#erratas">Notas críticas</a></nav>
+ <nav id="nav"><a href="#inicio">Inicio</a><a href="#leer">Leer el capítulo</a><a href="#estudiar">Estudiar</a><a href="#repaso">Repaso del día</a><a href="#mezcla">Mezcla</a><a href="#errores">Mis errores</a><a href="#examen">Examen</a><a href="#cuadros">Cuadros</a><a href="#erratas">Notas críticas</a></nav>
 </header>
 <main id="app"><p>Cargando el capítulo…</p></main>
 <div class="drawer" id="drawer"><div class="dpanel" id="dpanel"></div></div>
@@ -193,12 +211,13 @@ mark.hl.flash{outline:3px solid var(--ac);outline-offset:2px}
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="lector-intro.js"></script>
+<script src="guias.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CH=null, SEC={}, db=null, uid=null, sample=null;
-const blankST=()=>({cards:{},mcq:{},open:{},read:{},ans:{},exams:[],hl:{},pref:{},pos:{},rep:{},exCur:{}});
+const blankST=()=>({cards:{},mcq:{},open:{},read:{},ans:{},exams:[],hl:{},pref:{},pos:{},rep:{},exCur:{},mix:{},err:{},pre:{},expl:{},vstep:{}});
 let ST=blankST();
 const DAY=864e5, IV=[0,1,2,4,8,16];
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
@@ -237,9 +256,10 @@ function vInicio(){
  <a class="door" href="#cuadros"><span class="n">4 · CUADROS</span><b>Cuadros comparativos</b><span>Edad de inicio, códigos, prevalencia y curso, y el mapa diferencial de once trastornos, con datos de PubMed marcados aparte.</span></a>
  </div>
  <div class="hero"><div><h3 style="margin-top:0">Tu progreso</h3><p class="note">Se guarda en tu cuenta si iniciaste sesión (botón de arriba a la derecha) y, si no, solo en este navegador.</p>
- <div class="row"><a href="#repaso"><button class="pri">Repaso del día (${due} tarjetas)</button></a></div></div>
+ <div class="row"><a href="#repaso"><button class="pri">Repaso del día (${due} tarjetas)</button></a><a href="#mezcla"><button>Mezcla de trastornos</button></a><a href="#errores"><button>Mis errores (${errList(ALLI()).length})</button></a></div></div>
  <div class="stats"><div class="stat"><b>${readN}/${CH.secs.length}</b><span>secciones leídas</span></div><div class="stat"><b>${allC.filter(c=>(ST.cards[c.id]?.box||0)>=3).length}/${allC.length}</b><span>tarjetas dominadas</span></div>
  <div class="stat"><b>${mOk}/${allM.length}</b><span>preguntas acertadas</span></div><div class="stat"><b>${Object.values(ST.open).filter(v=>v==='bien').length}</b><span>respuestas abiertas y casos resueltos bien</span></div></div></div>
+ <h3>Tu calibración</h3><p class="note" style="margin-top:-4px">¿Tu seguridad coincide con tus aciertos? Saber qué sabes y qué no es lo que te dice qué estudiar.</p>${calibHTML()}
  <h3>Mapa del capítulo</h3><div class="map">${UNITS.map(u=>`<button class="tile" data-go="u-${u.k}">${ring(mastery(u))}<span><b>${esc(u.short)}</b><small>${esc(u.code||'Transversal')}</small></span></button>`).join('')}</div>
  <p class="note" style="margin-top:18px">El anillo marca tu dominio: tarjetas en nivel 3 o más, la última opción múltiple acertada y las abiertas o casos que calificaste como bien.</p>`}
 function vCuadros(){return `<h2>Cuadros comparativos</h2><p class="lead">Once trastornos en un mismo eje de edad. El patrón que más se repite en el capítulo: <strong>si se cumplen los criterios de ambos, se diagnostican ambos</strong>; las excepciones (el TEA sustituye a la comunicación social, la jerarquía de los tics) son justo lo que suele preguntarse.</p><p class="note">Cada dato lleva su sección y línea del capítulo: tócala para abrir el pasaje. Lo que viene de PubMed está marcado aparte y no es del DSM.</p>
@@ -251,52 +271,76 @@ window.addEventListener('message',e=>{const f=$('#cfr');if(!f||e.source!==f.cont
  if(m.ready)f.contentWindow.postMessage({theme:document.documentElement.dataset.theme||''},'*');
  if(m.line){const s=secByLine(m.line);if(s)openSec(s.id,m.line)}});
 function vLeer(q,cg){if(!CH.groups.some(g=>g[1]===cg))cg='intro';
- const grp=CH.groups.map(g=>{const ss=CH.secs.filter(s=>s.g===g[1]),nr=ss.filter(s=>ST.read[s.id]).length,on=g[1]===cg;return `<details ${q||on?'open':''} data-g="${g[1]}"><summary class="${on&&!q?'cur':''}">${esc(g[2])} <small class="tocn">${nr}/${ss.length}</small></summary>${ss.map(s=>`<a href="#leer/${g[1]}" data-sec-go="${s.id}" class="${ST.read[s.id]?'rd':''}">${esc(s.t)}</a>`).join('')}</details>`}).join('');
+ const grp=CH.groups.map(g=>{const ss=CH.secs.filter(s=>s.g===g[1]),nr=ss.filter(s=>ST.read[s.id]).length,on=g[1]===cg;return `<details ${q||on?'open':''} data-g="${g[1]}"><summary class="${on&&!q?'cur':''}">${esc(g[2])} <small class="tocn">${nr}/${ss.length}</small></summary>${ss.map(s=>`<a href="#leer/${g[1]}" data-sec-go="${s.id}" class="${ST.read[s.id]?'rd':''}${ST.expl&&ST.expl[s.id]?' ex':''}">${esc(s.t)}</a>`).join('')}</details>`}).join('');
  let body='',last='';const rx=q?new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'):null;let hits=0;
  for(const s of CH.secs){if(rx?!rx.test(s.h.replace(/<[^>]+>/g,'')):s.g!==cg){continue}
   if(s.g!==last){const g=CH.groups.find(x=>x[1]===s.g);body+=`<div class="grp">${esc(g[2])}</div>`;last=s.g}
   let h=s.h;if(rx){hits++;h=h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(rx,x=>'<mark>'+x+'</mark>')+'<')}
-  if(!rx&&s.id==='intro'&&typeof INTRO_ENH!=='undefined')h=enhanceIntro(s);
-  body+=`<section class="sec" id="s-${s.id}"><h4>${esc(s.t)}</h4><h5>Línea ${s.line} del archivo</h5>${h}<div class="rbar"><label><input type="checkbox" data-read="${s.id}" ${ST.read[s.id]?'checked':''}> Marcar como leída</label><button class="cite" data-ask="${s.id}">Preguntar al tutor sobre esta sección</button></div></section>`}
- return `<div class="reader"><aside class="toc"><input class="search" id="q" placeholder="Buscar en el capítulo" value="${esc(q||'')}">${q?`<p class="note">${hits} secciones con "${esc(q)}"</p>`:''}<details class="hlbox" id="hlbox"${hlOpen?' open':''}>${hlBoxHTML()}</details>${grp}</aside><article class="text">${q?'':gNav(cg,true)}${body||'<p>Sin resultados.</p>'}${q?'':gNav(cg,false)}</article></div>`}
+  if(!rx&&s.id==='intro'&&typeof INTRO_ENH!=='undefined')h=enhanceIntro(s);else if(!rx)h+=secCk(s.id);
+  body+=`<section class="sec" id="s-${s.id}" data-w="${words(s.h)}"><h4>${esc(s.t)}</h4><h5>Línea ${s.line} del archivo</h5>${h}<div class="rbar"><label><input type="checkbox" data-read="${s.id}" ${ST.read[s.id]?'checked':''}> Marcar como leída</label>${rx?'':explBtn(s.id)}<button class="cite" data-ask="${s.id}">Preguntar al tutor sobre esta sección</button></div></section>`}
+ return `<div class="reader"><aside class="toc"><input class="search" id="q" placeholder="Buscar en el capítulo" value="${esc(q||'')}">${q?`<p class="note">${hits} secciones con "${esc(q)}"</p>`:''}<details class="hlbox" id="hlbox"${hlOpen?' open':''}>${hlBoxHTML()}</details>${grp}</aside><article class="text">${q?`${body||'<p>Sin resultados.</p>'}`:`<div class="gx${ST.pref.notes===false?' nonotes':''}" id="gx" style="--fc:${gFam(cg).c}">${gNav(cg,true)}${gTop(cg)}${body}${preqRev(cg)}${gNav(cg,false)}</div>`}</article></div>`}
 function gNav(cg,top){const gs=CH.groups,i=gs.findIndex(g=>g[1]===cg),pv=gs[i-1],nx=gs[i+1];
  if(top)return `<p class="gpos">Parte ${i+1} de ${gs.length} del capítulo</p>`;
  const L=t=>esc(t).replace(/\//g,'/<wbr>');return `<nav class="gnav" aria-label="Partes del capítulo">${pv?`<a href="#leer/${pv[1]}"><small>← Anterior</small>${L(pv[2])}</a>`:'<span></span>'}${nx?`<a class="nx" href="#leer/${nx[1]}"><small>Siguiente →</small>${L(nx[2])}</a>`:''}</nav>`}
-function vEstudiar(){return `<h2>Elige una unidad</h2><p class="lead">Cada unidad tiene cuatro modos. Empieza por las tarjetas de criterios y termina con las viñetas.</p><div class="map">${UNITS.map(u=>`<button class="tile" data-go="u-${u.k}">${ring(mastery(u))}<span><b>${esc(u.name)}</b><small>${u.cards.length} tarjetas · ${u.mcq.length} test · ${u.open.length} abiertas · ${u.vig.length} casos</small></span></button>`).join('')}</div>`}
+function vEstudiar(){const ne=errList(ALLI()).length;return `<h2>Estudiar</h2><div class="special"><a class="door" href="#mezcla"><span class="n">PRÁCTICA INTERCALADA</span><b>Mezcla de trastornos</b><span>Preguntas y casos de varios trastornos sin decirte de cuál es cada uno. Entrena el diagnóstico diferencial.</span></a><a class="door" href="#errores"><span class="n">${ne===1?'1 PENDIENTE':ne+' PENDIENTES'}</span><b>Mis errores</b><span>Todo lo que fallaste en un solo mazo, empezando por lo que fallaste estando seguro.</span></a></div><h3>Elige una unidad</h3><p class="lead">Cada unidad tiene cuatro modos. Empieza por las tarjetas de criterios y termina con las viñetas.</p><div class="map">${UNITS.map(u=>`<button class="tile" data-go="u-${u.k}">${ring(mastery(u))}<span><b>${esc(u.name)}</b><small>${u.cards.length} tarjetas · ${u.mcq.length} test · ${u.open.length} abiertas · ${u.vig.length} casos</small></span></button>`).join('')}</div>`}
 let SES=null;
 // Avance por unidad y modo: orden de la ronda, posición y respuestas de opción múltiple dadas en la ronda.
 function P(k){const all=ST.pos||(ST.pos={});return all[k]||(all[k]={mode:'cards'})}
-function savePos(){if(SES&&SES.k==='__rep'){if(ST.rep&&ST.rep.ids){ST.rep.i=SES.i;save()}return}if(!SES||!SES.list)return;const pk=P(SES.k),old=pk[SES.mode]||{};
+function savePos(){if(SES&&SPEC[SES.k]){const r=ST[SPEC[SES.k]];if(r&&r.ids){r.i=SES.i;save()}return}if(!SES||!SES.list)return;const pk=P(SES.k),old=pk[SES.mode]||{};
  pk[SES.mode]={ids:SES.list.map(x=>x.id),i:SES.i,ans:old.ans||{}};pk.mode=SES.mode;save()}
-function roundAns(){return SES.k!=='__rep'&&P(SES.k)[SES.mode]?(P(SES.k)[SES.mode].ans||(P(SES.k)[SES.mode].ans={})):(SES.ans||(SES.ans={}))}
+function roundAns(){if(SPEC[SES.k]){const r=ST[SPEC[SES.k]]||(ST[SPEC[SES.k]]={});return r.ans||(r.ans={})}return P(SES.k)[SES.mode]?(P(SES.k)[SES.mode].ans||(P(SES.k)[SES.mode].ans={})):(SES.ans||(SES.ans={}))}
 function vUnidad(k){const u=unit(k);if(!u)return vEstudiar();
  if(!SES||SES.k!==k)SES={k,mode:(u[P(k).mode]||[]).length?P(k).mode:'cards',i:0,list:null};
  const M={cards:'Tarjetas',mcq:'Opción múltiple',open:'Preguntas abiertas',vig:'Viñetas clínicas'};
  return `<p class="note"><a href="#estudiar">← Unidades</a></p><h2>${esc(u.name)}</h2><p class="note">${esc(u.code)}</p>
  <div class="meta"><small>Metáfora didáctica (mía, no del DSM)</small>${esc(u.meta)}</div>
- <div class="modes">${Object.entries(M).filter(([m])=>u[m].length).map(([m,l])=>`<button data-mode="${m}" class="${SES.mode===m?'on':''}">${l} (${Math.min(P(k)[m]?.i||0,u[m].length)}/${u[m].length})</button>`).join('')}</div><p class="note">Tu avance se guarda: puedes cambiar de modo, salir o cerrar la página y volverás donde quedaste.</p><div id="stage"></div>`}
-function stage(){const u=unit(SES.k);const el=$('#stage');if(!el)return;
+ <div class="modes">${Object.entries(M).filter(([m])=>u[m].length).map(([m,l])=>`<button data-mode="${m}" class="${SES.mode===m?'on':''}">${l} (${Math.min(P(k)[m]?.i||0,u[m].length)}/${u[m].length})</button>`).join('')}</div><p class="note">Tu avance se guarda: puedes cambiar de modo, salir o cerrar la página y volverás donde quedaste.</p>${prefToggles()}<div id="stage"></div>`}
+// Rondas especiales (no son de una unidad): repaso del día, mezcla intercalada y mis errores. Cada una guarda {ids,i,ans} en ST.
+const SPEC={__rep:'rep',__mix:'mix',__err:'err'};
+const TY=it=>it.id.split('-')[1]; // cards | mcq | open | vig
+const ALLI=()=>Object.fromEntries(UNITS.flatMap(u=>['cards','mcq','open','vig'].flatMap(t=>items(u,t))).map(x=>[x.id,x]));
+const prefToggles=()=>`<div class="prefs"><label><input type="checkbox" data-pref="conf" ${ST.pref.conf!==false?'checked':''}> Preguntarme qué tan seguro estoy antes de corregir</label><label><input type="checkbox" data-pref="step" ${ST.pref.step!==false?'checked':''}> Casos clínicos paso a paso</label></div>`;
+function chunks(c){const ss=(c.match(/[^.!?…]+(?:[.!?…]+["”»)]*|$)\s*/g)||[c]).map(x=>x.trim()).filter(Boolean);const n=Math.min(3,ss.length),out=[];
+ for(let i=0;i<n;i++)out.push(ss.slice(Math.round(i*ss.length/n),Math.round((i+1)*ss.length/n)).join(' '));return out.length?out:[c]}
+function doneHTML(){const k=SES.k;
+ if(k==='__mix'){const r=ST.mix||{},ids=r.ids||[],by=ALLI(),mq=ids.filter(id=>TY({id})==='mcq'),ok=mq.filter(id=>by[id]&&r.ans&&r.ans[id]===by[id].o[by[id].c]).length,vg=ids.filter(id=>TY({id})==='vig');
+  return `<div class="box"><p class="q">Mezcla terminada.</p><p>Opción múltiple: <b>${ok} de ${mq.length}</b> correctas.${vg.length?` Casos clínicos: ${vg.filter(id=>ST.open[id]==='bien').length} de ${vg.length} calificados como bien.`:''}</p><h3>Tu calibración (todas tus respuestas)</h3>${calibHTML()}<div class="row"><button class="pri" data-restart>Otra mezcla</button><a href="#errores"><button>Ir a mis errores</button></a></div></div>`}
+ if(k==='__err')return `<div class="box"><p class="q">Terminaste esta ronda de errores.</p><p>Al actualizar la lista, salen los ítems que ahora resolviste bien y entran los errores nuevos.</p><div class="row"><button class="pri" data-restart>Actualizar la lista</button><a href="#inicio"><button>Ver el mapa</button></a></div></div>`;
+ return `<div class="box"><p class="q">Ronda terminada.</p><p>${SES.mode==='cards'?'Las tarjetas que marcaste como "no la sabía" volverán hoy; las demás, en días crecientes.':'Puedes repetir la ronda o pasar a otro modo.'}</p><div class="row"><button class="pri" data-restart>Repetir</button><a href="#inicio"><button>Ver el mapa</button></a></div></div>`}
+function stage(){const sp=SPEC[SES.k],u=sp?null:unit(SES.k);const el=$('#stage');if(!el)return;SES.pick=undefined;
  if(!SES.list){const all=SES.mode==='cards'?items(u,'cards'):items(u,SES.mode),by=Object.fromEntries(all.map(x=>[x.id,x])),st=P(SES.k)[SES.mode];
   if(st&&st.ids&&st.ids.length===all.length&&st.ids.every(id=>by[id])){SES.list=st.ids.map(id=>by[id]);SES.i=Math.min(st.i||0,all.length)}
   else{SES.list=SES.mode==='cards'?orderCards(all):all;SES.i=0;savePos()}}
  const list=SES.list;
- document.querySelectorAll('[data-mode]').forEach(b=>{const m=b.dataset.mode,n=u&&u[m]?u[m].length:0;if(u&&SES.k!=='__rep')b.textContent=b.textContent.replace(/\(\d+\/\d+\)$/,`(${Math.min(P(SES.k)[m]?.i||0,n)}/${n})`)});
- if(SES.i>=list.length){el.innerHTML=`<div class="box"><p class="q">Ronda terminada.</p><p>${SES.mode==='cards'?'Las tarjetas que marcaste como "no la sabía" volverán hoy; las demás, en días crecientes.':'Puedes repetir la ronda o pasar a otro modo.'}</p><div class="row"><button class="pri" data-restart>Repetir</button><a href="#inicio"><button>Ver el mapa</button></a></div></div>`;return}
- const it=list[SES.i];const cnt=`<div class="cnt row" style="justify-content:space-between;margin:0 0 10px"><span>${SES.i+1} de ${list.length}${it.u.k!==SES.k?' · '+esc(it.u.short):''}</span><span class="row" style="margin:0;gap:6px"><button data-snav="-1" ${SES.i?'':'disabled'} style="min-height:34px;padding:4px 12px;font-size:13px">← Anterior</button><button data-snav="1" style="min-height:34px;padding:4px 12px;font-size:13px">Saltar →</button></span></div>`;
- if(SES.mode==='cards'){const s=ST.cards[it.id]||{box:0};
+ if(u)document.querySelectorAll('[data-mode]').forEach(b=>{const m=b.dataset.mode,n=u[m]?u[m].length:0;b.textContent=b.textContent.replace(/\(\d+\/\d+\)$/,`(${Math.min(P(SES.k)[m]?.i||0,n)}/${n})`)});
+ if(SES.i>=list.length){el.innerHTML=doneHTML();return}
+ const it=list[SES.i],T=TY(it),hideU=SES.k==='__mix';
+ const tag=SES.k==='__err'?' · '+esc(it.u.short)+' · '+{cards:'tarjeta',mcq:'opción múltiple',open:'pregunta abierta',vig:'caso clínico'}[T]:it.u.k!==SES.k&&!hideU?' · '+esc(it.u.short):hideU?' · ¿de qué trastorno es?':'';
+ const cnt=`<div class="cnt row" style="justify-content:space-between;margin:0 0 10px"><span>${SES.i+1} de ${list.length}${tag}</span><span class="row" style="margin:0;gap:6px"><button data-snav="-1" ${SES.i?'':'disabled'} style="min-height:34px;padding:4px 12px;font-size:13px">← Anterior</button><button data-snav="1" style="min-height:34px;padding:4px 12px;font-size:13px">Saltar →</button></span></div>`;
+ if(T==='cards'){const s=ST.cards[it.id]||{box:0};
   el.innerHTML=`<div class="box">${cnt}<p class="q">${esc(it.q)}</p><p class="note">Nivel ${s.box} de 5. Responde mentalmente o en voz alta antes de voltear.</p><div id="back" hidden><div class="ans">${esc(it.a)}</div>${cites(it.r)}<div class="row"><button data-card="0">No la sabía</button><button data-card="1">A medias</button><button class="pri" data-card="2">La sabía</button></div></div><div class="row" id="flip"><button class="pri" data-flip>Ver respuesta</button></div></div>`}
- else if(SES.mode==='mcq'){el.innerHTML=`<div class="box">${cnt}<p class="q">${esc(it.q)}</p>${it.o.map((o,j)=>`<button class="opt" data-opt="${j}">${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`;
+ else if(T==='mcq'){el.innerHTML=`<div class="box">${cnt}<p class="q">${esc(it.q)}</p>${it.o.map((o,j)=>`<button class="opt" data-opt="${j}">${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}<div id="fb"></div></div>`;
   const prevA=roundAns()[it.id];if(prevA!==undefined){const j=it.o.indexOf(prevA);if(j>=0)mcqFeedback(it,j)}}
- else{const v=SES.mode==='vig';const prev=ST.ans[it.id]||'';
-  el.innerHTML=`<div class="box">${cnt}${v?`<p class="note">Caso: ${esc(it.t)}</p><div class="case">${esc(it.c)}</div>`:''}<p class="q" style="margin-top:14px">${esc(it.q)}</p><textarea id="ta" placeholder="Escribe tu respuesta con tus palabras. Justifica con criterios.">${esc(prev)}</textarea>
+ else{const v=T==='vig';const prev=ST.ans[it.id]||'';
+  if(v&&ST.pref.step!==false){const vs=(ST.vstep||(ST.vstep={}))[it.id]||{s:0,h:[]},ch=chunks(it.c);
+   if(!vs.full&&vs.s<ch.length-1){const Q=['Con estos primeros datos, ¿qué hipótesis diagnósticas te planteas? ¿Qué te falta saber para decidir?','¿El dato nuevo refuerza, cambia o descarta tus hipótesis? ¿Por qué?'];
+    el.innerHTML=`<div class="box">${cnt}<p class="note">Caso: ${esc(it.t)} · paso ${vs.s+1} de ${ch.length} · razonamiento clínico paso a paso</p><div class="case">${ch.slice(0,vs.s+1).map((x,i)=>`<p class="${i===vs.s&&i?'nw':''}">${esc(x)}</p>`).join('')}</div>
+    <p class="q" style="margin-top:14px">${Q[Math.min(vs.s,1)]}</p><textarea data-hyp="${it.id}|${vs.s}" placeholder="Tu hipótesis y por qué. Aquí no se califica: es tu razonamiento, y lo verás al final del caso.">${esc((vs.h||[])[vs.s]||'')}</textarea>
+    <div class="row"><button class="pri" data-vstep="1">Ver más datos del caso →</button><button data-vstep="all">Ver el caso completo</button></div></div>`;return}}
+  const vs=v&&ST.vstep&&ST.vstep[it.id],hy=vs&&(vs.h||[]).some(Boolean)?`<details class="hyps" open><summary>Tus hipótesis por paso</summary>${vs.h.map((h,i)=>h?`<p><b>Paso ${i+1}:</b> ${esc(h)}</p>`:'').join('')}</details>`:'';
+  el.innerHTML=`<div class="box">${cnt}${v?`<p class="note">Caso: ${esc(it.t)}</p><div class="case">${chunks(it.c).map(x=>`<p>${esc(x)}</p>`).join('')}</div>${hy}`:''}<p class="q" style="margin-top:14px">${esc(it.q)}</p><textarea id="ta" placeholder="Escribe tu respuesta con tus palabras. Justifica con criterios.">${esc(prev)}</textarea>
   <div class="row"><button class="pri" data-grade>Corregir con el tutor</button><button data-model>Ver respuesta modelo</button></div>${ST.open[it.id]?`<p class="note">Tu última autocalificación: <b>${esc(ST.open[it.id])}</b>. Tu respuesta se guarda mientras escribes.</p>`:'<p class="note">Tu respuesta se guarda mientras escribes.</p>'}<div id="fb"></div></div>`}
 }
-function mcqFeedback(it,j){const ok=j===it.c;
- document.querySelectorAll('.opt').forEach((b,k)=>{if(k===it.c)b.classList.add('ok');else if(k===j)b.classList.add('no');b.disabled=true});
- $('#fb').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Correcto.':'Incorrecto. La respuesta es '+String.fromCharCode(97+it.c)+').'}</p><div class="ans">${esc(it.e)}</div>${cites(it.r)}<div class="row"><button class="pri" data-next>Siguiente</button></div>`}
+const CONFL=['Estoy adivinando','Bastante seguro','Totalmente seguro'];
+function confHTML(){return `<div class="conf"><p class="q2">¿Qué tan seguro estás de esa respuesta?</p><div class="row" style="margin:0">${CONFL.map((l,i)=>`<button data-conf="${i}">${l}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">Puedes cambiar de opción antes de elegir. Así se mide tu calibración: si lo que crees saber coincide con lo que sabes.</p></div>`}
+function answerMCQ(it,j,cf){const ok=j===it.c;roundAns()[it.id]=it.o[j];const m=ST.mcq[it.id]||{n:0,ok:0};m.n++;if(ok)m.ok++;m.last=ok;if(cf===undefined)delete m.cf;else m.cf=cf;ST.mcq[it.id]=m;save();SES.pick=undefined;mcqFeedback(it,j)}
+function mcqFeedback(it,j){const ok=j===it.c,cf=(ST.mcq[it.id]||{}).cf;
+ document.querySelectorAll('#stage .opt').forEach((b,k)=>{b.classList.remove('sel');if(k===it.c)b.classList.add('ok');else if(k===j)b.classList.add('no');b.disabled=true});
+ const cal=cf===undefined?'':!ok&&cf===2?'Fallaste estando totalmente seguro. Es el error que más conviene revisar: lee la explicación con calma. Irá primero en «Mis errores».':ok&&cf===0?'Acertaste adivinando. Aún no cuenta como sabida: queda en «Mis errores» hasta que la aciertes con seguridad.':!ok&&cf===0?'Sabías que no lo sabías: buena calibración. Ahora fíjate en la explicación.':ok&&cf===2?'Acierto seguro: bien calibrado.':ok?'Acertaste con seguridad media: la explicación te ayudará a afianzarla.':'Fallaste con seguridad media: lee la explicación.';
+ $('#fb').innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Correcto.':'Incorrecto. La respuesta es '+String.fromCharCode(97+it.c)+').'}</p>${cal?`<p class="note cal"><b>Calibración:</b> ${cal}</p>`:''}${SES&&SES.k==='__mix'?`<p class="note">Esta pregunta era de: <b>${esc(it.u.name)}</b>.</p>`:''}<div class="ans">${esc(it.e)}</div>${cites(it.r)}<div class="row"><button class="pri" data-next>Siguiente</button></div>`}
 function orderCards(l){const d=dueCards(l);const rest=l.filter(c=>!d.includes(c));return d.concat(rest)}
 function rateCard(it,g){const s=ST.cards[it.id]||{box:0};let b=g===2?Math.min(5,s.box+1):g===1?Math.max(1,s.box):0;ST.cards[it.id]={box:b,due:today()+IV[b]*DAY};save()}
-function modelBlock(it){return `<h3>Respuesta modelo</h3><div class="ans">${esc(it.a)}</div>${it.dd?`<p><b>Diagnósticos diferenciales a considerar</b></p><ul class="dd">${it.dd.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${cites(it.r)}
+function modelBlock(it){return `${SES&&SES.k==='__mix'?`<p class="note">Este ítem era de: <b>${esc(it.u.name)}</b>.</p>`:''}<h3>Respuesta modelo</h3><div class="ans">${esc(it.a)}</div>${it.dd?`<p><b>Diagnósticos diferenciales a considerar</b></p><ul class="dd">${it.dd.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${cites(it.r)}
  <p class="note" style="margin-top:14px">¿Cómo te fue? Califícate con honestidad: esto alimenta tu mapa.</p><div class="row"><button data-self="mal">Mal</button><button data-self="parcial">Parcial</button><button class="pri" data-self="bien">Bien</button></div>`}
 async function grade(it){const ta=$('#ta').value.trim();ST.ans[it.id]=ta;save();const fb=$('#fb');
  if(!ta){fb.innerHTML='<p class="verdict no">Escribe primero tu respuesta.</p>';return}
@@ -329,6 +373,50 @@ function vRepaso(){const all=UNITS.flatMap(u=>items(u,'cards'));const d=dueCards
  return `<h2>Repaso del día</h2><p class="lead">${d.length} tarjetas pendientes de todas las unidades (máximo 30 por sesión, en orden aleatorio).${wrong.length?` Tienes ${wrong.length} preguntas de opción múltiple falladas; vuelve a ellas desde cada unidad.`:''}</p><div id="stage"></div>`}
 function vErratas(){return `<h2>Notas críticas sobre el texto fuente</h2><p class="lead">Errores de OCR, frases truncadas e inconsistencias que encontré al leer el archivo completo. Señalo la sección para que lo compruebes tú mismo; los marcados como inferencia deben contrastarse con el DSM-5-TR impreso.</p><ul class="err">${ERRATA.map(e=>`<li>${esc(e.t)} ${cites([[e.s,'']])}</li>`).join('')}</ul>
  <h3>Supuestos de esta versión</h3><ul class="err"><li>El lector es el archivo íntegro, dividido en secciones. Corregí erratas de OCR evidentes (p. ej., "pocas comprensión" → "poca comprensión", "asociía" → "asocia", palabras pegadas o partidas), uní párrafos cortados y uní las tres partes de la Tabla 1. Las tres imágenes del archivo se cotejaron con el libro: no contenían texto del capítulo, así que no se muestran. Las erratas de contenido de arriba se dejan tal cual, para que las veas en contexto.</li><li>Los cuadros comparativos citan sección y línea del archivo; los datos de PubMed van marcados como externos.</li><li>Las opciones de respuesta se reescribieron para que la correcta no sea, por sistema, la más larga.</li><li>Las metáforas y los casos clínicos son míos y tienen fines didácticos; no son del DSM.</li><li>La corrección de las respuestas abiertas la hace Claude usando solo el texto fuente; pide tu permiso la primera vez.</li><li>Tu progreso se guarda en tu cuenta cuando el visor lo permite y, si no, en este navegador.</li></ul>`}
+// ---------- calibración, mezcla intercalada y mis errores ----------
+function calib(){const g=[[0,0],[0,0],[0,0]];for(const m of Object.values(ST.mcq||{}))if(m&&(m.cf===0||m.cf===1||m.cf===2)){g[m.cf][0]++;if(m.last)g[m.cf][1]++}return g}
+function calibHTML(){const g=calib(),n=g.reduce((a,b)=>a+b[0],0);
+ if(!n)return '<p class="note">Todavía no hay datos. Al responder opción múltiple en Estudiar, Mezcla o Mis errores, indica qué tan seguro estás: aquí verás si tu seguridad coincide con tus aciertos.</p>';
+ const pc=i=>g[i][0]?Math.round(g[i][1]/g[i][0]*100):0,p2=pc(2),p0=pc(0);let v;
+ if(g[2][0]>=5&&p2<75)v=`<b>Exceso de confianza:</b> cuando estás totalmente seguro aciertas el ${p2} %. Antes de marcar, nombra el criterio o la frase del texto que justifica tu opción.`;
+ else if(g[0][0]>=5&&p0>=70)v=`<b>Falta de confianza:</b> cuando crees que adivinas aciertas el ${p0} %. Sabes más de lo que crees: confía en tu primera hipótesis y compruébala con el texto.`;
+ else if(n>=15)v='<b>Calibración razonable:</b> tu seguridad acompaña a tus aciertos.';
+ else v='Aún son pocas respuestas: hacen falta unas 5 por nivel para sacar conclusiones.';
+ return `<div class="bars cal">${g.map((x,i)=>`<div class="r"><span>${CONFL[i]}</span><span class="t"><i style="width:${pc(i)}%"></i></span><span>${x[0]?pc(i)+' %':'—'} <small>(${x[1]}/${x[0]})</small></span></div>`).join('')}</div>
+ <p class="note">Porcentaje de aciertos según tu seguridad (última respuesta de cada pregunta). Lo ideal: «totalmente seguro» cerca del 100 % y «adivinando» cerca del azar. ${v}</p>`}
+function vMezcla(){const by=ALLI(),r=ST.mix||{};
+ if(Array.isArray(r.ids)&&r.ids.length&&r.ids.every(id=>by[id])){SES={k:'__mix',mode:'mix',i:Math.min(r.i||0,r.ids.length),list:r.ids.map(id=>by[id])};
+  return `<p class="note"><a href="#estudiar">← Estudiar</a></p><h2>Mezcla: práctica intercalada</h2><p class="lead">Preguntas de ${new Set(SES.list.map(x=>x.u.k)).size} unidades, mezcladas. No te digo de qué trastorno es cada una hasta que respondes: reconocerlo es parte del ejercicio.</p>${prefToggles()}<div id="stage"></div>`}
+ if(SES&&SES.k==='__mix')SES=null;
+ return `<p class="note"><a href="#estudiar">← Estudiar</a></p><h2>Mezcla: práctica intercalada</h2><p class="lead">Preguntas de opción múltiple y casos clínicos de varios trastornos, mezclados. Al estudiar por unidad ya sabes de qué trastorno es cada pregunta; aquí tienes que reconocerlo tú, como en la consulta y en el examen.</p>
+ <form class="cfg" id="mixcfg"><fieldset><legend>Unidades (elige al menos dos)</legend><div class="chips">${UNITS.map(u=>`<label><input type="checkbox" name="u" value="${u.k}" ${u.k!=='gen'?'checked':''}> ${esc(u.short)}</label>`).join('')}</div></fieldset>
+ <fieldset><legend>Qué preguntas</legend><div class="chips"><label><input type="radio" name="ty" value="all" checked> Opción múltiple y casos</label><label><input type="radio" name="ty" value="dd"> Solo diagnóstico diferencial</label></div></fieldset>
+ <fieldset><legend>Cantidad</legend><div class="chips">${[10,20,30].map((n,i)=>`<label><input type="radio" name="n" value="${n}" ${i===1?'checked':''}> ${n}</label>`).join('')}</div></fieldset>
+ <div class="row"><button class="pri" type="submit">Empezar la mezcla</button></div><p class="note" id="mixmsg"></p></form>
+ <details class="why"><summary>¿Por qué mezclar funciona?</summary><p>Estudiar un tema por bloques (todo TEA, luego todo TDAH) se siente más fácil, pero intercalar temas parecidos obliga a <b>discriminar</b>: a buscar qué rasgo separa un trastorno de otro. En los experimentos, la práctica intercalada rinde más en pruebas posteriores aunque los estudiantes la sientan menos eficaz (Kornell y Bjork, 2008; Rohrer, 2012). En psicopatología, discriminar es justo el diagnóstico diferencial.</p></details>`}
+function startMix(f){const us=[...f.querySelectorAll('[name=u]:checked')].map(x=>x.value),msg=$('#mixmsg');
+ if(us.length<2){msg.textContent='Elige al menos dos unidades: la mezcla necesita trastornos que comparar.';return}
+ const ty=f.querySelector('[name=ty]:checked').value,n=+f.querySelector('[name=n]:checked').value;
+ let mc=UNITS.filter(u=>us.includes(u.k)).flatMap(u=>items(u,'mcq')),vg=UNITS.filter(u=>us.includes(u.k)).flatMap(u=>items(u,'vig'));
+ if(ty==='dd')mc=mc.filter(it=>it.u.k==='cross'||(it.r||[]).some(([id])=>/-dd$/.test(id)));
+ const mix=a=>a.sort(()=>Math.random()-.5);mix(mc).sort((a,b)=>score(a)-score(b));mix(vg).sort((a,b)=>(ST.open[a.id]==='bien')-(ST.open[b.id]==='bien'));
+ const nv=Math.min(vg.length,ty==='dd'?Math.ceil(n/3):Math.ceil(n/5));let pick=[...vg.slice(0,nv),...mc.slice(0,n-nv)];if(pick.length<n)pick=pick.concat(vg.slice(nv,nv+n-pick.length));
+ if(!pick.length){msg.textContent='No hay preguntas con esa combinación.';return}
+ mix(pick);const out=[];while(pick.length){const last=out.length?out[out.length-1].u.k:null;let j=pick.findIndex(x=>x.u.k!==last);if(j<0)j=0;out.push(pick.splice(j,1)[0])}
+ out.forEach(x=>{if(ST.vstep)delete ST.vstep[x.id]});ST.mix={ids:out.map(x=>x.id),i:0,ans:{},d:Date.now()};save();route()}
+document.addEventListener('submit',e=>{if(e.target.id==='mixcfg'){e.preventDefault();startMix(e.target)}});
+const ERRCAT=['Fallos con total seguridad','Otros fallos de opción múltiple','Tarjetas que no sabías','Abiertas o casos calificados mal o parcial','Aciertos por adivinanza'];
+function errList(by){const L=[];
+ for(const [id,m] of Object.entries(ST.mcq||{})){if(!by[id]||!m)continue;if(m.last===false)L.push([id,m.cf===2?0:1]);else if(m.last&&m.cf===0)L.push([id,4])}
+ for(const [id,c] of Object.entries(ST.cards||{}))if(by[id]&&c&&c.box===0)L.push([id,2]);
+ for(const [id,v] of Object.entries(ST.open||{}))if(by[id]&&(v==='mal'||v==='parcial'))L.push([id,3]);
+ return L.map(x=>[...x,Math.random()]).sort((a,b)=>a[1]-b[1]||a[2]-b[2])}
+function vErrores(){const by=ALLI(),L=errList(by),r=ST.err||{},cnt=[0,0,0,0,0];L.forEach(x=>cnt[x[1]]++);
+ const head=`<h2>Mis errores</h2><p class="lead">Todo lo que fallaste, en un solo mazo: primero los errores que cometiste estando seguro, porque son los que más se corrigen cuando recibes la explicación (efecto de hipercorrección: Butterfield y Metcalfe, 2001). Un ítem sale de aquí cuando lo resuelves bien.</p>`;
+ if(Array.isArray(r.ids)&&r.ids.length&&r.ids.every(id=>by[id])&&(r.i||0)<=r.ids.length)SES={k:'__err',mode:'err',i:Math.min(r.i||0,r.ids.length),list:r.ids.map(id=>by[id])};
+ else if(L.length){const ids=L.slice(0,40).map(x=>x[0]);ids.forEach(id=>{if(ST.vstep)delete ST.vstep[id]});ST.err={ids,i:0,ans:{}};save();SES={k:'__err',mode:'err',i:0,list:ids.map(id=>by[id])}}
+ else{if(SES&&SES.k==='__err')SES=null;return head+`<div class="box"><p class="q">No tienes errores registrados.</p><p>Cuando falles una pregunta, marques una tarjeta como «no la sabía» o califiques una respuesta abierta como mal o parcial, aparecerá aquí.</p><div class="row"><a href="#mezcla"><button class="pri">Hacer una mezcla</button></a></div></div><h3>Tu calibración</h3>${calibHTML()}`}
+ return head+`<div class="chips errc">${ERRCAT.map((c,i)=>cnt[i]?`<span>${c}: <b>${cnt[i]}</b></span>`:'').join('')}</div><p class="note">Esta ronda tiene ${SES.list.length} ${SES.list.length===1?'ítem':'ítems'}${L.length>40?' (los 40 más importantes)':''}. Si la dejas a medias, vuelves donde quedaste.</p>${prefToggles()}<div id="stage"></div>`}
 // ---------- cajón de cita ----------
 function openSec(id,ln){const s=SEC[id];if(!s)return;ST.read[id]=ST.read[id]||false;
  $('#dpanel').innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><b>${esc(label(s))}</b><button data-close>Cerrar</button></div><p class="note">Línea ${s.line} del archivo</p><div class="text">${s.h}</div><div class="row"><button class="pri" data-sec-go="${id}">Abrir en el lector</button><button data-ask="${id}">Preguntar al tutor</button></div><div id="askbox"></div>`;applyHL($('#dpanel'),id);$('#drawer').classList.add('on');$('#dpanel').scrollTop=0;
@@ -395,7 +483,7 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-ixgo]');if(g){ixGo(+g.dataset.ixgo);return}
  const k=e.target.closest('[data-kw]');if(k){const s=getSelection();if(!s||s.isCollapsed)location.hash='u-'+k.dataset.kw;return}
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.ixnotes!==undefined){const on=ST.pref.notes===false;ST.pref.notes=on;save();$('#ix').classList.toggle('nonotes',!on);t.textContent=(on?'Ocultar':'Mostrar')+' notas';return}
+ if(d.ixnotes!==undefined){const on=ST.pref.notes===false;ST.pref.notes=on;save();document.querySelectorAll('#ix,#gx').forEach(x=>x.classList.toggle('nonotes',!on));t.textContent=(on?'Ocultar':'Mostrar')+' notas';return}
  if(d.ckflip!==undefined){const c=t.closest('.ck');c.querySelector('.ck-b').hidden=false;t.remove();return}
  if(d.ckrate){const [id,g2]=d.ckrate.split('|');rateCard({id},+g2);const b=ST.cards[id].box;
   t.closest('.row').outerHTML=`<p class="note">Guardado en tu repaso: ${IV[b]?'volverá en '+IV[b]+(IV[b]>1?' días':' día'):'volverá hoy en el repaso del día'}.</p>`;return}});
@@ -404,6 +492,47 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;c
 document.addEventListener('mouseover',e=>{const dg=e.target.closest&&e.target.closest('#dg');if(!dg)return;const n=e.target.closest('.n[data-f]');
  dg.classList.toggle('focus',!!n);dg.querySelectorAll('line,path').forEach(l=>l.classList.toggle('hot',!!n&&(l.dataset.a===n.dataset.f||l.dataset.b===n.dataset.f)))});
 
+// ---------- capa didáctica del lector para cada parte (guía, pre-preguntas, autoevaluación, autoexplicación) ----------
+const G2U=g=>g==='intro'?'gen':(UNITS.some(u=>u.k===g)?g:null);
+const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h};
+function preItems(g){const k=G2U(g);if(!k)return null;const u=unit(k),pre=ST.pre||(ST.pre={});let p=pre[g];
+ const ok=p&&Array.isArray(p.ids)&&p.ids.length&&p.ids.every(id=>id.startsWith(k+'-mcq-')&&u.mcq[+id.split('-').pop()]);
+ if(!ok){const prev=(p&&p.prev)||[],idx=u.mcq.map((_,i)=>i).filter(i=>{const r=u.mcq[i].r&&u.mcq[i].r[0];return r&&SEC[r[0]]&&SEC[r[0]].g===g});if(!idx.length)return null;
+  const w=i=>(ST.mcq[k+'-mcq-'+i]?1:0)+(prev.includes(k+'-mcq-'+i)?2:0);idx.sort(()=>Math.random()-.5).sort((a,b)=>w(a)-w(b));
+  p=pre[g]={ids:idx.slice(0,3).map(i=>k+'-mcq-'+i),a:{},rev:false};save()}
+ if(!p.a)p.a={};
+ return {p,list:p.ids.map(id=>{const m=u.mcq[+id.split('-').pop()],ord=m.o.map((_,j)=>j).sort((a,b)=>hsh(id+'·'+a)-hsh(id+'·'+b));return {...m,id,u,o:ord.map(j=>m.o[j]),c:ord.indexOf(m.c)}})}}
+function preqHTML(g){const X=preItems(g);if(!X)return '';const {p,list}=X;
+ if(p.rev)return `<div class="preq" id="preq"><div class="ck-lab">Pre-preguntas de esta parte</div><p class="note" style="margin:4px 0 0">Ya viste las soluciones: están al final de la página.</p></div>`;
+ return `<div class="preq" id="preq"><div class="ck-lab">Antes de leer · ${list.length} pre-preguntas</div><p class="note">Responde aunque no sepas. Intentar responder antes de leer, incluso si fallas, ayuda a recordar la respuesta cuando la encuentras en el texto (Richland, Kornell y Kao, 2009). Las soluciones están al final de esta parte: búscalas mientras lees.</p>${list.map((it,i)=>`<div class="pq"><p class="ck-q">${i+1}. ${esc(it.q)}</p>${it.o.map((o,j)=>`<button class="opt${p.a[it.id]===o?' sel':''}" data-pre="${g}|${it.id}|${j}">${String.fromCharCode(97+j)}) ${esc(o)}</button>`).join('')}</div>`).join('')}<p class="note" id="preqn">Respondidas: ${Object.keys(p.a).length} de ${list.length}.</p></div>`}
+function preqRev(g){const X=preItems(g);if(!X)return '';const {p,list}=X;
+ if(!p.rev)return `<div class="preq" id="preqrev"><div class="ck-lab">Comprueba tus pre-preguntas</div><p class="note">${Object.keys(p.a).length?'Terminaste esta parte: mira si tus respuestas de antes de leer eran correctas.':'No respondiste las pre-preguntas del inicio; puedes ver igual las soluciones.'}</p><button class="pri" data-prerev="${g}">Ver soluciones</button></div>`;
+ return `<div class="preq" id="preqrev"><div class="ck-lab">Soluciones de las pre-preguntas</div>${list.map((it,i)=>{const a=p.a[it.id],ok=a===it.o[it.c];return `<div class="pq"><p class="ck-q">${i+1}. ${esc(it.q)}</p>${a===undefined?'<p class="note">No la respondiste.</p>':`<p class="verdict ${ok?'ok':'no'}">${ok?'Acertaste':'Antes de leer marcaste'}: ${esc(a)}</p>`}${ok?'':`<p class="verdict ok">Correcta: ${esc(it.o[it.c])}</p>`}<div class="ans">${esc(it.e)}</div>${cites(it.r)}</div>`}).join('')}<div class="row"><button data-prenew="${g}">Cambiar las pre-preguntas para la próxima lectura</button></div></div>`}
+function ckHTML(id,it){const pv=ST.cards[id];return `<div class="ck"><div class="ck-lab">Comprueba lo que leíste${pv?` · ya la respondiste (nivel ${pv.box} de 5)`:''}</div><p class="ck-q">${esc(it.q)}</p><div class="ck-b" hidden><div class="ans">${esc(it.a)}</div><div class="row" style="margin-top:6px"><button data-ckrate="${id}|0">No la sabía</button><button data-ckrate="${id}|1">A medias</button><button class="pri" data-ckrate="${id}|2">La sabía</button></div></div><button class="pri" data-ckflip>Responde mentalmente y luego mira</button></div>`}
+let CKS=null;
+function secCk(id){if(!CKS){CKS={};for(const u of UNITS)u.cards.forEach((c,i)=>{const s=c.r&&c.r[0]&&c.r[0][0];if(s)(CKS[s]=CKS[s]||[]).push([u.k+'-cards-'+i,c])})}
+ return (CKS[id]||[]).slice(0,2).map(([cid,c])=>ckHTML(cid,c)).join('')}
+function gFam(cg){const G=typeof GUIA!=='undefined'&&GUIA[cg];return FAM[G?G.f:'gen']||FAM.gen}
+function gTop(cg){const G=typeof GUIA!=='undefined'&&GUIA[cg];let h='';
+ if(G){const f=gFam(cg),u=unit(cg),ss=CH.secs.filter(s=>s.g===cg),tot=ss.reduce((a,s)=>a+words(s.h),0),notes=ST.pref.notes!==false;
+  h=`<div class="ix-bar"><div class="ix-bar-t"><span><b id="gxp">Sección 1 de ${ss.length}</b> · <span id="gxm">unos ${Math.ceil(tot/WPM)} min de lectura</span></span><button data-ixnotes>${notes?'Ocultar':'Mostrar'} notas</button></div><div class="ix-track" title="Avance en esta parte"><i id="gxfill"></i></div></div>
+  <div class="gguide"><span class="ix-fam">${esc(f.n)}</span>${u?`<div class="meta"><small>Metáfora didáctica (mía, no del DSM)</small>${esc(u.meta)}</div>`:''}<aside class="tut-note"><small>Guía de lectura del tutor · no es del DSM</small><b>Al leer, busca:</b><ul>${G.busca.map(b=>`<li>${b}</li>`).join('')}</ul></aside><p class="note" style="margin:10px 0 0">Después de varias secciones hay preguntas para comprobar lo que leíste, y en cada una puedes explicarla con tus palabras. El texto del DSM está completo y sin cambios.${u?` <a href="#u-${cg}">Estudiar esta unidad →</a>`:''}</p></div>`}
+ return h+preqHTML(cg)}
+function explBtn(id){const has=ST.expl&&ST.expl[id];return `<button class="cite xp" data-expl="${id}">✎ Explícalo con tus palabras${has?' · guardado':''}</button>`}
+function explBox(id){const v=(ST.expl&&ST.expl[id]&&ST.expl[id].t)||'';return `<div class="expl" id="ex-${id}"><p class="note" style="margin-top:0"><b>Autoexplicación.</b> Después de leer la sección, escribe en 2 a 4 frases: <b>1)</b> qué dice, con tus palabras; <b>2)</b> por qué crees que el DSM lo plantea así; <b>3)</b> con qué otro trastorno o idea se relaciona o se podría confundir. Explicarse el texto a uno mismo mejora la comprensión (Chi y colaboradores, 1994).</p><textarea data-explta="${id}" placeholder="Con tus palabras…">${esc(v)}</textarea><p class="note" style="margin-bottom:0">Se guarda mientras escribes. Las secciones explicadas llevan ✎ en el índice.</p></div>`}
+let gxRaf=0;
+function gxProgress(){gxRaf=0;const p=$('#gxp');if(!p)return;const bl=[...document.querySelectorAll('.reader section.sec')];if(!bl.length)return;
+ const y=innerHeight*.35;let cur=0,done=0,tot=0;const ws=bl.map(b=>+b.dataset.w||0);ws.forEach(w=>tot+=w);
+ bl.forEach((b,i)=>{const r=b.getBoundingClientRect();if(r.top<y){cur=i;done=ws.slice(0,i).reduce((a,c)=>a+c,0)+ws[i]*Math.min(1,Math.max(0,(y-r.top)/r.height))}});
+ const left=Math.max(0,Math.ceil((tot-done)/WPM));p.textContent=`Sección ${cur+1} de ${bl.length}`;$('#gxm').textContent=done>=tot-1?'parte leída':left?`te quedan unos ${left} min`:'menos de 1 min';$('#gxfill').style.width=(tot?done/tot*100:0)+'%'}
+window.addEventListener('scroll',()=>{if(!gxRaf&&$('#gxp'))gxRaf=requestAnimationFrame(gxProgress)},{passive:true});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.pre){const [g,id,j]=d.pre.split('|'),X=preItems(g);if(!X||X.p.rev)return;const it=X.list.find(x=>x.id===id);if(!it)return;X.p.a[id]=it.o[+j];save();
+  t.closest('.pq').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',b===t));const n=$('#preqn');if(n)n.textContent=`Respondidas: ${Object.keys(X.p.a).length} de ${X.list.length}.`;return}
+ if(d.prerev){const X=preItems(d.prerev);if(!X)return;X.p.rev=true;save();const r=$('#preqrev');if(r)r.outerHTML=preqRev(d.prerev);const q=$('#preq');if(q)q.outerHTML=preqHTML(d.prerev);return}
+ if(d.prenew){const old=ST.pre[d.prenew];ST.pre[d.prenew]={prev:old&&old.ids||[]};save();const r=$('#preqrev');if(r)r.outerHTML=preqRev(d.prenew);const q=$('#preq');if(q)q.outerHTML=preqHTML(d.prenew);const nq=$('#preq');if(nq)nq.scrollIntoView({block:'start'});return}
+ if(d.expl){const b=document.getElementById('ex-'+d.expl);if(b){b.hidden=!b.hidden;if(!b.hidden)b.querySelector('textarea').focus();return}
+  t.closest('.rbar').insertAdjacentHTML('afterend',explBox(d.expl));document.querySelector('#ex-'+CSS.escape(d.expl)+' textarea').focus({preventScroll:true});return}});
 // ---------- resaltador ----------
 const HLC=[['y','Amarillo','idea clave'],['g','Verde','criterio o dato'],['b','Azul','ejemplo'],['p','Rosa','duda o repasar']];
 let hlOpen=false,hlFilter='',hlEdit=null,hlT=null;
@@ -487,7 +616,7 @@ function examHTML(){const it=EX.qs[EX.i];const l=left();
 function finishExam(){if(!EX||EX.done)return;EX.done=true;clearInterval(exT);ST.exCur={};
  const secs=Math.min(EX.limit,Math.floor((Date.now()-EX.start)/1000));let ok=0;const by={};
  for(const it of EX.qs){const a=EX.ans[it.id],good=a===it.c;if(good)ok++;const b=by[it.u.k]||(by[it.u.k]={n:0,ok:0,u:it.u});b.n++;if(good)b.ok++;
-  const m=ST.mcq[it.id]||{n:0,ok:0};m.n++;if(good)m.ok++;m.last=good;ST.mcq[it.id]=m}
+  const m=ST.mcq[it.id]||{n:0,ok:0};m.n++;if(good)m.ok++;m.last=good;delete m.cf;ST.mcq[it.id]=m}
  (ST.exams=ST.exams||[]).push({d:Date.now(),n:EX.qs.length,ok,s:secs});if(ST.exams.length>50)ST.exams.shift();save();
  const wrong=EX.qs.filter(it=>EX.ans[it.id]!==it.c);const pct=Math.round(ok/EX.qs.length*100);
  EX.html=`<h2>${ok} de ${EX.qs.length} correctas (${pct} %)</h2><p class="lead">${secs>=EX.limit?'Se acabó el tiempo. ':''}Tiempo usado: ${fmt(secs)}. ${pct>=80?'Buen dominio; repasa igual los fallos.':pct>=60?'Base aceptable, con lagunas concretas: abajo están.':'Hay que volver al texto: empieza por la unidad con la barra más corta.'}</p>
@@ -508,9 +637,11 @@ function route(){const h=(location.hash||'#inicio').slice(1);const app=$('#app')
  const base=h.split(/[-\/]/)[0],sub=h.split('/')[1];
  document.querySelectorAll('nav#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+base||(h.startsWith('u-')&&a.getAttribute('href')==='#estudiar')));
  if(base==='leer'){if(!sub&&!qry){const L=ST.pref.leer,g=L&&SEC[L.id]?SEC[L.id].g:'intro';location.replace('#leer/'+g);return}
-  app.innerHTML=vLeer(qry,sub);applyHL(app);requestAnimationFrame(()=>{ixProgress();spy()})}
+  app.innerHTML=vLeer(qry,sub);applyHL(app);requestAnimationFrame(()=>{ixProgress();gxProgress();spy()})}
  else if(h==='estudiar')app.innerHTML=vEstudiar();
  else if(h==='repaso'){app.innerHTML=vRepaso();stage()}
+ else if(h==='mezcla'){app.innerHTML=vMezcla();if(SES&&SES.k==='__mix')stage()}
+ else if(h==='errores'){app.innerHTML=vErrores();if(SES&&SES.k==='__err')stage()}
  else if(h==='erratas')app.innerHTML=vErratas();
  else if(h==='cuadros')app.innerHTML=vCuadros();
  else if(h==='examen'){if(EX&&EX.done&&EX.html&&!EX.seen){app.innerHTML=EX.html;EX.seen=true}else{if(EX&&EX.done){EX=null}app.innerHTML=vExamen()}}
@@ -536,20 +667,25 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-c
  if(d.sec){openSec(d.sec);return}
  if(d.ask){askUI(d.ask);return}
  if(d.asksend){askSend(d.asksend);return}
- if(d.mode){SES.mode=d.mode;SES.i=0;SES.list=null;if(SES.k!=='__rep'){P(SES.k).mode=d.mode;save()}document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b===t));stage();return}
- if(d.restart!==undefined){SES.i=0;SES.list=null;if(SES.k==='__rep'){ST.rep={};save();route()}else{delete P(SES.k)[SES.mode];save();stage()}return}
+ if(d.mode){SES.mode=d.mode;SES.i=0;SES.list=null;if(!SPEC[SES.k]){P(SES.k).mode=d.mode;save()}document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b===t));stage();return}
+ if(d.restart!==undefined){(SES.list||[]).forEach(x=>{if(ST.vstep)delete ST.vstep[x.id]});SES.i=0;if(SPEC[SES.k]){ST[SPEC[SES.k]]={};save();SES.list=null;route()}else{SES.list=null;delete P(SES.k)[SES.mode];save();stage()}return}
  if(d.snav&&SES&&SES.list){SES.i=Math.max(0,Math.min(SES.list.length,SES.i+ +d.snav));savePos();stage();return}
  const it=SES&&SES.list&&SES.list[SES.i];
  if(d.flip!==undefined){$('#back').hidden=false;$('#flip').remove();return}
  if(d.card&&it){rateCard(it,+d.card);SES.i++;savePos();stage();return}
- if(d.opt&&it&&roundAns()[it.id]===undefined){const j=+d.opt,ok=j===it.c;roundAns()[it.id]=it.o[j];const m=ST.mcq[it.id]||{n:0,ok:0};m.n++;if(ok)m.ok++;m.last=ok;ST.mcq[it.id]=m;save();mcqFeedback(it,j);return}
+ if(d.opt&&it&&roundAns()[it.id]===undefined){const j=+d.opt;if(ST.pref.conf===false){answerMCQ(it,j);return}
+  SES.pick=j;document.querySelectorAll('#stage .opt').forEach((b,k)=>b.classList.toggle('sel',k===j));if(!$('#fb .conf'))$('#fb').innerHTML=confHTML();return}
+ if(d.conf&&it&&SES.pick!==undefined&&roundAns()[it.id]===undefined){answerMCQ(it,SES.pick,+d.conf);return}
+ if(d.vstep&&it){const vs=(ST.vstep||(ST.vstep={}))[it.id]||(ST.vstep[it.id]={s:0,h:[]});if(d.vstep==='all')vs.full=true;else vs.s++;save();stage();$('#stage').scrollIntoView({block:'start'});return}
  if(d.next!==undefined){SES.i++;savePos();stage();return}
  if(d.grade!==undefined&&it){grade(it);return}
  if(d.model!==undefined&&it){ST.ans[it.id]=$('#ta').value;save();$('#fb').innerHTML=modelBlock(it);return}
  if(d.self&&it){ST.open[it.id]=d.self;save();SES.i++;savePos();stage();return}
 });
-document.addEventListener('change',e=>{const d=e.target.dataset;if(d.read){ST.read[d.read]=e.target.checked;save();const a=document.querySelector(`.toc a[data-sec-go="${d.read}"]`);if(a)a.classList.toggle('rd',e.target.checked)}});
-let qT=null;document.addEventListener('input',e=>{if(e.target.id==='ta'&&SES&&SES.list&&SES.list[SES.i]){ST.ans[SES.list[SES.i].id]=e.target.value;save();return}if(e.target.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{qry=e.target.value.trim();const pos=e.target.selectionStart;route();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},350)}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.pref){ST.pref[d.pref]=e.target.checked;save();if(SES&&$('#stage'))stage();return}if(d.read){ST.read[d.read]=e.target.checked;save();const a=document.querySelector(`.toc a[data-sec-go="${d.read}"]`);if(a)a.classList.toggle('rd',e.target.checked)}});
+let qT=null;document.addEventListener('input',e=>{const dd=e.target.dataset||{};if(dd.hyp){const [id,k]=dd.hyp.split('|');const vs=(ST.vstep||(ST.vstep={}))[id]||(ST.vstep[id]={s:0,h:[]});(vs.h||(vs.h=[]))[+k]=e.target.value;save();return}
+ if(dd.explta){const ex=ST.expl||(ST.expl={});if(e.target.value.trim())ex[dd.explta]={t:e.target.value,d:Date.now()};else delete ex[dd.explta];save();const a=document.querySelector(`.toc a[data-sec-go="${dd.explta}"]`);if(a)a.classList.toggle('ex',!!ex[dd.explta]);return}
+ if(e.target.id==='ta'&&SES&&SES.list&&SES.list[SES.i]){ST.ans[SES.list[SES.i].id]=e.target.value;save();return}if(e.target.id==='q'){clearTimeout(qT);qT=setTimeout(()=>{qry=e.target.value.trim();const pos=e.target.selectionStart;route();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)},350)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawer').classList.remove('on');hlHide()}});
 window.addEventListener('hashchange',route);
 
@@ -560,7 +696,7 @@ const OWN='tutorND-owner';
 if(window.supabase&&CFG.supabaseUrl&&CFG.supabaseAnonKey){try{SB=supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){SB=null}}
 function mergeST(local,remote){const out={...blankST(),...local};
  for(const k of Object.keys(remote||{})){const r=remote[k],l=out[k];
-  if(k==='exCur'||k==='rep'){out[k]=r&&Object.keys(r).length?r:(l||{});continue}
+  if(k==='exCur'||k==='rep'||k==='mix'||k==='err'){out[k]=r&&Object.keys(r).length?r:(l||{});continue}
   if(Array.isArray(r)){const seen=new Set();out[k]=[...(Array.isArray(l)?l:[]),...r].filter(x=>{const key=JSON.stringify(x);if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>((a&&a.d)||0)-((b&&b.d)||0)).slice(-50)}
   else if(r&&typeof r==='object')out[k]={...(l||{}),...r};else out[k]=r}
  return out}
